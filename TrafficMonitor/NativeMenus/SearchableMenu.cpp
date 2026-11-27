@@ -111,8 +111,72 @@ HWND InProcessHost(HWND owner)
 {
     CWnd* main = AfxGetMainWnd();
     HWND candidate = main ? main->GetSafeHwnd() : nullptr;
-    if (candidate && IsWindow(candidate) && !ForeignHosted(candidate) && candidate != owner) return GetAncestor(candidate, GA_ROOT);
+    if (candidate && candidate != owner && IsWindow(candidate) && !ForeignHosted(candidate))
+    {
+        HWND root = GetAncestor(candidate, GA_ROOT);
+        // The floating monitor can be disabled while the taskbar monitor is visible.
+        // An unowned popup can activate independently of that hidden or minimized window.
+        if (IsWindowVisible(root) && !IsIconic(root)) return root;
+    }
     return nullptr;
+}
+
+// Win32 needs the same top-level window for foreground activation and menu tracking.
+// Keep command and submenu state ownership with the dialog embedded in the shell.
+LRESULT CALLBACK HostedMenuWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    if (message == WM_NCCREATE)
+    {
+        auto* create = reinterpret_cast<const CREATESTRUCTW*>(lParam);
+        SetWindowLongPtrW(window, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(create->lpCreateParams));
+    }
+    HWND owner = reinterpret_cast<HWND>(GetWindowLongPtrW(window, GWLP_USERDATA));
+    if (IsWindow(owner))
+    {
+        switch (message)
+        {
+        case WM_COMMAND:
+        case WM_MENUCOMMAND:
+            PostMessageW(owner, message, wParam, lParam);
+            return 0;
+        case WM_ENTERMENULOOP:
+        case WM_EXITMENULOOP:
+        case WM_INITMENU:
+        case WM_INITMENUPOPUP:
+        case WM_UNINITMENUPOPUP:
+        case WM_MENUSELECT:
+        case WM_MENUCHAR:
+        case WM_MENURBUTTONUP:
+        case WM_MEASUREITEM:
+        case WM_DRAWITEM:
+            return SendMessageW(owner, message, wParam, lParam);
+        }
+    }
+    return DefWindowProcW(window, message, wParam, lParam);
+}
+
+UINT TrackHostedSystemMenu(HMENU menu, UINT flags, int x, int y, HWND owner)
+{
+    if (!IsMenu(menu) || !IsWindow(owner)) return 0;
+    const wchar_t className[] = L"TrafficMonitor.TaskbarMenuHost";
+    const HINSTANCE instance = AfxGetInstanceHandle();
+    WNDCLASSEXW windowClass{ sizeof(windowClass) };
+    windowClass.lpfnWndProc = HostedMenuWindowProc;
+    windowClass.hInstance = instance;
+    windowClass.lpszClassName = className;
+    if (!RegisterClassExW(&windowClass) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) return 0;
+    HWND host = CreateWindowExW(WS_EX_TOOLWINDOW, className, nullptr, WS_POPUP, x, y, 0, 0,
+        nullptr, nullptr, instance, owner);
+    if (!host) return 0;
+    ShowWindow(host, SW_SHOW);
+    SetForegroundWindow(host);
+    const UINT result = static_cast<UINT>(::TrackPopupMenu(menu, flags, x, y, 0, host, nullptr));
+    // Leave the HWND alive until the native menu's follow-up message is processed.
+    SetWindowLongPtrW(host, GWLP_USERDATA, 0);
+    ShowWindow(host, SW_HIDE);
+    PostMessageW(host, WM_NULL, 0, 0);
+    if (!PostMessageW(host, WM_CLOSE, 0, 0)) DestroyWindow(host);
+    return result;
 }
 
 // Identity of an item for icon and section lookup: a submenu is identified by its first command.
@@ -902,9 +966,11 @@ UINT Track(CMenu* menu,UINT flags,int x,int y,CWnd* ownerWindow,NativeRegex::Opt
 {
     if(!menu || !IsMenu(menu->GetSafeHmenu()) || !ownerWindow || !IsWindow(ownerWindow->GetSafeHwnd())) return 0;
     HWND owner=ownerWindow->GetSafeHwnd(); HMENU handle=menu->GetSafeHmenu();
-    // Owner-drawn plugins without retrievable labels retain their native renderer.
-    if(HasOpaqueItems(handle)) return static_cast<UINT>(menu->TrackPopupMenu(flags,x,y,ownerWindow));
     const bool hosted=ForeignHosted(owner);
+    // Owner-drawn plugins without retrievable labels retain their native renderer.
+    if(HasOpaqueItems(handle))
+        return hosted ? TrackHostedSystemMenu(handle, flags, x, y, owner)
+            : static_cast<UINT>(menu->TrackPopupMenu(flags,x,y,ownerWindow));
     Popup popup; popup.owner=owner; popup.host=hosted?InProcessHost(owner):owner; popup.anchor={x,y}; popup.previousFocus=GetFocus();
     SendMessageW(owner,WM_ENTERMENULOOP,TRUE,0); SendMessageW(owner,WM_INITMENU,reinterpret_cast<WPARAM>(handle),0);
     const bool created=popup.Create();
@@ -917,7 +983,9 @@ UINT Track(CMenu* menu,UINT flags,int x,int y,CWnd* ownerWindow,NativeRegex::Opt
             ShowWindow(popup.window,SW_SHOW); SetForegroundWindow(popup.window);
             // A hosted owner whose popup could not take the foreground would vanish on the
             // first deactivation; use the system menu path, which handles that case.
-            if(hosted && GetForegroundWindow()!=popup.window) { popup.compatibility=true; popup.done=true; }
+            HWND active = GetForegroundWindow();
+            if (!active) active = GetActiveWindow();
+            if(hosted && (popup.done || active!=popup.window)) { popup.compatibility=true; popup.done=true; }
             else SetFocus(popup.edit);
         }
         MSG message{};
@@ -939,12 +1007,12 @@ UINT Track(CMenu* menu,UINT flags,int x,int y,CWnd* ownerWindow,NativeRegex::Opt
         { SendMessageW(owner,WM_UNINITMENUPOPUP,reinterpret_cast<WPARAM>(popup.levels.back().menu),0); popup.levels.pop_back(); }
         if(IsWindow(popup.window)) DestroyWindow(popup.window);
     }
+    else if (IsWindow(popup.window)) DestroyWindow(popup.window);
     if(IsWindow(owner)) SendMessageW(owner,WM_EXITMENULOOP,TRUE,0);
     if((!created || popup.compatibility) && IsWindow(owner))
     {
-        // Documented requirement for menus whose owner is not the foreground window:
-        // bring an owning top-level forward first and post a null message afterwards.
-        HWND front=hosted?(popup.host?popup.host:nullptr):GetAncestor(owner,GA_ROOT);
+        if (hosted) return TrackHostedSystemMenu(handle, flags, x, y, owner);
+        HWND front=GetAncestor(owner,GA_ROOT);
         if(front) SetForegroundWindow(front);
         const UINT result=static_cast<UINT>(menu->TrackPopupMenu(flags,x,y,ownerWindow));
         if(front) PostMessageW(front,WM_NULL,0,0);

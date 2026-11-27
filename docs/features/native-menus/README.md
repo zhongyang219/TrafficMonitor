@@ -14,6 +14,12 @@ The popup sends the existing menu initialization and exit notifications, re-read
 
 Rows wrap and grow with text. The surface is bounded to the selected monitor work area and long results scroll. Font, spacing and rows scale with DPI. Appearance follows Windows light/dark preference and system high-contrast colors. Search and results use native edit/list controls. A lifetime-aware MSAA provider supplies menu item roles, checked, disabled, default and submenu states and accessible default actions to the Windows UI Automation legacy bridge. Radio items have an explicit description. No matches is a real static text control.
 
+## Taskbar menu activation
+
+When the monitor is embedded in Windows Explorer, it presents the searchable popup without depending on a hidden or minimized floating window. If the searchable popup cannot activate, or a plugin needs owner-drawn menu items, a temporary top-level window tracks a native menu and routes state and commands back to the taskbar monitor. The menu opens at the delivered click position and suppresses the tooltip only during the menu loop.
+
+Run `scripts/test-native-taskbar-menu.ps1` for the source regression checks. For Windows desktop acceptance, hide the floating monitor, right-click an embedded readout, open a submenu and invoke Settings. Repeat after dismissing with Escape and an outside click. Confirm the tooltip returns, then repeat with the floating monitor visible and on a secondary taskbar when present. These are runtime verification steps, not results recorded by the source check.
+
 ## Verification and limitations
 
 Compilation has passed. A bounded real Plugin Manager popup check covers plain search, no-match, Escape, disabled Enter and agreement between direct IAccessible and IDispatch role/state reads. See [runtime verification](runtime-verification.md). Enabled direct and dispatched actions and nested opacity navigation were also exercised on the main popup. Remaining keyboard/IME behavior, screen-reader/UI Automation inspection and the complete layout matrix remain pending integration verification. A source-level provider is not proof of a passing UI Automation workflow. The adjacent full regex workbench and RegexBuddy engine/version parity are unfinished. General appearance customization, bilingual mode, and translation of new chrome beyond English/Chinese remain broader product integration work. Native compatibility menus remain a visual conformance gap. No network endpoint is added, so an API/Postman collection is not applicable.
