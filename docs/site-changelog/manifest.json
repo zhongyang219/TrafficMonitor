@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "04a9a136ae800c4b1c547cf09c1bf3688ac0265a",
+  "entryCount": 1413,
+  "files": [
+    {
+      "count": 8,
+      "path": "2017.json"
+    },
+    {
+      "count": 243,
+      "path": "2018.json"
+    },
+    {
+      "count": 56,
+      "path": "2019.json"
+    },
+    {
+      "count": 136,
+      "path": "2020.json"
+    },
+    {
+      "count": 114,
+      "path": "2026.json"
+    },
+    {
+      "count": 281,
+      "path": "2021.json"
+    },
+    {
+      "count": 214,
+      "path": "2022.json"
+    },
+    {
+      "count": 38,
+      "path": "2023.json"
+    },
+    {
+      "count": 2,
+      "path": "2024.json"
+    },
+    {
+      "count": 321,
+      "path": "2025.json"
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "expectedCount": 1413,
+    "representedCount": 1413,
+    "remainingCount": 0,
+    "sourceRef": "main",
+    "upstreamBaseline": "930f17533d6098989ebad62f210aa97d75ef174b",
+    "upstreamCount": 1387,
+    "forkCount": 26,
+    "representedLineage": "upstream+fork",
+    "candidateShaSet": "The 1,387 upstream/master ancestors through upstreamBaseline plus the 26 fork commits reachable from sourceCommit and not from upstreamBaseline.",
+    "upstreamRepresented": 1387,
+    "forkRepresented": 26
+  }
+}

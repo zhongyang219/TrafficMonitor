@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><title>setup normal english light design proposal</title><desc>Authored design reference with synthetic values. Not a running application or screenshot.</desc>
+<rect x="0" y="0" width="960" height="760" rx="0" fill="#F9F9FF"/>
+<text x="24" y="36" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">1 of 4 · Make it yours</text>
+<text x="24" y="68" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Language, appearance and message style</text>
+<defs><clipPath id="form"><rect x="24" y="96" width="840" height="560"/></clipPath></defs><g clip-path="url(#form)"><g transform="translate(0 0)">
+<text x="24" y="116" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="18" font-weight="600">Language and appearance</text>
+<text x="784" y="115" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Details</text>
+<text x="24" y="160" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">Interface language</text>
+<rect x="402.0" y="140" width="462.00000000000006" height="40" rx="4" fill="#F9F9FF" stroke="#73777F"/>
+<text x="418.0" y="166" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="400">English</text>
+<path d="M832.0 157.0l6 6 6 -6" fill="none" stroke="#43474E" stroke-width="2"/>
+<path d="M24 200H864" stroke="#C3C6CF"/>
+<text x="24" y="224" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">Appearance</text>
+<rect x="402.0" y="204" width="462.00000000000006" height="40" rx="4" fill="#F9F9FF" stroke="#73777F"/>
+<text x="418.0" y="230" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="400">System</text>
+<path d="M832.0 221.0l6 6 6 -6" fill="none" stroke="#43474E" stroke-width="2"/>
+<path d="M24 264H864" stroke="#C3C6CF"/>
+<rect x="24" y="280" width="840" height="48" rx="12" fill="#F0F3FA"/>
+<text x="40" y="304" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Preview: monitoring ready</text>
+<rect x="24" y="352" width="188" height="40" rx="20.0" fill="#345E9C"/>
+<text x="36" y="373" fill="#FFFFFF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Apply preferences</text>
+<text x="232" y="373" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Use saved</text>
+<text x="368" y="373" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Reset</text>
+<text x="24" y="428" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">English message style</text>
+<text x="832" y="428" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="600">5</text>
+<rect x="32" y="468" width="808" height="4" rx="2" fill="#D6E3FF"/>
+<rect x="32" y="468" width="808" height="4" rx="2" fill="#345E9C"/>
+<rect x="31.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="233.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="435.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="637.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="839.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="830" y="460" width="20" height="20" rx="10" fill="#345E9C"/>
+<text x="24" y="508" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">Cantonese message style</text>
+<text x="832" y="508" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="600">5</text>
+<rect x="32" y="548" width="808" height="4" rx="2" fill="#D6E3FF"/>
+<rect x="32" y="548" width="808" height="4" rx="2" fill="#345E9C"/>
+<rect x="31.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="233.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="435.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="637.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="839.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="830" y="540" width="20" height="20" rx="10" fill="#345E9C"/>
+<text x="24" y="588" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">Message style applies to this setup</text>
+</g></g>
+<rect x="8" y="672" width="952" height="88" rx="0" fill="#F9F9FF"/>
+<path d="M24 672H864" stroke="#C3C6CF"/>
+<text x="24" y="694" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">Progress saved when you continue</text>
+<text x="36" y="729" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Back</text>
+<text x="132" y="729" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Save and close</text>
+<rect x="776" y="708" width="88" height="40" rx="20.0" fill="#345E9C"/>
+<text x="788" y="729" fill="#FFFFFF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Next</text>
+</svg>

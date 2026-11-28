@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "destination": "https://github.com/Ding-Ding-Projects/TrafficMonitor.wiki.git",
+  "observedWikiCommit": "07ffa538ea230fc2cc4facbfcbd160bf82212612",
+  "state": "published-verified",
+  "pages": [
+    "Home.md",
+    "Installation.md",
+    "Monitoring.md",
+    "Build-and-release.md",
+    "Verification.md",
+    "Silent-updates.md",
+    "Regex-collections.md"
+  ],
+  "existingContentPolicy": "Preserve the original welcome line and reconcile any later changes before publication.",
+  "publicationProof": {
+    "fileCount": 7,
+    "sourceBlobReadbackMatched": true,
+    "ref": "refs/heads/master",
+    "commit": "07ffa538ea230fc2cc4facbfcbd160bf82212612",
+    "sourceCommit": "f795e86b309cb72f80e030fe7c802ea9c44b4fd2",
+    "blobs": [
+      {
+        "path": "Silent-updates.md",
+        "sha256": "65f75d1e2db40aa235bd6c1040f4da6522826bd0d300165976ddd3f4d2160880"
+      }
+    ],
+    "evidenceSource": "Coordinating task read back the exact stored article bytes and exact remote ref; publication scan returned zero findings across seven maintained guides.",
+    "liveInterface": "UNVERIFIED: no live wiki interaction."
+  },
+  "preparedUpdate": {
+    "state": "published-verified",
+    "pages": [
+      "Silent-updates.md"
+    ],
+    "sourceCommit": "91cebecd4974f745751fbfd23aceeec39fbe9d68",
+    "wikiCommit": "90834942e562c1e9828b5a406b6df46a546ae8fa",
+    "note": "Current natural1.0.28 to1.0.29 acceptance, source/hash/helper0/preservation/unrun limits match published stored wiki bytes. Prior27e proof retained as history; live interaction unverified."
+  },
+  "historicalPublicationProof": {
+    "fileCount": 5,
+    "sourceBlobReadbackMatched": true,
+    "ref": "refs/heads/master",
+    "commit": "2788a34224f07372904dd7a6584ea34e75022c14"
+  },
+  "publicationHistory": [
+    {
+      "fileCount": 6,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "3d7cfa6917e08d5b387add90c09c187830116cb7",
+      "silentUpdatesSha256": "74cc44d218bd0941cda183623f68019bc075d60238bdfee0b756f1d2a521b941",
+      "navigation": [
+        "Home.md",
+        "Installation.md",
+        "Verification.md"
+      ],
+      "evidenceSource": "Coordinating task publication and fetched exact remote blob readback.",
+      "liveInterface": "UNVERIFIED: no live interface interaction in this pass."
+    },
+    {
+      "fileCount": 6,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "bb937c4a46a42dcffb7d4a3eaa4df6b91e520c63",
+      "silentUpdatesSha256": "2add829a74fcd35dbb9031d69b8cd5d05a73bcf357fbd9916096912c99afbf95",
+      "navigation": [
+        "Home.md",
+        "Installation.md",
+        "Verification.md"
+      ],
+      "evidenceSource": "Coordinating task publication and fetched exact remote blob readback.",
+      "liveInterface": "UNVERIFIED: no live wiki interface interaction in this pass.",
+      "sourceCommit": "ebf0c2655dee1fa5861ebde20aa3142ca0803f11",
+      "sourcePath": "docs/wiki/pending/Silent-updates.md",
+      "publicationLanguageScan": "Six tracked guides and new history passed with zero findings."
+    },
+    {
+      "fileCount": 7,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "68b9c8aeeb5e29995af1500dbe4e3271f02def77",
+      "sourceCommit": "279333589117f6917d9ab924d0f3526d9135d45a",
+      "blobs": [
+        {
+          "path": "Home.md",
+          "sha256": "3e5b688ba4c8c7b8835b603fc36dc4b81b9de8d80c82bfdc550a14cd697eda0e"
+        },
+        {
+          "path": "Regex-collections.md",
+          "sha256": "442d11bcc3b13def91436310aa2ee8b0a6438fca1ab7e29a71bce7bf35a2f25e"
+        },
+        {
+          "path": "Silent-updates.md",
+          "sha256": "585baf6af76fdb3c858b6c183839f975f8ef13b1dc2efbfab891f13b9d8f267a"
+        }
+      ],
+      "evidenceSource": "Coordinating task pushed and fetched the supported wiki and matched raw blobs to the recorded source. SHA-256 values derive from those exact source Git blobs.",
+      "liveInterface": "UNVERIFIED: no live wiki interface interaction in this pass."
+    },
+    {
+      "fileCount": 7,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "0ab91b5d0ba50584dce8d75d2a2cb7c0a0d2a6dd",
+      "sourceCommit": "99708ed18dc61c996113ed027a3f5d2dea370e4e",
+      "blobs": [
+        {
+          "path": "Silent-updates.md",
+          "sha256": "411488cb8820ab87fead547dcf40e39202a090c754ce6cab368e4768b292b718"
+        }
+      ],
+      "unchangedGuides": "The other six guides retain their preceding stored-content proof.",
+      "evidenceSource": "Coordinating task reported publication, post-fetch exact raw blob comparison and zero publication-language findings across seven guides and new history.",
+      "liveInterface": "UNVERIFIED: no live wiki interface interaction."
+    },
+    {
+      "fileCount": 7,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "27e2231ae4f8986ee394075dc46fdf9838c7e77c",
+      "sourceCommit": "ebf95b99a4bd95c2e741e9099eaa5d2f2538d67b",
+      "blobs": [
+        {
+          "path": "Silent-updates.md",
+          "sha256": "ebdd88f968f884a853c5b72e6dd6e2994da5db7ca19e65221ce95072e97572b1"
+        }
+      ],
+      "unchangedGuides": "The other six maintained guides retain their preceding stored-content proof.",
+      "evidenceSource": "Coordinating task reported exact stored-byte comparison and zero publication-language findings across seven maintained guides and new public commit messages.",
+      "liveInterface": "UNVERIFIED: no live wiki interface interaction."
+    }
+  ],
+  "preparedUpdateHistory": [
+    {
+      "state": "published-verified",
+      "pages": [
+        "Silent-updates.md"
+      ],
+      "previousPublishedCommit": "3d7cfa6917e08d5b387add90c09c187830116cb7",
+      "documentationHome": "https://ding-ding-projects.github.io/TrafficMonitor/",
+      "note": "The coordinating task pushed and fetched the supported wiki master and matched stored Git blob bytes to the recorded source. Prior pending statements are historical; live wiki interface behavior remains unverified.",
+      "sourceArticle": "docs/features/installation/silent-updates.md",
+      "sourceArticleSha256": "5c7974bc46160ff232b1fe0eaae14a18135d56ed79f72c4266f456324f137fd7",
+      "preparedWikiSha256": "65ac2734d041bb91e979adf6d1dd1d5e84a5a49adda2b5619873b4614c22b4b9",
+      "relationship": "Task-oriented wiki introduction and navigation remain distinct; the feed repair section mirrors the source guide, with an immutable source link replacing its local receipt link.",
+      "preparedWikiHashEncoding": "Historical working-file CRLF bytes, not the stored Git blob hash.",
+      "publishedWikiBlobSha256": "2add829a74fcd35dbb9031d69b8cd5d05a73bcf357fbd9916096912c99afbf95"
+    },
+    {
+      "state": "pending-publication",
+      "pages": [
+        "Home.md",
+        "Regex-collections.md"
+      ],
+      "previousPublishedCommit": "bb937c4a46a42dcffb7d4a3eaa4df6b91e520c63",
+      "sourceArticle": "docs/features/search/native-collections.md",
+      "sourceCommit": "45850b08266f4d0276056190f86a7f719f54c687",
+      "note": "Complete native collections guide and Home navigation are prepared. Existing publicationProof covers the previous six guides only. Publish through the supported wiki and read back stored blob bytes before marking this update delivered."
+    },
+    {
+      "state": "pending-publication",
+      "pages": [
+        "Silent-updates.md"
+      ],
+      "previousPublishedCommit": "bb937c4a46a42dcffb7d4a3eaa4df6b91e520c63",
+      "sourceArticle": "docs/features/installation/silent-updates.md",
+      "sourceArticleSha256": "4d56d94a0ba693c936ca96db033dcfb5b44b2cf9fdef462cacdaa319826740ca",
+      "preparedWikiSha256": "8530f1531ff4532c9140e117d4b9ea734299dffd0fd0b971b5dee2e7cb1bb439",
+      "note": "Leading UTF-8 parser compatibility, explicit BOM-free publication writer and local production evidence are prepared; parent must publish and read back the supported wiki before marking this update delivered. Existing publicationProof remains historical.",
+      "relationship": "The UTF-8 feed marker repair section and production summary match exactly; existing task-oriented introductions and navigation remain distinct."
+    },
+    {
+      "state": "pending-publication",
+      "pages": [
+        "Silent-updates.md"
+      ],
+      "sourceArticle": "docs/features/installation/silent-updates.md",
+      "sourceCommit": "7fffeb22b26e7f0e6d0cec247f19fb895957213f",
+      "note": "Stale installed staging retention and fixed helper handoff diagnostics are prepared; source and publication proof remain separate."
+    },
+    {
+      "state": "pending-publication",
+      "pages": [
+        "Silent-updates.md"
+      ],
+      "sourceArticle": "docs/features/installation/silent-updates.md",
+      "sourceCommit": "46b97789b07920748866b7ed63d83aabfa721075",
+      "previousPublishedCommit": "0ab91b5d0ba50584dce8d75d2a2cb7c0a0d2a6dd",
+      "note": "Real parent-exit timeout, exact MFC close-message correlation and queued WM_CLOSE correction are prepared. Prior stored publication proof is retained; publish/read back this changed guide before claiming delivery."
+    },
+    {
+      "state": "pending-publication",
+      "pages": [
+        "Silent-updates.md"
+      ],
+      "sourceArticle": "docs/features/installation/silent-updates.md",
+      "sourceCommit": "72f1fc929fe5d3a31b7a6e1ee73de20bb61a6ec3",
+      "previousPublishedCommit": "0ab91b5d0ba50584dce8d75d2a2cb7c0a0d2a6dd",
+      "note": "Final synchronous WM_CLOSE refinement and local 1.0.9017 production are prepared. Prior queued 1.0.9016 candidate and stored publication proof remain historical."
+    }
+  ],
+  "latestPreparedUpdate": {
+    "state": "prepared-publication-pending",
+    "pages": [
+      "Silent-updates.md"
+    ],
+    "sourceCommit": "cb0add4808a8ece040ffc76668bce290bcf8a65f",
+    "sha256": "4b54e378ff42f02d0d79dbe4936d168800ed25aecde5d9db37cce3677599a93b",
+    "scope": "Reviewed genuine natural34-to35 exact release/installed source and preservation evidence; integrated local9023 production separately identified; no new GUI/layout/image claims."
+  },
+  "publicationProofHistory": [
+    {
+      "fileCount": 7,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "90834942e562c1e9828b5a406b6df46a546ae8fa",
+      "sourceCommit": "91cebecd4974f745751fbfd23aceeec39fbe9d68",
+      "blobs": [
+        {
+          "path": "Silent-updates.md",
+          "sha256": "76fed5052f49af2e8824464c472b12a72ada3a3433497a59fb6fa95e8c360a39"
+        }
+      ],
+      "unchangedGuides": "Other six maintained guides retain their preceding stored-content proof.",
+      "evidenceSource": "Coordinating task fetched and matched exact prepared guide bytes; all seven maintained guides and new wiki commit messages passed publication-language scan with zero findings.",
+      "liveInterface": "UNVERIFIED: no live wiki interface interaction."
+    },
+    {
+      "fileCount": 7,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "0b1263c8b709f420b1e293850a075e09e9342750",
+      "sourceCommit": "891fe49f89914d088278c2d29a84d61ce30b43cd",
+      "blobs": [
+        {
+          "path": "Silent-updates.md",
+          "sha256": "23a3d33a8cf069636447125a7a2cce74436c2ccf719b5b8379932db3d3be28c9"
+        }
+      ],
+      "evidenceSource": "Coordinating task reported exact raw stored byte match, all seven maintained guides publication-language scan with zero findings, and exact remote ref readback.",
+      "liveInterface": "UNVERIFIED: no live wiki interaction."
+    },
+    {
+      "fileCount": 7,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "9689e37ed3926f512c4752bbda2bd24c89a659e9",
+      "sourceCommit": "3a8213e6b99f914e0dc6a0d901911466663d5c81",
+      "blobs": [
+        {
+          "path": "Silent-updates.md",
+          "sha256": "4c3a5f353d015047224a98b9349b186c4129e71a6195bd34c6f7fbbb9a9fe92c"
+        }
+      ],
+      "evidenceSource": "Coordinating task verified exact stored article bytes; exact master ref also independently read back through git ls-remote.",
+      "liveInterface": "UNVERIFIED: no live wiki interaction."
+    },
+    {
+      "fileCount": 7,
+      "sourceBlobReadbackMatched": true,
+      "ref": "refs/heads/master",
+      "commit": "32f961e8090d5b8fc79cc2e108139bae618a3831",
+      "sourceCommit": "2098090699c6029c47fb1e432742b7cc51834350",
+      "blobs": [
+        {
+          "path": "Silent-updates.md",
+          "sha256": "a915e03aba5cb76a3341c75a8dabe14dc3ef00bd5f7857208999b7adbacf804b"
+        }
+      ],
+      "evidenceSource": "Coordinating task reported stored raw article equal to source209 and publication scan zero across seven maintained guides.",
+      "liveInterface": "UNVERIFIED: no live wiki interaction."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840"><title>regex normal bilingual light design proposal</title><desc>Authored design reference with synthetic values. Not a running application or screenshot.</desc>
+<rect x="0" y="0" width="1280" height="840" rx="0" fill="#F9F9FF"/>
+<text x="24" y="38" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">Regular expression</text>
+<text x="24" y="70" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="22" font-weight="600">正則表達式</text>
+<rect x="24" y="84" width="1080" height="72" rx="8" fill="#E9EDF5"/>
+<path d="M32 156H1096" stroke="#73777F" stroke-width="1"/>
+<text x="36" y="101" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">Search</text>
+<text x="36" y="121" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">搜尋</text>
+<text x="36" y="146" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400"></text>
+<rect x="1112" y="92" width="68" height="56" rx="28.0" fill="#D6E3FF"/>
+<text x="1124" y="113" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Regex</text>
+<text x="1124" y="133" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">正則</text>
+<text x="1196" y="113" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Clear</text>
+<text x="1196" y="133" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">清除</text>
+<defs><clipPath id="body"><rect x="0" y="164" width="1264" height="562"/></clipPath></defs><g clip-path="url(#body)"><g transform="translate(0 0)">
+<rect x="24" y="166" width="108" height="56" rx="6" fill="#D6E3FF"/>
+<text x="36" y="186" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Test</text>
+<text x="36" y="206" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">測試</text>
+<text x="152" y="186" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Replace</text>
+<text x="152" y="206" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">取代</text>
+<text x="268" y="186" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Explain</text>
+<text x="268" y="206" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">解說</text>
+<text x="384" y="186" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Library</text>
+<text x="384" y="206" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">資料庫</text>
+<rect x="24" y="250" width="1120" height="72" rx="8" fill="#D6E3FF"/>
+<path d="M32 322H1136" stroke="#345E9C" stroke-width="2"/>
+<text x="36" y="267" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">Pattern</text>
+<text x="36" y="287" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">模式</text>
+<text x="36" y="312" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Ethernet</text>
+<rect x="1156" y="258" width="100" height="56" rx="28.0" fill="#D6E3FF"/>
+<text x="1168" y="279" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Flags</text>
+<text x="1168" y="299" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">選項</text>
+<rect x="24" y="346" width="608.0" height="160" rx="8" fill="#F0F3FA" stroke="#73777F"/>
+<text x="36" y="370" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="600">Test text</text>
+<text x="36" y="390" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="600">測試文字</text>
+<text x="36" y="422" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Ethernet</text>
+<rect x="648.0" y="346" width="608.0" height="160" rx="8" fill="#F0F3FA" stroke="#73777F"/>
+<text x="660.0" y="370" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="600">Matches</text>
+<text x="660.0" y="390" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="600">相符結果</text>
+<text x="660.0" y="422" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Ethernet</text>
+</g></g>
+<rect x="0" y="726" width="1280" height="114" rx="0" fill="#F0F3FA"/>
+<path d="M0 726H1280" stroke="#C3C6CF"/>
+<text x="24" y="748" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">1 match · bounded local execution</text>
+<text x="24" y="768" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">1 個結果 · 本機限時執行</text>
+<rect x="980" y="780" width="128" height="56" rx="28.0" fill="#D6E3FF"/>
+<text x="992" y="801" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Cancel</text>
+<text x="992" y="821" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">取消</text>
+<rect x="1116" y="780" width="140" height="56" rx="28.0" fill="#345E9C"/>
+<text x="1128" y="801" fill="#FFFFFF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Use pattern</text>
+<text x="1128" y="821" fill="#FFFFFF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">採用模式</text>
+</svg>

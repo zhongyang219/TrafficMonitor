@@ -3,6 +3,11 @@
 //
 
 #include "stdafx.h"
+#include "NativeMaterial/AlertDialog.h"
+#include "NativeDashboard/Workspace.h"
+#include "NativeSettings/Settings.h"
+#include "NativeUpdate/SilentUpdater.h"
+#include "NativePreferences/Text.h"
 #include "TrafficMonitor.h"
 #include "TrafficMonitorDlg.h"
 #include "afxdialogex.h"
@@ -18,6 +23,7 @@
 #include "WineTaskbarDlg.h"
 #include "TaskbarHelper.h"
 #include "SkinManager.h"
+#include "NativeMenus/SearchableMenu.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -128,6 +134,7 @@ BEGIN_MESSAGE_MAP(CTrafficMonitorDlg, CDialog)
     ON_MESSAGE(WM_REOPEN_TASKBAR_WND, &CTrafficMonitorDlg::OnReopenTaksbarWnd)
     ON_COMMAND(ID_OPEN_TASK_MANAGER, &CTrafficMonitorDlg::OnOpenTaskManager)
     ON_MESSAGE(WM_SETTINGS_APPLIED, &CTrafficMonitorDlg::OnSettingsApplied)
+    ON_MESSAGE(WM_APP + 0x45A, &CTrafficMonitorDlg::OnSilentUpdatePulse)
     ON_COMMAND(ID_DISPLAY_SETTINGS, &CTrafficMonitorDlg::OnDisplaySettings)
     ON_WM_LBUTTONUP()
     ON_COMMAND(ID_REFRESH_CONNECTION_LIST, &CTrafficMonitorDlg::OnRefreshConnectionList)
@@ -754,6 +761,16 @@ void CTrafficMonitorDlg::BackupHistoryTrafficFile()
 
 void CTrafficMonitorDlg::_OnOptions(int tab, CWnd* pParent)
 {
+    if (!NativeSettings::Show(pParent, tab, [this](const NativeSettings::Values& values)
+    {
+        COptionsDlg carrier(0, this);
+        carrier.m_tab1_dlg.m_data = theApp.m_main_wnd_data;
+        carrier.m_tab2_dlg.m_data = theApp.m_taskbar_data;
+        carrier.m_tab3_dlg.m_data = theApp.m_general_data;
+        carrier.m_tab3_dlg.SetMonitorTimeSpanBaseline(theApp.m_general_data.monitor_time_span);
+        values.Patch(carrier.m_tab1_dlg.m_data, carrier.m_tab2_dlg.m_data, carrier.m_tab3_dlg.m_data);
+        ApplySettings(carrier);
+    })) return;
     COptionsDlg optionsDlg(tab, pParent);
 
     //将选项设置数据传递给选项设置对话框
@@ -825,7 +842,7 @@ void CTrafficMonitorDlg::ApplySettings(COptionsDlg& optionsDlg)
     if (optionsDlg.m_tab3_dlg.IsAutoRunModified())
     {
         if (!theApp.SetAutoRun(theApp.m_general_data.auto_run, theApp.m_general_data.auto_run_by_task_scheduler))
-            MessageBox(CCommon::LoadText(IDS_SET_AUTO_RUN_FAILED_WARNING), NULL, MB_ICONWARNING | MB_OK);
+            NativeMaterial::Alert(m_hWnd, CCommon::LoadText(IDS_SET_AUTO_RUN_FAILED_WARNING), MB_ICONWARNING | MB_OK);
     }
 
     if (optionsDlg.m_tab3_dlg.IsShowAllInterfaceModified() || is_connections_hide_changed)
@@ -1179,6 +1196,12 @@ BOOL CTrafficMonitorDlg::OnInitDialog()
 
     SetTimer(TASKBAR_TIMER, 100, NULL);
 
+    NativeUpdate::Start(theApp.m_general_data.check_update_when_start);
+    ::SetTimer(m_hWnd, 0x7B51, 1000, [](HWND window, UINT, UINT_PTR, DWORD)
+    {
+        ::PostMessageW(window, WM_APP + 0x45A, 0, 0);
+    });
+
     return TRUE;  // 除非将焦点设置到控件，否则返回 TRUE
 }
 
@@ -1476,7 +1499,7 @@ void CTrafficMonitorDlg::DoMonitorAcquisition()
             }
             __except (EXCEPTION_EXECUTE_HANDLER)
             {
-                AfxMessageBox(error_info, MB_ICONERROR | MB_OK);
+                NativeMaterial::Alert(error_info, MB_ICONERROR | MB_OK);
             }
         };
 
@@ -1484,7 +1507,7 @@ void CTrafficMonitorDlg::DoMonitorAcquisition()
         auto monitor_error_message{ OpenHardwareMonitorApi::GetErrorMessage() };
         if (!monitor_error_message.empty())
         {
-            AfxMessageBox(monitor_error_message.c_str(), MB_ICONERROR | MB_OK);
+            NativeMaterial::Alert(monitor_error_message.c_str(), MB_ICONERROR | MB_OK);
         }
         //theApp.m_cpu_temperature = theApp.m_pMonitor->CpuTemperature();
         theApp.m_gpu_temperature = theApp.m_pMonitor->GpuTemperature();
@@ -1761,7 +1784,7 @@ void CTrafficMonitorDlg::OnTimer(UINT_PTR nIDEvent)
                         {
                             //弹出错误信息
                             m_cannot_insert_to_task_bar_warning = false;
-                            MessageBox(CCommon::LoadText(IDS_CONNOT_INSERT_TO_TASKBAR, CCommon::IntToString(m_tBarDlg->GetErrorCode())), NULL, MB_ICONWARNING);
+                            NativeMaterial::Alert(m_hWnd, CCommon::LoadText(IDS_CONNOT_INSERT_TO_TASKBAR, CCommon::IntToString(m_tBarDlg->GetErrorCode())), MB_ICONWARNING);
                         }
                     }
                 }
@@ -2091,7 +2114,7 @@ void CTrafficMonitorDlg::OnRButtonUp(UINT nFlags, CPoint point)
     //更新插件子菜单
     theApp.UpdatePluginMenu(&theApp.m_main_menu_plugin_sub_menu, plugin, 2);
 
-    pContextMenu->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point1.x, point1.y, this); //在指定位置显示弹出菜单
+    NativeMenus::Track(pContextMenu, TPM_LEFTALIGN | TPM_RIGHTBUTTON, point1.x, point1.y, this); //在指定位置显示弹出菜单
 
     CDialog::OnRButtonUp(nFlags, point1);
 }
@@ -2206,34 +2229,107 @@ void CTrafficMonitorDlg::OnClose()
 }
 
 
+bool CTrafficMonitorDlg::SetupAdapterEligible(ULONG index)
+{
+    int matches = 0;
+    for (size_t i = 0; i < m_connections.size(); ++i)
+        if (GetConnectIfTable(static_cast<int>(i)).dwIndex == index) ++matches;
+    return matches == 1;
+}
+
+NativeDashboard::Setup::Selection CTrafficMonitorDlg::SetupSelection()
+{
+    using namespace NativeDashboard::Setup;
+    Selection result;
+    result.mode = theApp.m_cfg_data.m_select_all ? Mode::All : (theApp.m_cfg_data.m_auto_select ? Mode::Automatic : Mode::One);
+    if (result.mode == Mode::One && m_connection_selected >= 0 && m_connection_selected < static_cast<int>(m_connections.size()))
+    {
+        const auto current = GetConnectIfTable(m_connection_selected);
+        const auto discovered = Discover();
+        for (const auto& adapter : discovered.adapters)
+            if (adapter.index == current.dwIndex) result.guid = adapter.guid;
+    }
+    return result;
+}
+
+bool CTrafficMonitorDlg::ApplySetupSelection(const NativeDashboard::Setup::Selection& selection, std::uint64_t expectedEpoch)
+{
+    using namespace NativeDashboard::Setup;
+    const auto current = Discover();
+    if (current.error || current.epoch != expectedEpoch || (selection.mode == Mode::All && !current.allAllowed)) return false;
+    int resolved = -1;
+    if (selection.mode == Mode::One)
+    {
+        for (const auto& adapter : current.adapters)
+        {
+            if (adapter.guid != selection.guid) continue;
+            for (size_t i = 0; i < m_connections.size(); ++i)
+                if (GetConnectIfTable(static_cast<int>(i)).dwIndex == adapter.index)
+                {
+                    if (resolved != -1) return false;
+                    resolved = static_cast<int>(i);
+                }
+        }
+        if (resolved < 0) return false;
+    }
+    const auto before = SetupSelection();
+    if (before.mode != selection.mode || (selection.mode == Mode::One && before.guid != selection.guid))
+    {
+        if (selection.mode == Mode::Automatic) AutoSelect();
+        if (selection.mode == Mode::One)
+        {
+            m_connection_selected = resolved;
+            theApp.m_cfg_data.m_connection_name = GetConnection(resolved).description_2;
+            m_connection_name_preferd = theApp.m_cfg_data.m_connection_name;
+        }
+        theApp.m_cfg_data.m_auto_select = selection.mode == Mode::Automatic;
+        theApp.m_cfg_data.m_select_all = selection.mode == Mode::All;
+        m_connection_change_flag = true;
+    }
+    theApp.SaveConfig();
+    CIniHelper stored(theApp.m_config_path);
+    const auto after = SetupSelection();
+    return after.mode == selection.mode && (selection.mode != Mode::One || after.guid == selection.guid)
+        && stored.GetBool(L"connection", L"auto_select", !theApp.m_cfg_data.m_auto_select) == theApp.m_cfg_data.m_auto_select
+        && stored.GetBool(L"connection", L"select_all", !theApp.m_cfg_data.m_select_all) == theApp.m_cfg_data.m_select_all
+        && (selection.mode != Mode::One || stored.GetString(L"connection", L"connection_name", L"") == CCommon::StrToUnicode(theApp.m_cfg_data.m_connection_name.c_str()));
+}
+
+bool CTrafficMonitorDlg::SetSetupTaskbar(bool visible)
+{
+    if (theApp.m_cfg_data.m_show_task_bar_wnd != visible) OnShowTaskBarWnd();
+    else theApp.SaveConfig();
+    return SetupTaskbarMatches(visible);
+}
+
+bool CTrafficMonitorDlg::SetupTaskbarMatches(bool visible) const
+{
+    CIniHelper stored(theApp.m_config_path);
+    return theApp.m_cfg_data.m_show_task_bar_wnd == visible
+        && (m_tBarDlg != nullptr && ::IsWindow(m_tBarDlg->GetSafeHwnd())) == visible
+        && stored.GetBool(L"config", L"show_task_bar_wnd", !visible) == visible;
+}
+
 BOOL CTrafficMonitorDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 {
     // TODO: 在此添加专用代码和/或调用基类
     UINT uMsg = LOWORD(wParam);
-    if (uMsg == ID_SELECT_ALL_CONNECTION)
+    if (uMsg == ID_SELECT_ALL_CONNECTION || uMsg == ID_SELETE_CONNECTION
+        || (uMsg > ID_SELECT_ALL_CONNECTION && uMsg <= ID_SELECT_ALL_CONNECTION + m_connections.size()))
     {
-        theApp.m_cfg_data.m_select_all = true;
-        theApp.m_cfg_data.m_auto_select = false;
-        m_connection_change_flag = true;
-    }
-    //选择了“选择网络连接”子菜单中项目时的处理
-    if (uMsg == ID_SELETE_CONNECTION)   //选择了“自动选择”菜单项
-    {
-        AutoSelect();
-        theApp.m_cfg_data.m_auto_select = true;
-        theApp.m_cfg_data.m_select_all = false;
-        theApp.SaveConfig();
-        m_connection_change_flag = true;
-    }
-    if (uMsg > ID_SELECT_ALL_CONNECTION && uMsg <= ID_SELECT_ALL_CONNECTION + m_connections.size()) //选择了一个网络连接
-    {
-        m_connection_selected = uMsg - ID_SELECT_ALL_CONNECTION - 1;
-        theApp.m_cfg_data.m_connection_name = GetConnection(m_connection_selected).description_2;
-        m_connection_name_preferd = theApp.m_cfg_data.m_connection_name;
-        theApp.m_cfg_data.m_auto_select = false;
-        theApp.m_cfg_data.m_select_all = false;
-        theApp.SaveConfig();
-        m_connection_change_flag = true;
+        using namespace NativeDashboard::Setup;
+        const auto discovery = Discover();
+        Selection requested;
+        if (uMsg == ID_SELECT_ALL_CONNECTION) requested.mode = Mode::All;
+        else if (uMsg != ID_SELETE_CONNECTION)
+        {
+            requested.mode = Mode::One;
+            const auto row = GetConnectIfTable(uMsg - ID_SELECT_ALL_CONNECTION - 1);
+            for (const auto& adapter : discovery.adapters)
+                if (adapter.index == row.dwIndex) requested.guid = adapter.guid;
+        }
+        ApplySetupSelection(requested, discovery.epoch);
+        return TRUE;
     }
 #ifdef DEBUG
     if (uMsg == ID_CMD_TEST)
@@ -2274,7 +2370,7 @@ void CTrafficMonitorDlg::OnInitMenu(CMenu* pMenu)
     pMenu->CheckMenuItem(ID_SHOW_CPU_MEMORY, MF_BYCOMMAND | (theApp.m_cfg_data.m_show_more_info ? MF_CHECKED : MF_UNCHECKED));
     pMenu->CheckMenuItem(ID_MOUSE_PENETRATE, MF_BYCOMMAND | (theApp.m_main_wnd_data.m_mouse_penetrate ? MF_CHECKED : MF_UNCHECKED));
     pMenu->CheckMenuItem(ID_SHOW_TASK_BAR_WND, MF_BYCOMMAND | (theApp.m_cfg_data.m_show_task_bar_wnd ? MF_CHECKED : MF_UNCHECKED));
-    pMenu->CheckMenuItem(ID_SHOW_MAIN_WND, MF_BYCOMMAND | (!theApp.m_cfg_data.m_hide_main_window ? MF_CHECKED : MF_UNCHECKED));
+    pMenu->CheckMenuItem(ID_SHOW_MAIN_WND, MF_BYCOMMAND | MF_UNCHECKED);
     pMenu->CheckMenuItem(ID_ALOW_OUT_OF_BORDER, MF_BYCOMMAND | (theApp.m_main_wnd_data.m_alow_out_of_border ? MF_CHECKED : MF_UNCHECKED));
 
     //设置“选择连接”子菜单项中各单选项的选择状态
@@ -2422,7 +2518,7 @@ afx_msg LRESULT CTrafficMonitorDlg::OnNotifyIcon(WPARAM wParam, LPARAM lParam)
             CPoint point1;  //定义一个用于确定光标位置的位置
             GetCursorPos(&point1);  //获取当前光标的位置，以便使得菜单可以跟随光标
             theApp.m_main_menu.GetSubMenu(0)->SetDefaultItem(-1);       //设置没有默认菜单项
-            theApp.m_main_menu.GetSubMenu(0)->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point1.x, point1.y, this); //在指定位置显示弹出菜单
+            NativeMenus::Track(theApp.m_main_menu.GetSubMenu(0), TPM_LEFTALIGN | TPM_RIGHTBUTTON, point1.x, point1.y, this); //在指定位置显示弹出菜单
 
             CheckWindowPos();
         }
@@ -2464,8 +2560,193 @@ void CTrafficMonitorDlg::OnShowNotifyIcon()
 }
 
 
+static std::wstring UpdateSystemMessage(DWORD code)
+{
+    if (!code) return {};
+    wchar_t* buffer = nullptr;
+    const DWORD length = ::FormatMessageW(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+        nullptr, code, 0, reinterpret_cast<LPWSTR>(&buffer), 0, nullptr);
+    CString text;
+    if (length && buffer) text = buffer;
+    if (buffer) ::LocalFree(buffer);
+    text.Trim();
+    return std::wstring(text.GetString());
+}
+
+void CTrafficMonitorDlg::BeginManualUpdateCheck()
+{
+    const auto status = NativeUpdate::GetStatus();
+    m_updateUi.manualActive = true;
+    m_updateUi.manualBaseline = status.completed;
+    m_updateUi.dismissed = false;
+    m_updateUi.deferred = false;      // A person-requested check brings a postponed update back.
+    m_updateUi.restartFailed = false;
+    m_updateManualTick = ::GetTickCount64();
+    NativeUpdate::RequestManualCheck();
+    RefreshUpdateBanner();
+}
+
+void CTrafficMonitorDlg::RefreshUpdateBanner()
+{
+    using namespace NativeUpdate;
+    auto status = GetStatus();
+    if (m_updateUi.manualActive)
+        m_updateUi.waitedMilliseconds = ::GetTickCount64() - m_updateManualTick;
+    const auto mode = Banner::ChooseMode(status, m_updateUi);
+    if (mode == Banner::Mode::Hidden)
+    {
+        if (m_updateBanner.GetSafeHwnd()) m_updateBanner.Hide();
+        m_updateBannerKey.Empty();
+        return;
+    }
+    if (mode == Banner::Mode::Failed && (status.phase == Phase::Disabled || status.phase == Phase::Stopped))
+    {
+        // The service never acknowledged the request; say so instead of waiting.
+        status.stage = L"updater-unavailable";
+        status.error = ERROR_NOT_SUPPORTED;
+    }
+    const auto pair = [](const Banner::Text& text) { return NativePreferences::Pair(text.english.c_str(), text.chinese.c_str()); };
+    const std::wstring systemMessage = UpdateSystemMessage(status.error);
+    NativeUpdate::BannerWindow::Content content;
+    content.headline = pair(Banner::Headline(mode, status));
+    content.detail = pair(Banner::Detail(mode, status, systemMessage));
+    const CString notes = NativePreferences::Pair(L"Release notes", L"發行說明");
+    switch (mode)
+    {
+    case Banner::Mode::Ready:
+        content.primary = NativePreferences::Pair(L"Restart to install update", L"重新啟動以安裝更新");
+        content.secondary = NativePreferences::Pair(L"Later", L"稍後");
+        content.notes = notes;
+        break;
+    case Banner::Mode::WaitingToRestart:
+        content.secondary = NativePreferences::Pair(L"Cancel restart", L"取消重新啟動");
+        content.notes = notes;
+        break;
+    case Banner::Mode::Failed:
+        content.primary = NativePreferences::Pair(L"Check again", L"再檢查");
+        content.secondary = NativePreferences::Pair(L"Dismiss", L"關閉");
+        break;
+    default:
+        content.secondary = NativePreferences::Pair(L"Dismiss", L"關閉");
+        break;
+    }
+    if (mode == Banner::Mode::Ready || mode == Banner::Mode::WaitingToRestart)
+        content.url = CString(status.releaseUrl.c_str());
+    // Present only when something changed, so a visible banner never flickers once a second.
+    const CString key = content.headline + L"|" + content.detail + L"|" + content.primary + L"|" + content.secondary
+        + L"|" + content.url + L"|" + (NativePreferences::EffectiveAppearance() == NativeMaterial::Appearance::Dark ? L"d" : L"l");
+    if (m_updateBanner.GetSafeHwnd() && m_updateBanner.IsShown() && key == m_updateBannerKey) return;
+    if (!m_updateBanner.GetSafeHwnd())
+    {
+        if (!m_updateBanner.Create()) return;
+        m_updateBanner.onCommand = [this](UINT id) { OnUpdateBannerCommand(id); };
+    }
+    m_updateBannerKey = key;
+    m_updateBanner.Present(content);
+}
+
+void CTrafficMonitorDlg::OnUpdateBannerCommand(UINT id)
+{
+    using namespace NativeUpdate;
+    const auto mode = Banner::ChooseMode(GetStatus(), m_updateUi);
+    if (id == BannerWindow::Primary)
+    {
+        if (mode == Banner::Mode::Failed)
+        {
+            BeginManualUpdateCheck();
+            return;
+        }
+        if (mode == Banner::Mode::Ready)
+        {
+            // The person's explicit choice. The pulse still waits for a quiet interface.
+            m_updateUi.restartRequested = true;
+            m_updateUi.restartFailed = false;
+        }
+    }
+    else
+    {
+        if (mode == Banner::Mode::Ready) m_updateUi.deferred = true;                 // Later: no restart this session.
+        else if (mode == Banner::Mode::WaitingToRestart) m_updateUi.restartRequested = false;
+        else { m_updateUi.dismissed = true; m_updateUi.restartFailed = false; }
+    }
+    RefreshUpdateBanner();
+    if (id == BannerWindow::Primary) PostMessage(WM_APP + 0x45A);
+}
+
+bool CTrafficMonitorDlg::IsUpdateInterfaceQuiet()
+{
+    if (!NativeSettings::IsSafeToRestart() || !IsWindowEnabled() || m_menu_popuped)
+        return false;
+
+    GUITHREADINFO gui{ sizeof(gui) };
+    if (!::GetGUIThreadInfo(::GetCurrentThreadId(), &gui) || gui.hwndCapture
+        || (gui.flags & (GUI_INMENUMODE | GUI_INMOVESIZE | GUI_POPUPMENUMODE | GUI_SYSTEMMENUMODE)))
+        return false;
+    for (const auto& dialog : CBaseDialog::AllUniqueHandels())
+        if (::IsWindow(dialog.second)) return false;
+
+    struct WindowState { HWND main; HWND taskbar; HWND banner; HWND mainTooltip; HWND taskbarTooltip; bool busy; } state{
+        m_hWnd, IsTaskbarWndValid() ? m_tBarDlg->GetSafeHwnd() : nullptr, m_updateBanner.GetSafeHwnd(),
+        m_tool_tips.GetSafeHwnd(), IsTaskbarWndValid() ? m_tBarDlg->m_tool_tips.GetSafeHwnd() : nullptr, false };
+    const BOOL enumerated = ::EnumThreadWindows(::GetCurrentThreadId(), [](HWND window, LPARAM parameter) -> BOOL
+    {
+        auto& current = *reinterpret_cast<WindowState*>(parameter);
+        // The update banner itself is non-modal and must not count as open work.
+        if (window != current.main && window != current.taskbar && window != current.banner && ::IsWindowVisible(window))
+        {
+            // Only our two passive status tooltips are exempt, never arbitrary tool windows.
+            const HWND expectedOwner = window == current.mainTooltip ? current.main
+                : window == current.taskbarTooltip ? current.taskbar : nullptr;
+            wchar_t className[32]{};
+            const bool passiveTooltip = expectedOwner && ::GetWindow(window, GW_OWNER) == expectedOwner
+                && ::GetClassNameW(window, className, _countof(className)) > 0
+                && wcscmp(className, L"tooltips_class32") == 0;
+            if (!passiveTooltip) current.busy = true;
+        }
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(&state));
+    return enumerated && !state.busy;
+}
+
+LRESULT CTrafficMonitorDlg::OnSilentUpdatePulse(WPARAM, LPARAM)
+{
+    using namespace NativeUpdate;
+    if (m_updateUiClosing) return 0;
+    SetEnabled(theApp.m_general_data.check_update_when_start);
+    RefreshUpdateBanner();
+    const auto status = GetStatus();
+    if (m_updateUi.restartRequested && status.phase == Phase::Failed)
+    {
+        // A chosen restart that could not be prepared keeps its exact error on screen.
+        m_updateUi.restartRequested = false;
+        m_updateUi.restartFailed = true;
+        RefreshUpdateBanner();
+        return 0;
+    }
+    if (status.phase != Phase::Ready) return 0;
+    // Restart is the person's choice. Only an explicitly enabled automatic-restart preference
+    // (off by default) may start it without a click, and never after Later.
+    const bool automatic = !m_updateUi.restartRequested && theApp.m_general_data.check_update_when_start && AutomaticRestartEnabled();
+    if (!m_updateUi.restartRequested && !automatic) return 0;
+    if (!Banner::ShouldPrepareRestart(status, m_updateUi, automatic, IsUpdateInterfaceQuiet())) return 0;
+
+    if (PrepareRestart(m_updateUi.restartRequested))
+    {
+        // Nested dispatch gives MFC an actual WM_CLOSE context without allowing
+        // queued input between the cooperative safety decision and normal saves.
+        m_updateUiClosing = true;
+        ::SendMessageW(m_hWnd, WM_CLOSE, 0, 0);
+        return 0; // The close path may destroy the window; do not access it again.
+    }
+    return 0;
+}
+
 void CTrafficMonitorDlg::OnDestroy()
 {
+    m_updateUiClosing = true;
+    ::KillTimer(m_hWnd, 0x7B51);
+    NativeUpdate::Stop();
+    if (m_updateBanner.GetSafeHwnd()) m_updateBanner.DestroyWindow();
     CDialog::OnDestroy();
 
     //程序退出时删除通知栏图标
@@ -2544,7 +2825,7 @@ void CTrafficMonitorDlg::OnMousePenetrate()
     //设置鼠标穿透后，弹出消息提示用户如何关闭鼠标穿透
     if (theApp.m_main_wnd_data.m_mouse_penetrate && theApp.m_show_mouse_panetrate_tip)
     {
-        if (MessageBox(CCommon::LoadText(IDS_MOUSE_PENETRATE_TIP_INFO), NULL, MB_ICONINFORMATION | MB_OKCANCEL) == IDCANCEL)        //点击“取消”后不再提示
+        if (NativeMaterial::Alert(m_hWnd, CCommon::LoadText(IDS_MOUSE_PENETRATE_TIP_INFO), MB_ICONINFORMATION | MB_OKCANCEL) == IDCANCEL)        //点击“取消”后不再提示
         {
             theApp.m_show_mouse_panetrate_tip = false;
         }
@@ -2613,24 +2894,27 @@ LRESULT CTrafficMonitorDlg::OnTaskBarCreated(WPARAM wParam, LPARAM lParam)
 
 void CTrafficMonitorDlg::OnShowMainWnd()
 {
-    // TODO: 在此添加命令处理程序代码
-    if (!theApp.m_cfg_data.m_hide_main_window)
+    NativeDashboard::Open(this, theApp.m_general_data.monitor_time_span, [this]()
     {
-        ShowWindow(SW_HIDE);
-        theApp.m_cfg_data.m_hide_main_window = true;
-        //隐藏主窗口后，如果没有显示通知栏图标，则将其显示出来
-        if (!theApp.m_general_data.show_notify_icon && theApp.IsForceShowNotifyIcon())
+        // TODO: 在此添加命令处理程序代码
+        if (!theApp.m_cfg_data.m_hide_main_window)
         {
-            AddNotifyIcon();
-            theApp.m_general_data.show_notify_icon = true;
+            ShowWindow(SW_HIDE);
+            theApp.m_cfg_data.m_hide_main_window = true;
+            //隐藏主窗口后，如果没有显示通知栏图标，则将其显示出来
+            if (!theApp.m_general_data.show_notify_icon && theApp.IsForceShowNotifyIcon())
+            {
+                AddNotifyIcon();
+                theApp.m_general_data.show_notify_icon = true;
+            }
         }
-    }
-    else
-    {
-        ShowWindow(SW_RESTORE);
-        theApp.m_cfg_data.m_hide_main_window = false;
-    }
-    theApp.SaveConfig();
+        else
+        {
+            ShowWindow(SW_RESTORE);
+            theApp.m_cfg_data.m_hide_main_window = false;
+        }
+        theApp.SaveConfig();
+    });
 }
 
 
@@ -3014,7 +3298,7 @@ void CTrafficMonitorDlg::OnPluginOptions()
             //显示插件的选项设置
             auto rtn = plugin->ShowOptionsDialog(GetSafeHwnd());
             if (rtn == ITMPlugin::OR_OPTION_NOT_PROVIDED)
-                MessageBox(CCommon::LoadText(IDS_PLUGIN_NO_OPTIONS_INFO), nullptr, MB_ICONINFORMATION | MB_OK);
+                NativeMaterial::Alert(m_hWnd, CCommon::LoadText(IDS_PLUGIN_NO_OPTIONS_INFO), MB_ICONINFORMATION | MB_OK);
         }
     }
 }
@@ -3054,7 +3338,7 @@ void CTrafficMonitorDlg::OnPluginOptionsTaksbar()
                 m_tBarDlg->WidthChanged();
             }
             if (rtn == ITMPlugin::OR_OPTION_NOT_PROVIDED)
-                MessageBox(CCommon::LoadText(IDS_PLUGIN_NO_OPTIONS_INFO), nullptr, MB_ICONINFORMATION | MB_OK);
+                NativeMaterial::Alert(m_hWnd, CCommon::LoadText(IDS_PLUGIN_NO_OPTIONS_INFO), MB_ICONINFORMATION | MB_OK);
         }
     }
 }

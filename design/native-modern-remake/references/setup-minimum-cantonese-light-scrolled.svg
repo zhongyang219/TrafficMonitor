@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640"><title>setup minimum cantonese light design proposal</title><desc>Authored design reference with synthetic values. Not a running application or screenshot.</desc>
+<rect x="0" y="0" width="760" height="640" rx="0" fill="#F9F9FF"/>
+<text x="24" y="36" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">第 1 步，共 4 步 · 介面偏好</text>
+<text x="24" y="68" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">語言、外觀及訊息風格</text>
+<defs><clipPath id="form"><rect x="24" y="96" width="712" height="440"/></clipPath></defs><g clip-path="url(#form)"><g transform="translate(0 -80)">
+<text x="24" y="116" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="18" font-weight="600">語言與外觀</text>
+<text x="656" y="115" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">詳細資料</text>
+<text x="24" y="160" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">介面語言</text>
+<rect x="344.40000000000003" y="140" width="391.6" height="40" rx="4" fill="#F9F9FF" stroke="#73777F"/>
+<text x="360.40000000000003" y="166" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="400">廣東話</text>
+<path d="M704.0 157.0l6 6 6 -6" fill="none" stroke="#43474E" stroke-width="2"/>
+<path d="M24 200H736" stroke="#C3C6CF"/>
+<text x="24" y="224" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">外觀</text>
+<rect x="344.40000000000003" y="204" width="391.6" height="40" rx="4" fill="#F9F9FF" stroke="#73777F"/>
+<text x="360.40000000000003" y="230" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="400">跟隨系統</text>
+<path d="M704.0 221.0l6 6 6 -6" fill="none" stroke="#43474E" stroke-width="2"/>
+<path d="M24 264H736" stroke="#C3C6CF"/>
+<rect x="24" y="280" width="712" height="48" rx="12" fill="#F0F3FA"/>
+<text x="40" y="304" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">預覽：監察已準備好</text>
+<rect x="24" y="352" width="188" height="40" rx="20.0" fill="#345E9C"/>
+<text x="36" y="373" fill="#FFFFFF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">套用介面偏好</text>
+<text x="232" y="373" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">用已儲存值</text>
+<text x="368" y="373" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">重設</text>
+<text x="24" y="428" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">英文訊息風格</text>
+<text x="704" y="428" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="600">5</text>
+<rect x="32" y="468" width="680" height="4" rx="2" fill="#D6E3FF"/>
+<rect x="32" y="468" width="680" height="4" rx="2" fill="#345E9C"/>
+<rect x="31.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="201.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="371.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="541.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="711.0" y="469" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="702" y="460" width="20" height="20" rx="10" fill="#345E9C"/>
+<text x="24" y="508" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="500">廣東話訊息風格</text>
+<text x="704" y="508" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="16" font-weight="600">5</text>
+<rect x="32" y="548" width="680" height="4" rx="2" fill="#D6E3FF"/>
+<rect x="32" y="548" width="680" height="4" rx="2" fill="#345E9C"/>
+<rect x="31.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="201.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="371.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="541.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="711.0" y="549" width="2" height="2" rx="1" fill="#FFFFFF"/>
+<rect x="702" y="540" width="20" height="20" rx="10" fill="#345E9C"/>
+<text x="24" y="588" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">訊息風格套用於此設定流程</text>
+</g></g>
+<rect x="740" y="96" width="8" height="440" rx="4" fill="#E9EDF5"/>
+<rect x="741" y="163.69230769230768" width="6" height="372.3076923076923" rx="3" fill="#43474E"/>
+<rect x="8" y="552" width="752" height="88" rx="0" fill="#F9F9FF"/>
+<path d="M24 552H736" stroke="#C3C6CF"/>
+<text x="24" y="574" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">繼續時儲存進度</text>
+<text x="36" y="609" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">上一步</text>
+<text x="132" y="609" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">儲存並關閉</text>
+<rect x="648" y="588" width="88" height="40" rx="20.0" fill="#345E9C"/>
+<text x="660" y="609" fill="#FFFFFF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">下一步</text>
+</svg>

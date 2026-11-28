@@ -2,6 +2,8 @@
 //
 
 #include "stdafx.h"
+#include "NativeMaterial/AlertDialog.h"
+#include "NativeMenus/SearchableMenu.h"
 #include "TrafficMonitor.h"
 #include "TaskBarDlg.h"
 #include "afxdialogex.h"
@@ -50,6 +52,7 @@ BEGIN_MESSAGE_MAP(CTaskBarDlg, CDialogEx)
     ON_WM_PAINT()
     ON_WM_CLOSE()
     ON_WM_LBUTTONUP()
+    ON_MESSAGE(WM_ENTERMENULOOP, &CTaskBarDlg::OnEnterMenuLoop)
     ON_MESSAGE(WM_EXITMENULOOP, &CTaskBarDlg::OnExitmenuloop)
     ON_MESSAGE(WM_TABLET_QUERYSYSTEMGESTURESTATUS, &CTaskBarDlg::OnTabletQuerysystemgesturestatus)
     ON_WM_MOUSEWHEEL()
@@ -83,7 +86,7 @@ void CTaskBarDlg::ShowInfo(CDC* pDC)
                 // 禁用D2D
                 theApp.m_taskbar_data.disable_d2d = true;
                 // 展示错误信息
-                ::MessageBox(NULL, CCommon::LoadText(IDS_UPDATE_TASKBARDLG_FAILED_TIP), NULL, MB_OK | MB_ICONWARNING);
+                NativeMaterial::Alert(nullptr, CCommon::LoadText(IDS_UPDATE_TASKBARDLG_FAILED_TIP), MB_OK | MB_ICONWARNING);
             }
         }
     }
@@ -1081,9 +1084,6 @@ void CTaskBarDlg::OnCancel()
 
 void CTaskBarDlg::OnRButtonUp(UINT nFlags, CPoint point)
 {
-    // TODO: 在此添加消息处理程序代码和/或调用默认值
-    m_menu_popuped = true;
-    m_tool_tips.Pop();
     ITMPlugin* plugin{};
     bool is_plugin_item_clicked = (CheckClickedItem(point) && m_clicked_item.IsPlugin() && m_clicked_item.PluginItem() != nullptr);
     if (is_plugin_item_clicked)
@@ -1096,8 +1096,8 @@ void CTaskBarDlg::OnRButtonUp(UINT nFlags, CPoint point)
         }
     }
 
-    CPoint point1;  //定义一个用于确定光标位置的位置
-    GetCursorPos(&point1);  //获取当前光标的位置，以便使得菜单可以跟随光标
+    CPoint screenPoint = point;
+    ClientToScreen(&screenPoint);
     CMenu* pMenu = (is_plugin_item_clicked ? theApp.m_taskbar_menu_plugin.GetSubMenu(0) : theApp.m_taskbar_menu.GetSubMenu(0));
     if (pMenu != nullptr)
     {
@@ -1117,9 +1117,10 @@ void CTaskBarDlg::OnRButtonUp(UINT nFlags, CPoint point)
         //更新插件子菜单
         theApp.UpdatePluginMenu(&theApp.m_taskbar_menu_plugin_sub_menu, plugin, 2);
         //弹出菜单
-        pMenu->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point1.x, point1.y, this);
+        NativeMenus::Track(pMenu, TPM_LEFTALIGN | TPM_RIGHTBUTTON, screenPoint.x, screenPoint.y, this);
+        return;
     }
-    CDialogEx::OnRButtonUp(nFlags, point1);
+    CDialogEx::OnRButtonUp(nFlags, point);
 }
 
 void CTaskBarDlg::OnInitMenu(CMenu* pMenu)
@@ -1127,7 +1128,7 @@ void CTaskBarDlg::OnInitMenu(CMenu* pMenu)
     CDialogEx::OnInitMenu(pMenu);
 
     // TODO: 在此处添加消息处理程序代码
-    pMenu->CheckMenuItem(ID_SHOW_MAIN_WND, MF_BYCOMMAND | (!theApp.m_cfg_data.m_hide_main_window ? MF_CHECKED : MF_UNCHECKED));
+    pMenu->CheckMenuItem(ID_SHOW_MAIN_WND, MF_BYCOMMAND | MF_UNCHECKED);
 
     pMenu->EnableMenuItem(ID_SELECT_ALL_CONNECTION, MF_BYCOMMAND | (theApp.m_general_data.show_all_interface ? MF_GRAYED : MF_ENABLED));
     pMenu->EnableMenuItem(ID_CHECK_UPDATE, MF_BYCOMMAND | (theApp.IsCheckingForUpdate() ? MF_GRAYED : MF_ENABLED));
@@ -1458,6 +1459,13 @@ void CTaskBarDlg::OnLButtonUp(UINT nFlags, CPoint point)
     }
 
     CDialogEx::OnLButtonUp(nFlags, point);
+}
+
+afx_msg LRESULT CTaskBarDlg::OnEnterMenuLoop(WPARAM, LPARAM)
+{
+    m_menu_popuped = true;
+    if (IsWindow(m_tool_tips.GetSafeHwnd())) m_tool_tips.Pop();
+    return 0;
 }
 
 afx_msg LRESULT CTaskBarDlg::OnExitmenuloop(WPARAM wParam, LPARAM lParam)

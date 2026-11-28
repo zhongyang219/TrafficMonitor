@@ -1,4 +1,20 @@
-**[简体中文](./README.md) | English**
+[Documentation website](https://ding-ding-projects.github.io/TrafficMonitor/)
+
+**English | [简体中文](./README_zh-CN.md)**
+
+## This fork: installer delivery first
+
+This is the maintained x64 fork at [Ding-Ding-Projects/TrafficMonitor](https://github.com/Ding-Ding-Projects/TrafficMonitor).
+Its unsigned Squirrel.Windows installer includes matching CRT/MFC runtime files. Fresh installed
+defaults enable login startup and the taskbar display while hiding the main floating window;
+saved settings survive updates. See [installation details](docs/features/installation/README.md),
+[build instructions](docs/build/README.md), and [current verification](HANDOFF.md).
+The native interface redesign and broader required features follow the installer foundation.
+Upstream documentation and attribution are retained below.
+
+Current screenshots are in the [Screenshots section of the main README](README.md#screenshots). The earlier 1.0.8 Explorer-taskbar capture is listed in the [screenshot archive](docs/screenshots-archive.md); it accompanied verified Explorer attachment and a hidden main window.
+The [receipt](evidence/installer/1.0.8/runtime.json) records installation, update and startup evidence.
+Earlier isolated-desktop evidence is retained in the [evidence archive](evidence/installer/README.md).
 
 [![Badge](https://img.shields.io/badge/link-996.icu-%23FF4D5B.svg?style=flat-square)](https://996.icu/#/en_US)
 [![LICENSE](https://img.shields.io/badge/license-Anti%20996-blue.svg?style=flat-square)](https://github.com/996icu/996.ICU/blob/master/LICENSE)
@@ -9,17 +25,17 @@
 
 # TrafficMonitor Introduction
 
-TrafficMonitor is a network monitoring software with floating window feature for Windows. It displays the current internet speed and CPU and RAM usage. There are also other capabilities like an embedded display in the taksbar, changeable display skins, and historical traffic statistics. 
+TrafficMonitor is a network monitoring software with floating window feature for Windows. It displays the current internet speed and CPU and RAM usage. There are also other capabilities like an embedded display in the taksbar, changeable display skins, and historical traffic statistics.
 
 # Related Links
 
-Please [click here](https://github.com/zhongyang219/TrafficMonitor/releases/latest) to download the latest version of TrafficMonitor. 
+Please [click here](https://github.com/zhongyang219/TrafficMonitor/releases/latest) to download the latest version of TrafficMonitor.
 
-Alternate link: Download from [Baidu Netdisk](https://pan.baidu.com/s/15PMt7s-ASpyDwtS__4cUhg). Access code: `ou0m`  
+Alternate link: Download from [Baidu Netdisk](https://pan.baidu.com/s/15PMt7s-ASpyDwtS__4cUhg). Access code: `ou0m`
 
 You can find the project page on Gitee by [clicking here](https://gitee.com/zhongyang219/TrafficMonitor)
 
-If you encounter any problems, please [click here](./Help_en-us.md) for frequently asked questions.  
+If you encounter any problems, please [click here](./Help_en-us.md) for frequently asked questions.
 
 You can also [click here](https://github.com/zhongyang219/TrafficMonitor/actions?query=workflow:"Release+CI") to download the pre-release build version of TrafficMonitor.
 
@@ -31,7 +47,7 @@ TrafficMonitor relies on the Microsoft Visual C++ operrating environment. If an 
 
 # Version description
 
-There are two versions of TrafficMonitor, the standard version and the Lite version. The standard version includes all the functions, while the Lite version does not include hardware monitoring functions such as temperature monitoring, GPU usage, and hard disk usage. The standard version requires administrator privilege to run, while the Lite version does not. 
+There are two versions of TrafficMonitor, the standard version and the Lite version. The standard version includes all the functions, while the Lite version does not include hardware monitoring functions such as temperature monitoring, GPU usage, and hard disk usage. The standard version requires administrator privilege to run, while the Lite version does not.
 
 If there is no need to monitor the temperature and other hardware information, it is recommended to use the Lite version.
 
@@ -55,7 +71,7 @@ Note: Since version 1.86, the TrafficMonitor Lite version also provides monitori
 # Main Features
 
 * Displays current network transmission speed and CPU and RAM usage
-* If multiple network adapters are available, users can automatically or manually select networks to connect 
+* If multiple network adapters are available, users can automatically or manually select networks to connect
 * Display network connection details
 * Support embedded display in taskbar
 * Support skin change and customizable skins
@@ -69,25 +85,29 @@ Note: Since version 1.86, the TrafficMonitor Lite version also provides monitori
 
 # Screenshots
 
-Main Floating Window:  
-![](./Screenshots/en_us/main1.png)  
-Right-Click Menu:  
-![](./Screenshots/en_us/main.png)  
-Taskbar Window  
+Current captures of the application's own windows (local build 1.0.9070, English):
 
-![](./Screenshots/en_us/taskbar.png)  
+Main Floating Window:
 
-Colorful Skins:  
+![Floating monitor showing upload and download rates](docs/images/current/main-window/floating-default.png)
 
-![](./Screenshots/skins.PNG)  
+Right-Click Menu:
 
-Change Skins:  
+![Floating monitor right-click searchable menu, English, light theme](docs/images/current/menus/main-context-menu-open.png)
 
-![](./Screenshots/en_us/selecte_skin.png)  
+Taskbar Window:
 
-Options:  
+![Taskbar monitor window showing upload and download rates, detached on the hidden capture desktop](docs/images/current/taskbar-window/taskbar-window-hidden-desktop.png)
 
-<img src="./Screenshots/en_us/option.jpg" style="zoom:80%;" />  
+Change Skins:
+
+![Change Skin dialog with the skin list and a live preview](docs/images/current/dialogs/change-skin.png)
+
+Options:
+
+<img src="./docs/images/current/legacy-options/main-window-settings-tab.png" alt="Option Settings, Main Window Settings tab, English" style="zoom:80%;" />
+
+More captures are in the [Screenshots section of the main README](README.md#screenshots). The earlier images that used to appear here, including the colorful skins collage, are kept in the [screenshot archive](docs/screenshots-archive.md).
 
 # How to Use
 
@@ -97,32 +117,32 @@ TrafficMonitor can display information on the taskbar. However, the default sett
 
 Users can customize displayed items on the embedded taskbar window. By default, only the network speed is displayed. In order to display CPU and RAM usage, or other informations, please select “Display Settings” in the right-click menu of the taskbar window, and check the items you want to display in the “Display Settings” dialog box, as shown below:
 
-<img src="./Screenshots/en_us/taskbar_item_settings.png" style="zoom:80%;" />
+<img src="./docs/images/current/legacy-options/taskbar-display-settings-dialog.png" alt="Taskbar Display settings dialog with the list of items that can be shown" style="zoom:80%;" />
 
 # Customizable Skin
-<img src="./Screenshots/en_us/selecte_skin.png" style="zoom:80%;" />
+<img src="./docs/images/current/dialogs/change-skin.png" alt="Change Skin dialog with the skin list and a live preview" style="zoom:80%;" />
 
 You can select “Other Functions”-“Change Skin” on the right-click menu of the main window or notification area icon to open the interface of changing skin. Users can also download more skins and customize the skins [here](https://github.com/zhongyang219/TrafficMonitorSkin/blob/master/皮肤下载.md) according to their own needs.
 
-Skin files are stored under the `skins` directory within the directory where the app is located. Each skin is stored in its individual folder and the name of the folder is the name of the skin. 
+Skin files are stored under the `skins` directory within the directory where the app is located. Each skin is stored in its individual folder and the name of the folder is the name of the skin.
 
-Among the files, `background.bmp` and `background_l.bmp` are background pictures，`skin.ini` is the configuration document for the skin, users can customize text colors, fonts, skin creator, and the size and location of each items etc. 
+Among the files, `background.bmp` and `background_l.bmp` are background pictures，`skin.ini` is the configuration document for the skin, users can customize text colors, fonts, skin creator, and the size and location of each items etc.
 
 Since version 1.80, an xml format of skin configuration file `skin.xml` has been added. Without the xml skin configuration document, TrafficMonitor will not be able to display temperature and GUP usage.
 
 Since version 1.85, support for background images in png format has been added, you can use the png format to create skins with transparent backgrounds. The file names of the background image files are `background.png` and `background_l.png`.
 
-Click the link below for detailed instruction on skin making: 
+Click the link below for detailed instruction on skin making:
 
 [皮肤制作教程 · zhongyang219/TrafficMonitor Wiki (github.com)](https://github.com/zhongyang219/TrafficMonitor/wiki/皮肤制作教程)
 
 # Configuring Options
-<img src="./Screenshots/en_us/option.jpg" style="zoom:80%;" /><br>
-Choosing "Options..." in the pop-up menu allows users to access the options configuration. In the dialog box of options configuration, the user can set the text color, text font, background color, net speed unit, and displayed text etc. for the main window and task window separately. 
+<img src="./docs/images/current/legacy-options/main-window-settings-tab.png" alt="Option Settings, Main Window Settings tab, English" style="zoom:80%;" /><br>
+Choosing "Options..." in the pop-up menu allows users to access the options configuration. In the dialog box of options configuration, the user can set the text color, text font, background color, net speed unit, and displayed text etc. for the main window and task window separately.
 
-In "Regular Configurations", users can change the settings on whether the program conducts auto-update and whether the program runs automatically when the computer starts up. Users can also configure when notifications need to be sent. 
+In "Regular Configurations", users can change the settings on whether the program conducts auto-update and whether the program runs automatically when the computer starts up. Users can also configure when notifications need to be sent.
 
-For version 1.72 and later, users can configure text colors for each item individually. Check the option to "Designate Colors for Each Items", click the color box on the right of "text colors" to prompt a pop-up dialog box for detailed color configuration where users can designate colors for each items inidividually. 
+For version 1.72 and later, users can configure text colors for each item individually. Check the option to "Designate Colors for Each Items", click the color box on the right of "text colors" to prompt a pop-up dialog box for detailed color configuration where users can designate colors for each items inidividually.
 
 # Plug-in system
 
@@ -134,7 +154,7 @@ To download the TrafficMonitor plugins, please [click here](https://github.com/z
 
 # About the hardware monitoring function
 
-For version 1.80 or later, the hardware monitoring functions (including temperature, CPU frequency, and GPU usage monitoring) have been added to TrafficMonitor. It relies on the open source library [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). If you encounter issues using the temperature monitoring function, please [click here](./Help_en-us.md#13-about-the-temperature-monitoring-of-trafficmonitor). 
+For version 1.80 or later, the hardware monitoring functions (including temperature, CPU frequency, and GPU usage monitoring) have been added to TrafficMonitor. It relies on the open source library [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). If you encounter issues using the temperature monitoring function, please [click here](./Help_en-us.md#13-about-the-temperature-monitoring-of-trafficmonitor).
 
 It should also be noted that the temperature monitoring function is turned off by default. If users want to use the temperature monitoring function in TrafficMonitor, please go to ["Option Settings"-"General Settings"-"Hardware Monitoring"](https://github.com/zhongyang219/TrafficMonitor/wiki/选项设置#硬件监控) to enable it.
 
@@ -148,6 +168,6 @@ It should also be noted that the temperature monitoring function is turned off b
 
 The domain `www.trafficmonitor.cn` has **no relation** to the author. TrafficMonitor currently does not have an official website. Any so-called "TrafficMonitor official site" is a pirated website. Please do not visit such sites, and do not download TrafficMonitor through them. TrafficMonitor is provided to users exclusively through the following channels:
 
-* [GitHub page (github.com/zhongyang219/TrafficMonitor)](https://github.com/zhongyang219/TrafficMonitor)  
-* [Gitee page (gitee.com/zhongyang219/TrafficMonitor)](https://gitee.com/zhongyang219/TrafficMonitor)  
+* [GitHub page (github.com/zhongyang219/TrafficMonitor)](https://github.com/zhongyang219/TrafficMonitor)
+* [Gitee page (gitee.com/zhongyang219/TrafficMonitor)](https://gitee.com/zhongyang219/TrafficMonitor)
 * [Author's Baidu Netdisk shared link](https://pan.baidu.com/s/15PMt7s-ASpyDwtS__4cUhg) Extraction code: `ou0m`

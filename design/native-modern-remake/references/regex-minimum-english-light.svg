@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><title>regex minimum english light design proposal</title><desc>Authored design reference with synthetic values. Not a running application or screenshot.</desc>
+<rect x="0" y="0" width="640" height="400" rx="0" fill="#F9F9FF"/>
+<text x="24" y="38" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">Regular expression</text>
+<rect x="24" y="60" width="440" height="56" rx="8" fill="#E9EDF5"/>
+<path d="M32 116H456" stroke="#73777F" stroke-width="1"/>
+<text x="36" y="77" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">Search</text>
+<text x="36" y="106" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400"></text>
+<rect x="472" y="68" width="68" height="40" rx="20.0" fill="#D6E3FF"/>
+<text x="484" y="89" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Regex</text>
+<text x="556" y="89" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Clear</text>
+<defs><clipPath id="body"><rect x="0" y="124" width="624" height="196"/></clipPath></defs><g clip-path="url(#body)"><g transform="translate(0 0)">
+<rect x="24" y="126" width="108" height="40" rx="6" fill="#D6E3FF"/>
+<text x="36" y="146" fill="#345E9C" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Test</text>
+<text x="152" y="146" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Replace</text>
+<text x="268" y="146" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Explain</text>
+<text x="384" y="146" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Library</text>
+<rect x="24" y="194" width="480" height="56" rx="8" fill="#D6E3FF"/>
+<path d="M32 250H496" stroke="#345E9C" stroke-width="2"/>
+<text x="36" y="211" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">Pattern</text>
+<text x="36" y="240" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Ethernet</text>
+<rect x="516" y="202" width="100" height="40" rx="20.0" fill="#D6E3FF"/>
+<text x="528" y="223" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Flags</text>
+<rect x="24" y="274" width="592" height="110" rx="8" fill="#F0F3FA" stroke="#73777F"/>
+<text x="36" y="298" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Test text</text>
+<text x="36" y="350" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Ethernet</text>
+<rect x="24" y="400" width="592" height="100" rx="8" fill="#F0F3FA" stroke="#73777F"/>
+<text x="36" y="424" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">Matches</text>
+<text x="36" y="476" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">0..8  Ethernet</text>
+</g></g>
+<rect x="628" y="124" width="8" height="196" rx="4" fill="#E9EDF5"/>
+<rect x="629" y="124.0" width="6" height="98.0" rx="3" fill="#43474E"/>
+<rect x="0" y="320" width="640" height="80" rx="0" fill="#F0F3FA"/>
+<path d="M0 320H640" stroke="#C3C6CF"/>
+<text x="24" y="342" fill="#43474E" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" font-weight="400">1 match · bounded local execution</text>
+<rect x="340" y="352" width="128" height="40" rx="20.0" fill="#D6E3FF"/>
+<text x="352" y="373" fill="#191C20" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Cancel</text>
+<rect x="476" y="352" width="140" height="40" rx="20.0" fill="#345E9C"/>
+<text x="488" y="373" fill="#FFFFFF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">Use pattern</text>
+</svg>

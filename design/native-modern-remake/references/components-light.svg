@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780"><title>Native component anatomy, light, design only</title><rect width="1080" height="780" fill="#F9F9FF"/>
+<text x="32" y="42" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" fill="#191C20">Native components / 原生元件</text>
+<text x="32" y="68" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" fill="#43474E">Authored design proposal. Native semantics remain on the actual input HWND.</text>
+<rect x="32" y="104" width="320" height="64" rx="6" fill="#F0F3FA" stroke="#73777F" stroke-width="1"/>
+<text x="44" y="124" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">Pattern / 模式</text>
+<text x="44" y="151" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Ethernet</text>
+<text x="32" y="194" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">Resting / 一般</text>
+<rect x="376" y="104" width="320" height="64" rx="6" fill="#F0F3FA" stroke="#345E9C" stroke-width="2"/>
+<text x="388" y="124" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">Pattern / 模式</text>
+<text x="388" y="151" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Ethernet</text>
+<text x="376" y="194" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">Focused / 焦點</text>
+<rect x="720" y="104" width="320" height="64" rx="6" fill="#F0F3FA" stroke="#C94450" stroke-width="2"/>
+<text x="732" y="124" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">Pattern / 模式</text>
+<text x="732" y="151" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Ethernet</text>
+<text x="720" y="194" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">Invalid / 無效</text>
+<text x="32" y="242" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="18" fill="#191C20">Action hierarchy / 操作層級</text>
+<rect x="32" y="264" width="172" height="44" rx="22" fill="#345E9C" stroke="#73777F" stroke-width="1"/>
+<text x="44" y="291" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#FFFFFF">Apply / 套用</text>
+<rect x="222" y="264" width="240" height="44" rx="22" fill="#D6E3FF" stroke="#73777F" stroke-width="1"/>
+<text x="234" y="291" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Use saved / 用已儲存值</text>
+<rect x="480" y="264" width="172" height="44" rx="22" fill="#F0F3FA" stroke="#73777F" stroke-width="1"/>
+<text x="492" y="291" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Cancel / 取消</text>
+<text x="700" y="291" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#345E9C">Reset / 重設</text>
+<text x="32" y="346" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="18" fill="#191C20">Selection and range / 選擇與數值</text>
+<rect x="32" y="370" width="20" height="20" rx="3" fill="#345E9C" stroke="#345E9C" stroke-width="1"/>
+<text x="35" y="386" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#FFFFFF">✓</text>
+<text x="64" y="386" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Show taskbar monitor / 顯示工作列監察</text>
+<rect x="490" y="366" width="44" height="26" rx="13" fill="#345E9C" stroke="#345E9C" stroke-width="1"/>
+<rect x="514" y="369" width="20" height="20" rx="10" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="548" y="385" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Enabled / 已啟用</text>
+<rect x="32" y="426" width="360" height="4" rx="2" fill="#73777F" stroke="#73777F" stroke-width="1"/>
+<rect x="32" y="426" width="210" height="4" rx="2" fill="#345E9C" stroke="#345E9C" stroke-width="1"/>
+<rect x="232" y="418" width="20" height="20" rx="10" fill="#345E9C" stroke="#345E9C" stroke-width="1"/>
+<text x="410" y="434" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">60 s / 秒</text>
+<text x="32" y="484" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="18" fill="#191C20">Scroll rail / 捲動軌</text>
+<text x="32" y="508" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" fill="#43474E">Rest · hover · drag · focus. Reserved gutter, never text overlap.</text>
+<rect x="40" y="532" width="12" height="170" rx="6" fill="#E9EDF5" stroke="#E9EDF5" stroke-width="1"/>
+<rect x="43" y="554" width="6" height="58" rx="4" fill="#43474E" stroke="#43474E" stroke-width="1"/>
+<text x="62" y="574" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" fill="#191C20">Rest</text>
+<rect x="190" y="532" width="12" height="170" rx="6" fill="#E9EDF5" stroke="#E9EDF5" stroke-width="1"/>
+<rect x="192" y="554" width="8" height="58" rx="4" fill="#43474E" stroke="#43474E" stroke-width="1"/>
+<text x="212" y="574" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" fill="#191C20">Hover</text>
+<rect x="340" y="532" width="12" height="170" rx="6" fill="#E9EDF5" stroke="#E9EDF5" stroke-width="1"/>
+<rect x="342" y="554" width="8" height="58" rx="4" fill="#345E9C" stroke="#43474E" stroke-width="1"/>
+<text x="362" y="574" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" fill="#191C20">Drag</text>
+<rect x="490" y="532" width="12" height="170" rx="6" fill="#E9EDF5" stroke="#E9EDF5" stroke-width="1"/>
+<rect x="492" y="554" width="8" height="58" rx="4" fill="#43474E" stroke="#345E9C" stroke-width="2"/>
+<text x="512" y="574" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" fill="#191C20">Focus</text>
+<rect x="676" y="524" width="364" height="174" rx="10" fill="#F0F3FA" stroke="#73777F" stroke-width="1"/>
+<rect x="684" y="534" width="348" height="52" rx="6" fill="#D6E3FF" stroke="#D6E3FF" stroke-width="1"/>
+<text x="700" y="556" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">✓  English + Cantonese</text>
+<text x="724" y="577" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">英文 + 廣東話</text>
+<text x="700" y="616" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#191C20">Cantonese</text>
+<text x="700" y="638" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">廣東話</text>
+<text x="700" y="676" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" fill="#43474E">Checked result row / 已選結果</text>
+<text x="32" y="750" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="12" fill="#43474E">High contrast uses system colors; DPI scales measured geometry. These are not runtime screenshots.</text></svg>

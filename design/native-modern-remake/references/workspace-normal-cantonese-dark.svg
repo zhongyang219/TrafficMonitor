@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840"><title>workspace normal cantonese dark design proposal</title><desc>Authored design reference with synthetic values. Not a running application or screenshot.</desc>
+<rect x="0" y="0" width="1280" height="840" rx="0" fill="#111318"/>
+<rect x="0" y="0" width="176" height="840" rx="0" fill="#272A31"/>
+<text x="20" y="34" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="17" font-weight="600">TrafficMonitor</text>
+<rect x="12" y="50" width="152" height="44" rx="12" fill="#19467F"/>
+<rect x="12" y="60" width="3" height="28" rx="2" fill="#A8C8FF"/>
+<g transform="translate(24 59)" fill="none" stroke="#A8C8FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="13" rx="2"/><path d="M3 9l3 -4 3 2 4 -4M5 16h6M8 13v3"/></g>
+<text x="50" y="72" fill="#A8C8FF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="600">監察</text>
+<g transform="translate(24 105)" fill="none" stroke="#C3C6CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="7"/><path d="M8 3v5l3 2"/></g>
+<text x="50" y="118" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">歷史</text>
+<g transform="translate(24 151)" fill="none" stroke="#C3C6CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h4V1h4v2h4v4h2v4h-2v4H2v-4h3V7H2z"/></g>
+<text x="50" y="164" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">外掛</text>
+<g transform="translate(24 197)" fill="none" stroke="#C3C6CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2"/><path d="M8 0v3M8 13v3M0 8h3M13 8h3M2 2l2 2M12 12l2 2M2 14l2 -2M12 4l2 -2"/></g>
+<text x="50" y="210" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">設定</text>
+<g transform="translate(24 243)" fill="none" stroke="#C3C6CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h12M2 12h12"/><circle cx="6" cy="4" r="2"/><circle cx="10" cy="12" r="2"/></g>
+<text x="50" y="256" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">初始設定</text>
+<text x="20" y="804" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">原生監察</text>
+<text x="200" y="40" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">網絡總覽</text>
+<rect x="200" y="62" width="904" height="56" rx="8" fill="#272A31"/>
+<path d="M208 118H1096" stroke="#8D9199" stroke-width="1"/>
+<text x="212" y="79" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">搜尋</text>
+<text x="212" y="108" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400"></text>
+<rect x="1112" y="70" width="68" height="40" rx="20.0" fill="#19467F"/>
+<text x="1124" y="91" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">正則</text>
+<text x="1196" y="91" fill="#A8C8FF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">清除</text>
+<rect x="200" y="130" width="132" height="40" rx="20.0" fill="#19467F"/>
+<text x="212" y="151" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">暫停顯示</text>
+<rect x="340" y="130" width="156" height="40" rx="20.0" fill="#19467F"/>
+<text x="352" y="151" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">重新採樣</text>
+<rect x="504" y="130" width="204" height="40" rx="20.0" fill="#19467F"/>
+<text x="516" y="151" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">浮動監察器</text>
+<defs><clipPath id="monitor"><rect x="200" y="182" width="1056" height="642"/></clipPath></defs><g clip-path="url(#monitor)"><g transform="translate(0 0)">
+<text x="200.0" y="202" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">下載</text>
+<text x="200.0" y="244" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">24.8 MB/s</text>
+<text x="552.0" y="202" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">上載</text>
+<text x="552.0" y="244" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">1.2 MB/s</text>
+<path d="M538.0 190L538.0 264" stroke="#43474E"/>
+<text x="904.0" y="202" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">今日</text>
+<text x="904.0" y="244" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="24" font-weight="600">8.46 GB</text>
+<path d="M890.0 190L890.0 264" stroke="#43474E"/>
+<rect x="200" y="286" width="1056" height="120" rx="10" fill="#1D2026"/>
+<text x="216" y="311" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="600">流量 · 最近 60 秒</text>
+<path d="M216 334.0H1240" stroke="#43474E"/>
+<path d="M216 364.0H1240" stroke="#43474E"/>
+<path d="M216 388.0H1240" stroke="#43474E"/>
+<polyline fill="none" stroke="#A8C8FF" stroke-width="2.5" points="216.0,379.6 280.0,376.40000000000003 344.0,370.0 408.0,374.0 472.0,355.6 536.0,343.6 600.0,354.0 664.0,358.0 728.0,335.6 792.0,327.6 856.0,349.20000000000005 920.0,347.6 984.0,337.20000000000005 1048.0,357.20000000000005 1112.0,330.0 1176.0,339.6 1240.0,333.20000000000005"/>
+<rect x="200" y="422" width="158" height="40" rx="8" fill="#19467F"/>
+<text x="212" y="443" fill="#A8C8FF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">網絡介面</text>
+<text x="378" y="443" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">採樣記錄</text>
+<text x="544" y="443" fill="#C3C6CF" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="400">詳細資料</text>
+<rect x="200" y="474" width="1056" height="52" rx="8" fill="#1D2026"/>
+<text x="212" y="494" fill="#E1E2E9" font-family="Segoe UI,Microsoft JhengHei,sans-serif" font-size="14" font-weight="500">有線網絡</text>
+</g></g>
+</svg>

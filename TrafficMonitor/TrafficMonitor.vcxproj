@@ -772,6 +772,11 @@
   <ItemGroup>
     <ClInclude Include="..\include\PluginInterface.h" />
     <ClInclude Include="AboutDlg.h" />
+    <ClInclude Include="NativeMonitoringSnapshot.h" />
+    <ClInclude Include="NativeMaterial\LayoutObservationProtocol.h" />
+    <ClInclude Include="NativeMaterial\LayoutObservations.h" />
+    <ClCompile Include="NativeMaterial\LayoutObservations.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\Theme.h" />
     <ClInclude Include="AdapterCommon.h" />
     <ClInclude Include="AppAlreadyRuningDlg.h" />
     <ClInclude Include="auto_start_helper.h" />
@@ -816,8 +821,9 @@
     <ClInclude Include="HistoryTrafficDlg.h" />
     <ClInclude Include="IconSelectDlg.h" />
     <ClInclude Include="IniHelper.h" />
-    <ClInclude Include="HistoryTrafficListCtrl.h" />
+    <ClInclude Include="HistoryTrafficColor.h" />
     <ClInclude Include="ListCtrlEx.h" />
+    <ClInclude Include="LegacyMaterialTables.h" />
     <ClInclude Include="MainWndColorDlg.h" />
     <ClInclude Include="MainWndSettingsDlg.h" />
     <ClInclude Include="MessageDlg.h" />
@@ -839,6 +845,7 @@
     <ClInclude Include="SelectConnectionsDlg.h" />
     <ClInclude Include="SetItemOrderDlg.h" />
     <ClInclude Include="SettingsHelper.h" />
+    <ClInclude Include="InstallerLifecycle.h" />
     <ClInclude Include="SimpleXML.h" />
     <ClInclude Include="SkinAutoAdaptSettingDlg.h" />
     <ClInclude Include="SkinDlg.h" />
@@ -873,11 +880,18 @@
     <ClInclude Include="WinVersionHelper.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="NativeMaterial\Theme.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="NativeMonitoringSnapshot.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="AboutDlg.cpp" />
     <ClCompile Include="AdapterCommon.cpp" />
     <ClCompile Include="AppAlreadyRuningDlg.cpp" />
     <ClCompile Include="auto_start_helper.cpp" />
     <ClCompile Include="BaseDialog.cpp" />
+    <ClCompile Include="BaseDialogMaterial.cpp" />
     <ClCompile Include="CalendarHelper.cpp" />
     <ClCompile Include="CAutoAdaptSettingsDlg.cpp" />
     <ClCompile Include="ClassicalTaskbarDlg.cpp" />
@@ -910,13 +924,13 @@
     <ClCompile Include="LinkStatic.cpp" />
     <ClCompile Include="ColorStatic.cpp" />
     <ClCompile Include="Common.cpp" />
+    <ClCompile Include="CommonText.cpp" />
     <ClCompile Include="CSkinPreviewView.cpp" />
     <ClCompile Include="DrawCommon.cpp" />
     <ClCompile Include="GeneralSettingsDlg.cpp" />
     <ClCompile Include="HistoryTrafficDlg.cpp" />
     <ClCompile Include="IconSelectDlg.cpp" />
     <ClCompile Include="IniHelper.cpp" />
-    <ClCompile Include="HistoryTrafficListCtrl.cpp" />
     <ClCompile Include="ListCtrlEx.cpp" />
     <ClCompile Include="MainWndColorDlg.cpp" />
     <ClCompile Include="MainWndSettingsDlg.cpp" />
@@ -1038,6 +1052,9 @@
     <Image Include="res\notify_preview_light.bmp" />
     <Image Include="res\TrafficMonitor.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="NativeMenus\AccessibilityGuids.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
@@ -1046,4 +1063,162 @@
       <UserProperties RESOURCE_FILE="TrafficMonitor.rc" />
     </VisualStudio>
   </ProjectExtensions>
+  <ItemGroup>
+    <ClInclude Include="NativeDashboardController.h" />
+    <ClCompile Include="NativeDashboardController.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\AlertDialog.h" />
+    <ClCompile Include="NativeMaterial\AlertDialog.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="NativeMaterial\Controls.h" />
+    <ClInclude Include="NativeMaterial\Controls.Accessibility.h" />
+    <ClInclude Include="NativeMaterial\TitleBar.h" />
+    <ClInclude Include="NativeMaterial\TitleBar.Accessibility.h" />
+    <ClCompile Include="NativeMaterial\TitleBar.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="NativeMaterial\Controls.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMenus\SearchableMenu.h" />
+    <ClCompile Include="NativeMenus\SearchableMenu.cpp">
+      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeDashboard\Workspace.h" />
+    <ClInclude Include="NativeDashboard\SetupFlow.h" />
+    <ClInclude Include="NativeDashboard\SetupFlowText.h" />
+    <ClInclude Include="NativeDashboard\SetupFlowProgress.h" />
+    <ClCompile Include="NativeDashboard\SetupFlow.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeDashboard\Workspace.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeDashboard\ViewModel.h" />
+    <ClCompile Include="NativeDashboard\ViewModel.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeDashboard\Presentation.h" />
+    <ClCompile Include="NativeDashboard\Presentation.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeSettings\Settings.h" />
+    <ClInclude Include="NativeSettings\SettingCatalog.h" />
+    <ClInclude Include="NativeSettings\DraftValidation.h" />
+    <ClInclude Include="NativeSettings\SettingsViewport.h" />
+    <ClInclude Include="NativeSettings\RowControls.h" />
+    <ClCompile Include="NativeSettings\RowControls.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeSettings\SettingCatalog.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\SettingsControls.h" />
+    <ClInclude Include="NativeMaterial\ActionSounds.h" />
+    <ClCompile Include="NativeMaterial\ActionSounds.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeSettings\Settings.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeSettings\Values.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\SettingsControls.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeUpdate\SilentUpdater.h" />
+    <ClInclude Include="NativeUpdate\BannerLogic.h" />
+    <ClInclude Include="NativeUpdate\BannerWindow.h" />
+    <ClCompile Include="NativeUpdate\BannerWindow.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeUpdate\HelperProtocol.h" />
+    <ClInclude Include="NativeUpdate\Transport.h" />
+    <ClInclude Include="NativeUpdate\Json.h" />
+    <ClCompile Include="NativeUpdate\SilentUpdater.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeUpdate\Transport.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeRegex\Engine.h" />
+    <ClCompile Include="NativeRegex\Engine.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeRegex\Workbench.h" />
+    <ClCompile Include="NativeRegex\Workbench.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeRegex\Collections.h" />
+    <ClCompile Include="NativeRegex\Collections.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="NativePreferences\Draft.h" />
+    <ClInclude Include="NativePreferences\SetupState.h" />
+    <ClInclude Include="NativePreferences\Preferences.h" />
+    <ClCompile Include="NativePreferences\Preferences.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativePreferences\Storage.h" />
+    <ClCompile Include="NativePreferences\Storage.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativePreferences\Subscription.h" />
+    <ClCompile Include="NativePreferences\Subscription.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativePreferences\Editor.h" />
+    <ClCompile Include="NativePreferences\Editor.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativePreferences\Text.h" />
+    <ClCompile Include="NativePreferences\Text.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\ScrollRail.h" />
+    <ClCompile Include="NativeMaterial\ScrollRail.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\ScrollViewport.h" />
+    <ClCompile Include="NativeMaterial\ScrollViewport.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\TextField.h" />
+    <ClCompile Include="NativeMaterial\TextField.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\Navigation.h" />
+    <ClCompile Include="NativeMaterial\Navigation.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\ButtonVisual.h" />
+    <ClCompile Include="NativeMaterial\ButtonVisual.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\Panel.h" />
+    <ClCompile Include="NativeMaterial\Panel.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
+  <ItemGroup><ClInclude Include="NativeMaterial\ScrollableTextField.h" /><ClCompile Include="NativeMaterial\ScrollableTextField.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile></ItemGroup>
+  <ItemGroup><ClInclude Include="NativeMaterial\SearchSelector.h" /><ClCompile Include="NativeMaterial\SearchSelector.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile></ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\InputVisuals.h" />
+    <ClInclude Include="NativeMaterial\InputControls.h" />
+    <ClInclude Include="NativeMaterial\InputControls.Internal.h" />
+    <ClInclude Include="NativeMaterial\InputControls.Accessibility.h" />
+    <ClInclude Include="NativeMaterial\DropdownSearchableMenu.h" />
+    <ClCompile Include="NativeMaterial\InputVisuals.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\InputWindow.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\InputToggles.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\InputSelection.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\NumberStepper.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\TextPainter.h" />
+    <ClInclude Include="NativeMaterial\Tabs.h" />
+    <ClCompile Include="NativeMaterial\Tabs.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\Tooltip.h" />
+    <ClCompile Include="NativeMaterial\Tooltip.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\Slider.h" />
+    <ClCompile Include="NativeMaterial\Slider.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\Label.h" />
+    <ClCompile Include="NativeMaterial\Label.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\Dropdown.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\LabeledTextField.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\DropdownSearchableMenu.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\TableVisuals.h" />
+    <ClInclude Include="NativeMaterial\DataTable.h" />
+    <ClInclude Include="NativeMaterial\DataTable.Accessibility.h" />
+    <ClInclude Include="NativeMaterial\MaterialList.h" />
+    <ClCompile Include="NativeMaterial\TableVisuals.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\DataTable.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\MaterialList.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\FeedbackVisuals.h" />
+    <ClInclude Include="NativeMaterial\Snackbar.h" />
+    <ClInclude Include="NativeMaterial\Progress.h" />
+    <ClInclude Include="NativeMaterial\Chip.h" />
+    <ClCompile Include="NativeMaterial\FeedbackVisuals.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\Snackbar.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\Progress.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\Chip.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="NativeMaterial\PickerDraw.h" />
+    <ClInclude Include="NativeMaterial\PickerDialog.h" />
+    <ClInclude Include="NativeMaterial\ColorPicker.h" />
+    <ClInclude Include="NativeMaterial\FontPicker.h" />
+    <ClInclude Include="NativeMaterial\Calendar.Accessibility.h" />
+    <ClInclude Include="NativeMaterial\Calendar.h" />
+    <ClCompile Include="NativeMaterial\PickerDialog.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\ColorPicker.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\FontPicker.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="NativeMaterial\Calendar.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+  </ItemGroup>
 </Project>

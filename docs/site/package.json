@@ -1,0 +1,1 @@
+{"name":"trafficmonitor-documentation","private":true,"type":"module","version":"1.0.0","scripts":{"build":"node build.mjs","test":"node --test test/*.test.mjs"},"dependencies":{"@material/web":"2.5.0","dompurify":"3.4.17","esbuild":"0.28.2","jsdom":"26.1.0","marked":"18.1.1"}}

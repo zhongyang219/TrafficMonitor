@@ -3,7 +3,10 @@
 //
 
 #include "stdafx.h"
+#include "NativeMaterial/AlertDialog.h"
 #include "TrafficMonitor.h"
+#include "NativePreferences/Preferences.h"
+#include "DiagnosticInstance.h"
 #include "TrafficMonitorDlg.h"
 #include "crashtool.h"
 #include "UpdateHelper.h"
@@ -14,6 +17,8 @@
 #include "WindowsSettingHelper.h"
 #include "SkinManager.h"
 #include "SettingsHelper.h"
+#include "InstallerLifecycle.h"
+#include "NativeUpdate/SilentUpdater.h"
 #ifndef DISABLE_WINDOWS_WEB_EXPERIENCE_DETECTOR
 #include "winrt/base.h"
 #endif
@@ -98,12 +103,12 @@ void CTrafficMonitorApp::LoadConfig()
     m_general_data.show_notify_icon = ini.GetBool(_T("config"), _T("show_notify_icon"), true);
     m_cfg_data.m_show_more_info = ini.GetBool(_T("config"), _T("show_cpu_memory"), false);
     m_main_wnd_data.m_mouse_penetrate = ini.GetBool(_T("config"), _T("mouse_penetrate"), false);
-    m_cfg_data.m_show_task_bar_wnd = ini.GetBool(_T("config"), _T("show_task_bar_wnd"), false);
+    m_cfg_data.m_show_task_bar_wnd = ini.GetBool(_T("config"), _T("show_task_bar_wnd"), m_installed_mode);
     m_cfg_data.m_position_x = ini.GetInt(_T("config"), _T("position_x"), -1);
     m_cfg_data.m_position_y = ini.GetInt(_T("config"), _T("position_y"), -1);
     m_cfg_data.m_auto_select = ini.GetBool(_T("connection"), _T("auto_select"), true);
     m_cfg_data.m_select_all = ini.GetBool(_T("connection"), _T("select_all"), false);
-    m_cfg_data.m_hide_main_window = ini.GetBool(_T("config"), _T("hide_main_window"), false);
+    m_cfg_data.m_hide_main_window = ini.GetBool(_T("config"), _T("hide_main_window"), m_installed_mode);
     m_cfg_data.m_connection_name = CCommon::UnicodeToStr(ini.GetString(L"connection", L"connection_name", L"").c_str());
     m_cfg_data.m_skin_name = ini.GetString(_T("config"), _T("skin_selected"), _T(""));
     if (m_cfg_data.m_skin_name.substr(0, 8) == L".\\skins\\")       //如果读取到的皮肤名称前面有".\\skins\\"，则把它删除。（用于和前一个版本保持兼容性）
@@ -450,7 +455,7 @@ void CTrafficMonitorApp::SaveConfig()
         {
             CString info = CCommon::LoadText(IDS_CONNOT_SAVE_CONFIG_WARNING);
             info.Replace(_T("<%file_path%>"), m_config_path.c_str());
-            AfxMessageBox(info, MB_ICONWARNING);
+            NativeMaterial::Alert(info, MB_ICONWARNING);
         }
         m_cannot_save_config_warning = false;
         return;
@@ -465,6 +470,12 @@ void CTrafficMonitorApp::LoadPluginDisabledSettings()
 
 void CTrafficMonitorApp::LoadGlobalConfig()
 {
+    if (m_installed_mode)
+    {
+        m_general_data.portable_mode = false;
+        m_module_dir_writable = false;
+        return;
+    }
     bool portable_mode_default{ false };
     wstring global_cfg_path{ m_module_dir + L"global_cfg.ini" };
     if (!CCommon::FileExist(global_cfg_path.c_str()))       //如果global_cfg.ini不存在，则根据AppData/Roaming/TrafficMonitor目录下是否存在config.ini来判断配置文件的保存位置
@@ -491,6 +502,8 @@ void CTrafficMonitorApp::LoadGlobalConfig()
 
 void CTrafficMonitorApp::SaveGlobalConfig()
 {
+    if (m_installed_mode)
+        return;
     CIniHelper ini{ m_module_dir + L"global_cfg.ini" };
     ini.WriteBool(L"config", L"portable_mode", m_general_data.portable_mode);
 
@@ -502,7 +515,7 @@ void CTrafficMonitorApp::SaveGlobalConfig()
         //    CString info;
         //    info.LoadString(IDS_CONNOT_SAVE_CONFIG_WARNING);
         //    info.Replace(_T("<%file_path%>"), m_module_dir.c_str());
-        //    AfxMessageBox(info, MB_ICONWARNING);
+        //    NativeMaterial::Alert(info, MB_ICONWARNING);
         //}
         //m_cannot_save_global_config_warning = false;
         //return;
@@ -534,6 +547,25 @@ void CTrafficMonitorApp::CheckUpdate(bool message)
     if (m_checking_update)      //如果还在检查更新，则直接返回
         return;
     CFlagLocker update_locker(m_checking_update);
+    // Managed installations must not offer upstream portable archives as updates.
+    if (m_installed_mode)
+    {
+        if (message)
+        {
+            const HRESULT initialized = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+            if (FAILED(initialized))
+            {
+                NativeMaterial::Alert(CCommon::LoadText(IDS_CHECK_UPDATE_FAILD), MB_OK | MB_ICONWARNING);
+                return;
+            }
+            const auto result = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open",
+                L"https://github.com/Ding-Ding-Projects/TrafficMonitor/releases/latest", nullptr, nullptr, SW_SHOWNORMAL));
+            CoUninitialize();
+            if (result <= 32)
+                NativeMaterial::Alert(CCommon::LoadText(IDS_CHECK_UPDATE_FAILD), MB_OK | MB_ICONWARNING);
+        }
+        return;
+    }
     CWaitCursor wait_cursor;
 
     wstring version;        //程序版本
@@ -546,7 +578,7 @@ void CTrafficMonitorApp::CheckUpdate(bool message)
     if (!update_helper.CheckForUpdate())
     {
         if (message)
-            AfxMessageBox(CCommon::LoadText(IDS_CHECK_UPDATE_FAILD), MB_OK | MB_ICONWARNING);
+            NativeMaterial::Alert(CCommon::LoadText(IDS_CHECK_UPDATE_FAILD), MB_OK | MB_ICONWARNING);
         return;
     }
     version = update_helper.GetVersion();
@@ -568,7 +600,7 @@ void CTrafficMonitorApp::CheckUpdate(bool message)
             info += _T("\r\nrow_data=");
             info += std::to_wstring(update_helper.IsRowData()).c_str();
 
-            AfxMessageBox(info, MB_OK | MB_ICONWARNING);
+            NativeMaterial::Alert(info, MB_OK | MB_ICONWARNING);
         }
         return;
     }
@@ -589,7 +621,7 @@ void CTrafficMonitorApp::CheckUpdate(bool message)
         else
             info.Format(CCommon::LoadText(IDS_UPDATE_AVLIABLE2), version.c_str(), contents_lan.c_str());
 
-        if (AfxMessageBox(info, MB_YESNO | MB_ICONQUESTION) == IDYES)
+        if (NativeMaterial::Alert(info, MB_YESNO | MB_ICONQUESTION) == IDYES)
         {
             ShellExecute(NULL, _T("open"), link.c_str(), NULL, NULL, SW_SHOW);      //转到下载链接
         }
@@ -597,12 +629,21 @@ void CTrafficMonitorApp::CheckUpdate(bool message)
     else
     {
         if (message)
-            AfxMessageBox(CCommon::LoadText(IDS_ALREADY_UPDATED), MB_OK | MB_ICONINFORMATION);
+            NativeMaterial::Alert(CCommon::LoadText(IDS_ALREADY_UPDATED), MB_OK | MB_ICONINFORMATION);
     }
 }
 
 void CTrafficMonitorApp::CheckUpdateInThread(bool message)
 {
+    if (m_installed_mode)
+    {
+        // A person-requested check shows its progress and result in the update banner.
+        if (message && m_pMainWnd && ::IsWindow(m_pMainWnd->GetSafeHwnd()))
+            static_cast<CTrafficMonitorDlg*>(m_pMainWnd)->BeginManualUpdateCheck();
+        else
+            NativeUpdate::RequestCheck();
+        return;
+    }
     AfxBeginThread(CheckUpdateThreadFunc, (LPVOID)message);
 }
 
@@ -627,7 +668,7 @@ UINT CTrafficMonitorApp::InitOpenHardwareMonitorLibThreadFunc(LPVOID lpParam)
     theApp.m_pMonitor = OpenHardwareMonitorApi::CreateInstance();
     if (theApp.m_pMonitor == nullptr)
     {
-        AfxMessageBox(OpenHardwareMonitorApi::GetErrorMessage().c_str(), MB_ICONERROR | MB_OK);
+        NativeMaterial::Alert(OpenHardwareMonitorApi::GetErrorMessage().c_str(), MB_ICONERROR | MB_OK);
     }
     //设置硬件监控的启用状态
     theApp.UpdateOpenHardwareMonitorEnableState();
@@ -637,6 +678,8 @@ UINT CTrafficMonitorApp::InitOpenHardwareMonitorLibThreadFunc(LPVOID lpParam)
 
 bool  CTrafficMonitorApp::SetAutoRun(bool auto_run, bool task_scheduler)
 {
+    if (m_installed_mode)
+        return InstallerLifecycle::SetStartup(auto_run);
     if (task_scheduler)
     {
         //使用任务计划的方式设置开机自启动
@@ -651,6 +694,15 @@ bool  CTrafficMonitorApp::SetAutoRun(bool auto_run, bool task_scheduler)
 
 bool CTrafficMonitorApp::GetAutoRun(wstring* auto_run_path, bool task_scheduler)
 {
+    if (m_installed_mode)
+    {
+        std::wstring command;
+        const bool enabled = !task_scheduler && InstallerLifecycle::ReadStartup(command)
+            && command == InstallerLifecycle::StartupCommand();
+        if (auto_run_path != nullptr)
+            *auto_run_path = enabled ? command : L"";
+        return enabled;
+    }
     if (auto_run_path != nullptr)
         auto_run_path->clear();
 
@@ -693,11 +745,13 @@ bool CTrafficMonitorApp::GetAutoRun(wstring* auto_run_path, bool task_scheduler)
 
 bool CTrafficMonitorApp::SetAutoRunByRegistry(bool auto_run)
 {
+    if (m_installed_mode)
+        return InstallerLifecycle::SetStartup(auto_run);
     CRegKey key;
     //打开注册表项
     if (key.Open(HKEY_CURRENT_USER, _T("Software\\Microsoft\\Windows\\CurrentVersion\\Run")) != ERROR_SUCCESS)
     {
-        AfxMessageBox(CCommon::LoadText(IDS_AUTORUN_FAILED_NO_KEY), MB_OK | MB_ICONWARNING);
+        NativeMaterial::Alert(CCommon::LoadText(IDS_AUTORUN_FAILED_NO_KEY), MB_OK | MB_ICONWARNING);
         return false;
     }
     if (auto_run)       //写入注册表项
@@ -707,7 +761,7 @@ bool CTrafficMonitorApp::SetAutoRunByRegistry(bool auto_run)
 
         if (key.SetStringValue(APP_NAME, m_module_path_reg.c_str()) != ERROR_SUCCESS)
         {
-            AfxMessageBox(CCommon::LoadText(IDS_AUTORUN_FAILED_NO_ACCESS), MB_OK | MB_ICONWARNING);
+            NativeMaterial::Alert(CCommon::LoadText(IDS_AUTORUN_FAILED_NO_ACCESS), MB_OK | MB_ICONWARNING);
             return false;
         }
     }
@@ -720,7 +774,7 @@ bool CTrafficMonitorApp::SetAutoRunByRegistry(bool auto_run)
             return false;
         if (key.DeleteValue(APP_NAME) != ERROR_SUCCESS)
         {
-            AfxMessageBox(CCommon::LoadText(IDS_AUTORUN_DELETE_FAILED), MB_OK | MB_ICONWARNING);
+            NativeMaterial::Alert(CCommon::LoadText(IDS_AUTORUN_DELETE_FAILED), MB_OK | MB_ICONWARNING);
             return false;
         }
     }
@@ -729,6 +783,8 @@ bool CTrafficMonitorApp::SetAutoRunByRegistry(bool auto_run)
 
 bool CTrafficMonitorApp::SetAutoRunByTaskScheduler(bool auto_run)
 {
+    if (m_installed_mode)
+        return !auto_run;
     bool succeed = delete_auto_start_task_for_this_user();     //先删除开机自启动
     if (auto_run)
     {
@@ -916,6 +972,17 @@ CTrafficMonitorApp theApp;
 
 BOOL CTrafficMonitorApp::InitInstance()
 {
+    if (InstallerLifecycle::HandleCallback(m_installer_exit_code))
+    {
+        m_installer_callback = true;
+        return FALSE;
+    }
+    if (NativeUpdate::HandleHelper(m_installer_exit_code))
+    {
+        m_installer_callback = true;
+        return FALSE;
+    }
+    m_installed_mode = InstallerLifecycle::IsManaged();
     //替换掉对话框程序的默认类名
     WNDCLASS wc;
     ::GetClassInfo(AfxGetInstanceHandle(), _T("#32770"), &wc);       //MFC默认的所有对话框的类名为#32770
@@ -954,6 +1021,8 @@ BOOL CTrafficMonitorApp::InitInstance()
     m_skin_path = m_module_dir + L"skins\\";
 #endif
     //AppData里面的程序配置文件路径
+    if (m_installed_mode)
+        m_config_dir = m_appdata_dir;
     m_config_path = m_config_dir + L"config.ini";
     m_history_traffic_path = m_config_dir + L"history_traffic.dat";
     m_log_path = m_config_dir + L"error.log";
@@ -970,6 +1039,7 @@ BOOL CTrafficMonitorApp::InitInstance()
     //#endif // !_DEBUG
 
     LoadLanguageConfig();
+    NativePreferences::Initialize(m_config_dir, m_general_data.language.language_id);
 
     //初始化界面语言
     CCommon::SetThreadLanguage(m_general_data.language.language_id);
@@ -980,13 +1050,17 @@ BOOL CTrafficMonitorApp::InitInstance()
     //检查是否已有实例正在运行
     CIniHelper ini{ m_config_path };
     m_no_multistart_warning = ini.GetBool(_T("other"), _T("no_multistart_warning"), false);
-    LPCTSTR mutex_name{};
+    std::wstring mutex_name;
 #ifdef _DEBUG
     mutex_name = _T("TrafficMonitor-e8Ahk24HP6JC8hDy");
 #else
     mutex_name = _T("TrafficMonitor-1419J3XLKL1w8OZc");
 #endif
-    HANDLE hMutex = ::CreateMutex(NULL, TRUE, mutex_name);
+    // Diagnostic-only: a portable copy with a regular marker file beside it gets its own mutex name.
+    const DWORD marker_attributes = ::GetFileAttributesW((m_module_path + DiagnosticInstance::MarkerSuffix).c_str());
+    const bool diagnostic_isolated = DiagnosticInstance::IsIsolated(DiagnosticInstance::IsRegularFileAttributes(marker_attributes), m_installed_mode);
+    mutex_name = DiagnosticInstance::MutexName(mutex_name, m_module_path, DiagnosticInstance::IsRegularFileAttributes(marker_attributes), m_installed_mode);
+    HANDLE hMutex = ::CreateMutex(NULL, TRUE, mutex_name.c_str());
     if (hMutex != NULL)
     {
         if (GetLastError() == ERROR_ALREADY_EXISTS)
@@ -995,7 +1069,8 @@ BOOL CTrafficMonitorApp::InitInstance()
             //string cmd_line_str{ CCommon::UnicodeToStr(cmd_line.c_str()) };
             //sprintf_s(buff, "when_start=%d, m_no_multistart_warning=%d, cmd_line=%s", when_start, m_no_multistart_warning, cmd_line_str.c_str());
             //CCommon::WriteLog(buff, _T(".\\start.log"));
-            if (!m_no_multistart_warning)
+            // An isolated diagnostic copy never looks for or messages another instance.
+            if (!m_no_multistart_warning && !diagnostic_isolated)
             {
                 //查找已存在TrafficMonitor进程的主窗口的句柄
                 HWND exist_handel = ::FindWindow(APP_CLASS_NAME, NULL);
@@ -1007,11 +1082,21 @@ BOOL CTrafficMonitorApp::InitInstance()
                 }
                 else
                 {
-                    AfxMessageBox(CCommon::LoadText(IDS_AN_INSTANCE_RUNNING));
+                    NativeMaterial::Alert(CCommon::LoadText(IDS_AN_INSTANCE_RUNNING), MB_OK);
                 }
             }
             return FALSE;
         }
+    }
+
+    // Apply already-validated staged updates only after winning the instance mutex.
+    // Explicit automatic-check opt-out also prevents an unattended staged apply.
+    if (m_installed_mode && ini.GetBool(L"general", L"check_update_when_start", true)
+        && NativeUpdate::ApplyPendingOnLaunch())
+    {
+        m_installer_callback = true;
+        m_installer_exit_code = 0;
+        return FALSE;
     }
 
     //初始化GDI+
@@ -1064,7 +1149,7 @@ BOOL CTrafficMonitorApp::InitInstance()
     //SetRegistryKey(_T("应用程序向导生成的本地应用程序"));        //暂不使用注册表保存数据
 
     //启动时检查更新
-    if (m_general_data.check_update_when_start)
+    if (!m_installed_mode && m_general_data.check_update_when_start)
     {
         CheckUpdateInThread(false);
     }
@@ -1075,7 +1160,7 @@ BOOL CTrafficMonitorApp::InitInstance()
     {
         if (theApp.m_show_dot_net_notinstalled_tip)
         {
-            if (AfxMessageBox(CCommon::LoadText(IDS_DOTNET_NOT_INSTALLED_TIP), MB_OKCANCEL | MB_ICONWARNING) == IDCANCEL)       //点击“取消”不再提示
+            if (NativeMaterial::Alert(CCommon::LoadText(IDS_DOTNET_NOT_INSTALLED_TIP), MB_OKCANCEL | MB_ICONWARNING) == IDCANCEL)       //点击“取消”不再提示
             {
                 theApp.m_show_dot_net_notinstalled_tip = false;
                 SaveConfig();
@@ -1386,6 +1471,9 @@ void CTrafficMonitorApp::OnUpdateLog()
 
 int CTrafficMonitorApp::ExitInstance()
 {
+    NativeUpdate::Stop();
+    if (m_installer_callback)
+        return m_installer_exit_code;
     // 释放GDI+
     Gdiplus::GdiplusShutdown(m_gdiplusToken);
 

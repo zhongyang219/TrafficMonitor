@@ -133,9 +133,6 @@
     <Filter Include="源文件和头文件\对话框类\选项设置对话框\DisplayTextSettingDlg">
       <UniqueIdentifier>{b6c785d6-4031-46d1-b224-4dd87a34404e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="源文件和头文件\派生的控件类\HistoryTrafficListCtrl">
-      <UniqueIdentifier>{74012c97-afb7-4e09-8b11-4e2945c37449}</UniqueIdentifier>
-    </Filter>
     <Filter Include="源文件和头文件\派生的控件类\ListCtrlEx">
       <UniqueIdentifier>{44872bda-27ce-407a-b5a7-fa9524bfb83c}</UniqueIdentifier>
     </Filter>
@@ -403,8 +400,8 @@
     <ClInclude Include="DisplayTextSettingDlg.h">
       <Filter>源文件和头文件\对话框类\选项设置对话框\DisplayTextSettingDlg</Filter>
     </ClInclude>
-    <ClInclude Include="HistoryTrafficListCtrl.h">
-      <Filter>源文件和头文件\派生的控件类\HistoryTrafficListCtrl</Filter>
+    <ClInclude Include="HistoryTrafficColor.h">
+      <Filter>源文件和头文件\对话框类\HistoryTrafficDlg</Filter>
     </ClInclude>
     <ClInclude Include="ListCtrlEx.h">
       <Filter>源文件和头文件\派生的控件类\ListCtrlEx</Filter>
@@ -615,6 +612,9 @@
     <ClCompile Include="Common.cpp">
       <Filter>源文件和头文件\公共的类\Common</Filter>
     </ClCompile>
+    <ClCompile Include="CommonText.cpp">
+      <Filter>源文件和头文件\公共的类\Common</Filter>
+    </ClCompile>
     <ClCompile Include="DrawCommon.cpp">
       <Filter>源文件和头文件\公共的类\DrawCommon</Filter>
     </ClCompile>
@@ -684,6 +684,9 @@
     <ClCompile Include="BaseDialog.cpp">
       <Filter>源文件和头文件\对话框类\BaseDialog</Filter>
     </ClCompile>
+    <ClCompile Include="BaseDialogMaterial.cpp">
+      <Filter>源文件和头文件\对话框类\BaseDialog</Filter>
+    </ClCompile>
     <ClCompile Include="TaskbarDefaultStyle.cpp">
       <Filter>源文件和头文件\公共的类\TaskbarDefaultStyle</Filter>
     </ClCompile>
@@ -701,9 +704,6 @@
     </ClCompile>
     <ClCompile Include="DisplayTextSettingDlg.cpp">
       <Filter>源文件和头文件\对话框类\选项设置对话框\DisplayTextSettingDlg</Filter>
-    </ClCompile>
-    <ClCompile Include="HistoryTrafficListCtrl.cpp">
-      <Filter>源文件和头文件\派生的控件类\HistoryTrafficListCtrl</Filter>
     </ClCompile>
     <ClCompile Include="ListCtrlEx.cpp">
       <Filter>源文件和头文件\派生的控件类\ListCtrlEx</Filter>
@@ -965,5 +965,138 @@
     <Image Include="res\notify_preview_light.bmp">
       <Filter>资源文件\bitmaps</Filter>
     </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\Theme.h" />
+    <ClCompile Include="NativeMaterial\Theme.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeDashboardController.h" />
+    <ClCompile Include="NativeDashboardController.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\AlertDialog.h" />
+    <ClCompile Include="NativeMaterial\AlertDialog.cpp" />
+    <ClInclude Include="NativeMaterial\Controls.h" />
+    <ClInclude Include="NativeMaterial\Controls.Accessibility.h" />
+    <ClCompile Include="NativeMaterial\Controls.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMenus\SearchableMenu.h"><Filter>源文件和头文件</Filter></ClInclude>
+    <ClCompile Include="NativeMenus\SearchableMenu.cpp"><Filter>源文件和头文件</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup><ClCompile Include="NativeMenus\AccessibilityGuids.cpp"><Filter>源文件和头文件</Filter></ClCompile></ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeDashboard\Workspace.h" />
+    <ClInclude Include="NativeDashboard\SetupFlow.h" />
+    <ClInclude Include="NativeDashboard\SetupFlowText.h" />
+    <ClInclude Include="NativeDashboard\SetupFlowProgress.h" />
+    <ClCompile Include="NativeDashboard\SetupFlow.cpp" />
+    <ClCompile Include="NativeDashboard\Workspace.cpp" />
+    <ClInclude Include="NativeDashboard\ViewModel.h" />
+    <ClCompile Include="NativeDashboard\ViewModel.cpp" />
+    <ClInclude Include="NativeDashboard\Presentation.h" />
+    <ClCompile Include="NativeDashboard\Presentation.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeSettings\Settings.h" />
+    <ClInclude Include="NativeSettings\SettingCatalog.h" />
+    <ClInclude Include="NativeSettings\DraftValidation.h" />
+    <ClInclude Include="NativeSettings\SettingsViewport.h" />
+    <ClCompile Include="NativeSettings\SettingCatalog.cpp" />
+    <ClInclude Include="NativeMaterial\SettingsControls.h" />
+    <ClInclude Include="NativeMaterial\ActionSounds.h" />
+    <ClCompile Include="NativeMaterial\ActionSounds.cpp" />
+    <ClCompile Include="NativeSettings\Settings.cpp" />
+    <ClCompile Include="NativeSettings\Values.cpp" />
+    <ClCompile Include="NativeMaterial\SettingsControls.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeUpdate\SilentUpdater.h" />
+    <ClInclude Include="NativeUpdate\HelperProtocol.h" />
+    <ClInclude Include="NativeUpdate\Transport.h" />
+    <ClInclude Include="NativeUpdate\Json.h" />
+    <ClCompile Include="NativeUpdate\SilentUpdater.cpp" />
+    <ClCompile Include="NativeUpdate\Transport.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeRegex\Engine.h" />
+    <ClCompile Include="NativeRegex\Engine.cpp"></ClCompile>
+    <ClInclude Include="NativeRegex\Workbench.h" />
+    <ClCompile Include="NativeRegex\Workbench.cpp"></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeRegex\Collections.h" />
+    <ClCompile Include="NativeRegex\Collections.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\ScrollRail.h" />
+    <ClCompile Include="NativeMaterial\ScrollRail.cpp" />
+    <ClInclude Include="NativeMaterial\TitleBar.h" />
+    <ClInclude Include="NativeMaterial\TitleBar.Accessibility.h" />
+    <ClCompile Include="NativeMaterial\TitleBar.cpp" />
+    <ClInclude Include="NativeMaterial\ScrollViewport.h" />
+    <ClCompile Include="NativeMaterial\ScrollViewport.cpp" />
+    <ClInclude Include="NativeMaterial\TextField.h" />
+    <ClCompile Include="NativeMaterial\TextField.cpp" />
+    <ClInclude Include="NativeMaterial\Navigation.h" />
+    <ClCompile Include="NativeMaterial\Navigation.cpp" />
+    <ClInclude Include="NativeMaterial\ButtonVisual.h" />
+    <ClCompile Include="NativeMaterial\ButtonVisual.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\Panel.h" />
+    <ClCompile Include="NativeMaterial\Panel.cpp" />
+  </ItemGroup>
+  <ItemGroup><ClInclude Include="NativeMaterial\ScrollableTextField.h" /><ClCompile Include="NativeMaterial\ScrollableTextField.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="NativeMaterial\SearchSelector.h" /><ClCompile Include="NativeMaterial\SearchSelector.cpp" /></ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativeMaterial\InputVisuals.h" />
+    <ClInclude Include="NativeMaterial\InputControls.h" />
+    <ClInclude Include="NativeMaterial\InputControls.Internal.h" />
+    <ClInclude Include="NativeMaterial\InputControls.Accessibility.h" />
+    <ClInclude Include="NativeMaterial\DropdownSearchableMenu.h" />
+    <ClCompile Include="NativeMaterial\InputVisuals.cpp" />
+    <ClCompile Include="NativeMaterial\InputWindow.cpp" />
+    <ClCompile Include="NativeMaterial\InputToggles.cpp" />
+    <ClCompile Include="NativeMaterial\InputSelection.cpp" />
+    <ClCompile Include="NativeMaterial\NumberStepper.cpp" />
+    <ClInclude Include="NativeMaterial\TextPainter.h" />
+    <ClInclude Include="NativeMaterial\Tabs.h" />
+    <ClCompile Include="NativeMaterial\Tabs.cpp" />
+    <ClInclude Include="NativeMaterial\Tooltip.h" />
+    <ClCompile Include="NativeMaterial\Tooltip.cpp" />
+    <ClInclude Include="NativeMaterial\Slider.h" />
+    <ClCompile Include="NativeMaterial\Slider.cpp" />
+    <ClInclude Include="NativeMaterial\Label.h" />
+    <ClCompile Include="NativeMaterial\Label.cpp" />
+    <ClCompile Include="NativeMaterial\Dropdown.cpp" />
+    <ClCompile Include="NativeMaterial\LabeledTextField.cpp" />
+    <ClCompile Include="NativeMaterial\DropdownSearchableMenu.cpp" />
+    <ClInclude Include="NativeMaterial\TableVisuals.h" />
+    <ClInclude Include="NativeMaterial\DataTable.h" />
+    <ClInclude Include="NativeMaterial\DataTable.Accessibility.h" />
+    <ClInclude Include="NativeMaterial\MaterialList.h" />
+    <ClCompile Include="NativeMaterial\TableVisuals.cpp" />
+    <ClCompile Include="NativeMaterial\DataTable.cpp" />
+    <ClCompile Include="NativeMaterial\MaterialList.cpp" />
+    <ClInclude Include="NativeMaterial\FeedbackVisuals.h" />
+    <ClInclude Include="NativeMaterial\Snackbar.h" />
+    <ClInclude Include="NativeMaterial\Progress.h" />
+    <ClInclude Include="NativeMaterial\Chip.h" />
+    <ClCompile Include="NativeMaterial\FeedbackVisuals.cpp" />
+    <ClCompile Include="NativeMaterial\Snackbar.cpp" />
+    <ClCompile Include="NativeMaterial\Progress.cpp" />
+    <ClCompile Include="NativeMaterial\Chip.cpp" />
+    <ClInclude Include="NativeMaterial\PickerDraw.h" />
+    <ClInclude Include="NativeMaterial\PickerDialog.h" />
+    <ClInclude Include="NativeMaterial\ColorPicker.h" />
+    <ClInclude Include="NativeMaterial\FontPicker.h" />
+    <ClInclude Include="NativeMaterial\Calendar.Accessibility.h" />
+    <ClInclude Include="NativeMaterial\Calendar.h" />
+    <ClCompile Include="NativeMaterial\PickerDialog.cpp" />
+    <ClCompile Include="NativeMaterial\ColorPicker.cpp" />
+    <ClCompile Include="NativeMaterial\FontPicker.cpp" />
+    <ClCompile Include="NativeMaterial\Calendar.cpp" />
   </ItemGroup>
 </Project>
