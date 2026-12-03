@@ -1,9 +1,115 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "Win11TaskbarDlg.h"
 #include "WindowsSettingHelper.h"
+#include "../TaskbarReservation/Protocol.h"
+#include <atomic>
+#include <memory>
+
+namespace
+{
+    std::atomic_bool reservationAttachRunning{};
+    struct AttachRequest { std::wstring path; DWORD pid; };
+    DWORD WINAPI AttachReservation(void* parameter)
+    {
+        std::unique_ptr<AttachRequest> request(static_cast<AttachRequest*>(parameter));
+        HMODULE helper = LoadLibraryExW(request->path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if (helper)
+        {
+            auto attach = reinterpret_cast<HRESULT(WINAPI*)(DWORD)>(GetProcAddress(helper, "Attach"));
+            if (attach) attach(request->pid);
+            FreeLibrary(helper);
+        }
+        reservationAttachRunning = false;
+        return 0;
+    }
+}
+
+int CWin11TaskbarDlg::UpdateReservedSpace()
+{
+    // Preserve the existing left-side/secondary-monitor behavior. This slot is
+    // owned by the primary notification area and never changes saved settings.
+    if (m_is_secondary_display || theApp.m_taskbar_data.tbar_wnd_on_left)
+    {
+        ::RemovePropW(GetSafeHwnd(), kReservationWidth);
+        return -1;
+    }
+    int offset = abs(DPI(theApp.m_taskbar_data.window_offset_left));
+    if (m_reservation_content_width != m_window_width)
+    {
+        m_reservation_content_width = m_window_width;
+        m_reservation_trim = 0;
+        m_reservation_calibrated = false;
+        m_reservation_adjusted_at = GetTickCount64();
+    }
+    // The layout helper adds 8 DIP. Cancel that extra padding here: Windows
+    // already leaves a gap after the overflow button, and another padding
+    // layer can unnecessarily push a whole application button into overflow.
+    int requestedWidth = (std::max)(1, m_window_width + 2 * offset - DPI(8) - m_reservation_trim);
+    ::SetPropW(GetSafeHwnd(), kReservationWidth, reinterpret_cast<HANDLE>(static_cast<INT_PTR>(requestedWidth)));
+    HWND status = ::FindWindowExW(HWND_MESSAGE, nullptr, kReservationStatusClass, nullptr);
+    if (status)
+    {
+        DWORD statusPid{}, taskbarPid{};
+        ::GetWindowThreadProcessId(status, &statusPid);
+        ::GetWindowThreadProcessId(m_hTaskbar, &taskbarPid);
+        if (statusPid == taskbarPid && ::GetPropW(status, kReservationActive)
+            && ::GetPropW(status, kReservationOwner) == GetSafeHwnd())
+        {
+            int right = static_cast<int>(reinterpret_cast<INT_PTR>(::GetPropW(status, kReservationRight)));
+            int overflowRight = static_cast<int>(reinterpret_cast<INT_PTR>(::GetPropW(status, L"OverflowRightPx")));
+            ULONGLONG tick = GetTickCount64();
+            // The shell already leaves unused room after its overflow button.
+            // Reuse that room once layout has settled instead of reserving it
+            // twice. Subsequently only grow the reservation if more is needed;
+            // this avoids oscillation at whole-button overflow thresholds.
+            if (overflowRight > 0 && overflowRight < right && tick - m_reservation_adjusted_at >= 1500)
+            {
+                int gap = right - m_window_width - offset - overflowRight;
+                int targetGap = DPI(12);
+                int trim = m_reservation_trim;
+                if (!m_reservation_calibrated && gap > targetGap)
+                {
+                    trim += gap - targetGap;
+                    m_reservation_calibrated = true;
+                }
+                else if (gap < targetGap)
+                    trim -= targetGap - gap;
+                trim = (std::max)(0, (std::min)(trim, m_window_width - DPI(8) - 1));
+                if (trim != m_reservation_trim)
+                {
+                    m_reservation_trim = trim;
+                    m_reservation_adjusted_at = tick;
+                    int width = (std::max)(1, m_window_width + 2 * offset - DPI(8) - trim);
+                    ::SetPropW(GetSafeHwnd(), kReservationWidth, reinterpret_cast<HANDLE>(static_cast<INT_PTR>(width)));
+                }
+            }
+            return right;
+        }
+    }
+    ULONGLONG now = GetTickCount64();
+    if ((!m_last_attach_attempt || now - m_last_attach_attempt >= 10000) && !reservationAttachRunning.exchange(true))
+    {
+        m_last_attach_attempt = now;
+        wchar_t path[MAX_PATH]{};
+        GetModuleFileNameW(nullptr, path, MAX_PATH);
+        std::wstring helperPath(path);
+        helperPath.resize(helperPath.find_last_of(L"\\/") + 1);
+        helperPath += L"TrafficMonitor.TaskbarReservation.dll";
+        DWORD pid{};
+        ::GetWindowThreadProcessId(m_hTaskbar, &pid);
+        auto request = std::make_unique<AttachRequest>(AttachRequest{ helperPath, pid });
+        HANDLE thread = CreateThread(nullptr, 0, AttachReservation, request.get(), 0, nullptr);
+        if (thread) { request.release(); CloseHandle(thread); }
+        else reservationAttachRunning = false;
+    }
+    return -1;
+}
 
 void CWin11TaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
 {
+    int reservedRight = UpdateReservedSpace();
+    if (reservedRight != m_last_reserved_right) force_adjust = true;
+    m_last_reserved_right = reservedRight;
     ::GetWindowRect(m_hNotify, m_rcNotify);
     ::GetWindowRect(m_hStart, m_rcStart);
     m_rcStart.MoveToXY(m_rcStart.left - m_rcTaskbar.left, m_rcStart.top - m_rcTaskbar.top);
@@ -63,6 +169,10 @@ void CWin11TaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
                     m_rect.MoveToX(2);
             }
         }
+        // The content edge stays fixed while the shell reserves a real slot on
+        // its left. Position inside that slot, not left of the enlarged tray.
+        if (reservedRight >= 0)
+            m_rect.MoveToX(reservedRight - m_rect.Width() - abs(DPI(theApp.m_taskbar_data.window_offset_left)));
         //水平偏移
         m_rect.MoveToX(m_rect.left + DPI(theApp.m_taskbar_data.window_offset_left));
         ////确保水平方向不超出屏幕边界
@@ -95,6 +205,7 @@ void CWin11TaskbarDlg::InitTaskbarWnd()
 
 void CWin11TaskbarDlg::ResetTaskbarPos()
 {
+    if (GetSafeHwnd()) ::RemovePropW(GetSafeHwnd(), kReservationWidth);
 }
 
 HWND CWin11TaskbarDlg::GetParentHwnd()
