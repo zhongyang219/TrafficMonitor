@@ -231,6 +231,14 @@ CString CommonDisplayItem::GetItemValueText(bool is_main_window) const
         case TDI_MEMORY:
             if (cfg_data->memory_display == MemoryDisplay::MEMORY_USED)
                 str_value = CCommon::DataSizeToString(static_cast<unsigned long long>(theApp.m_used_memory) * 1024, cfg_data->separate_value_unit_with_space);
+            else if (cfg_data->memory_display == MemoryDisplay::MEMORY_COMMITTED)
+            {
+                const auto bytes = theApp.m_committed_memory_bytes.load();
+                if (bytes >= 0)
+                    str_value = CCommon::DataSizeToString(bytes, cfg_data->separate_value_unit_with_space);
+                else
+                    str_value = L"--";
+            }
             else if (cfg_data->memory_display == MemoryDisplay::MEMORY_AVAILABLE)
                 str_value = CCommon::DataSizeToString((static_cast<unsigned long long>(theApp.m_total_memory) - static_cast<unsigned long long>(theApp.m_used_memory)) * 1024, cfg_data->separate_value_unit_with_space);
             else
@@ -303,7 +311,10 @@ CString CommonDisplayItem::GetItemValueSampleText(bool is_main_window) const
             sample_str = _T("50 %");
             break;
         case TDI_MEMORY:
-            sample_str = _T("51 %");
+            if (theApp.m_main_wnd_data.memory_display == MemoryDisplay::USAGE_PERCENTAGE)
+                sample_str = CCommon::UsageToString(51, theApp.m_main_wnd_data);
+            else
+                sample_str = CCommon::DataSizeToString(8ull * 1024 * 1024 * 1024, theApp.m_main_wnd_data.separate_value_unit_with_space);
             break;
         case TDI_CPU_TEMP: case TDI_GPU_TEMP: case TDI_HDD_TEMP: case TDI_MAIN_BOARD_TEMP:
             sample_str = _T("40 °C");
@@ -367,7 +378,12 @@ CString CommonDisplayItem::GetItemValueSampleText(bool is_main_window) const
             //内存显示不为已使用百分比时
             if (item_type == TDI_MEMORY)
             {
-                if (theApp.m_taskbar_data.memory_display == MemoryDisplay::MEMORY_USED || theApp.m_taskbar_data.memory_display == MemoryDisplay::MEMORY_AVAILABLE)
+                if (theApp.m_taskbar_data.memory_display == MemoryDisplay::MEMORY_COMMITTED)
+                {
+                    //提交量可超过物理内存；单位切换前，数值四舍五入可达到 1024.00 MB。
+                    sample_str = CCommon::DataSizeToString(1024ull * 1024 * 1024 - 1, theApp.m_taskbar_data.separate_value_unit_with_space);
+                }
+                else if (theApp.m_taskbar_data.memory_display == MemoryDisplay::MEMORY_USED || theApp.m_taskbar_data.memory_display == MemoryDisplay::MEMORY_AVAILABLE)
                 {
                     //宽度为总内存的宽度
                     sample_str = CCommon::DataSizeToString(static_cast<unsigned long long>(theApp.m_total_memory) * 1024, theApp.m_taskbar_data.separate_value_unit_with_space);

@@ -222,7 +222,8 @@ enum class MemoryDisplay
 {
     USAGE_PERCENTAGE,       //已使用百分比
     MEMORY_USED,            //内存已使用
-    MEMORY_AVAILABLE        //内存可用
+    MEMORY_AVAILABLE,       //内存可用
+    MEMORY_COMMITTED        //系统已提交内存
 };
 
 //为每个皮肤单独保存的数据
