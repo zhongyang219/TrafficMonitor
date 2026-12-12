@@ -18,6 +18,8 @@
 #include "WineTaskbarDlg.h"
 #include "TaskbarHelper.h"
 #include "SkinManager.h"
+#include <psapi.h>
+#pragma comment(lib, "psapi.lib")
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -1461,6 +1463,12 @@ void CTrafficMonitorDlg::DoMonitorAcquisition()
     theApp.m_memory_usage = statex.dwMemoryLoad;
     theApp.m_used_memory = static_cast<int>((statex.ullTotalPhys - statex.ullAvailPhys) / 1024);
     theApp.m_total_memory = static_cast<int>(statex.ullTotalPhys / 1024);
+
+    PERFORMANCE_INFORMATION performance{};
+    if (GetPerformanceInfo(&performance, sizeof(performance)))
+        theApp.m_committed_memory_bytes = static_cast<long long>(performance.CommitTotal) * performance.PageSize;
+    else
+        theApp.m_committed_memory_bytes = -1;
 
 #ifndef WITHOUT_TEMPERATURE
     //获取温度
