@@ -37,6 +37,10 @@ public:
     ~CPluginManager();
     void LoadPlugins();
 
+    //动态启用/禁用插件（立即生效）：enabled=false 时卸载 DLL，true 时重新加载
+    bool SetPluginEnabled(const std::wstring& file_path, bool enabled);
+    bool IsItemLoaded(IPluginItem* item) const;
+
     const std::vector<IPluginItem*>& GetPluginItems() const;
     const std::vector<PluginInfo>& GetPlugins() const;
     IPluginItem* GetItemById(const std::wstring& item_id);
@@ -58,6 +62,10 @@ public:
     int GetItemWidth(IPluginItem* pItem, CDC* pDC);
 
 private:
+    void LoadPluginModule(PluginInfo& info, const std::wstring& file_name);
+    void UnloadPluginModule(PluginInfo& info);
+    void RebuildDisplayItemSet();
+
     static void ReplacePluginDrawTextFunction(HMODULE plgin_dll_module) noexcept;
     static void ReplaceMfcDrawTextFunction() noexcept;
 

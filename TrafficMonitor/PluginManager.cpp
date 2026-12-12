@@ -6,8 +6,10 @@
 #include <locale>
 #include <initializer_list>
 #include <string.h>
+#include <algorithm>
 #include "DrawTextManager.h"
 #include "PluginManager.h"
+#include "FilePathHelper.h"
 #include "Common.h"
 #include "TrafficMonitor.h"
 
@@ -56,83 +58,146 @@ void CPluginManager::LoadPlugins()
             plugin_info.state = PluginState::PS_DISABLE;
             continue;
         }
-        //载入dll
-        plugin_info.plugin_module = LoadLibrary(plugin_info.file_path.c_str());
-        if (plugin_info.plugin_module == NULL)
-        {
-            plugin_info.state = PluginState::PS_MUDULE_LOAD_FAILED;
-            plugin_info.error_code = GetLastError();
-            continue;
-        }
-        // hook插件导入的User32.dll下的DrawText系列函数
-        ReplacePluginDrawTextFunction(plugin_info.plugin_module);
-        //获取函数的入口地址
-        pfTMPluginGetInstance TMPluginGetInstance = (pfTMPluginGetInstance)::GetProcAddress(plugin_info.plugin_module, "TMPluginGetInstance");
-        if (TMPluginGetInstance == NULL)
-        {
-            plugin_info.state = PluginState::PS_FUNCTION_GET_FAILED;
-            plugin_info.error_code = GetLastError();
-            continue;
-        }
-        //创建插件对象
-        plugin_info.plugin = TMPluginGetInstance();
-        if (plugin_info.plugin == nullptr)
-            continue;
-        //检查插件版本
-        int version = plugin_info.plugin->GetAPIVersion();
-        if (version <= PLUGIN_UNSUPPORT_VERSION)
-        {
-            plugin_info.state = PluginState::PS_VERSION_NOT_SUPPORT;
-            continue;
-        }
-
-        //调用初始化函数
-        if (version >= 7)
-        {
-            plugin_info.plugin->OnInitialize(&theApp);
-        }
-
-        //向插件传递配置文件的路径
-        std::wstring config_dir = theApp.m_config_dir;
-        config_dir += L"plugins\\";
-        if (version >= 2)
-        {
-            CreateDirectory(config_dir.c_str(), NULL);       //如果plugins不存在，则创建它
-            plugin_info.plugin->OnExtenedInfo(ITMPlugin::EI_CONFIG_DIR, config_dir.c_str());
-        }
-
-        //获取插件信息
-        for (int i{}; i < ITMPlugin::TMI_MAX; i++)
-        {
-            ITMPlugin::PluginInfoIndex index{ static_cast<ITMPlugin::PluginInfoIndex>(i) };
-            plugin_info.properties[index] = WcharArrayToWString(plugin_info.plugin->GetInfo(index));
-        }
-
-        //获取插件显示项目
-        int index = 0;
-        while (true)
-        {
-            IPluginItem* item = plugin_info.plugin->GetItem(index);
-            if (item == nullptr)
-                break;
-            plugin_info.plugin_items.push_back(item);
-            m_plugins.push_back(item);
-            m_plguin_item_map[item] = plugin_info.plugin;
-            index++;
-        }
+        LoadPluginModule(plugin_info, file_name);
     }
     // hook MFC导入的User32.dll下的DrawText系列函数
     ReplaceMfcDrawTextFunction();
 
-    //初始化所有任务栏显示项目
+    RebuildDisplayItemSet();
+}
+
+void CPluginManager::LoadPluginModule(PluginInfo& plugin_info, const std::wstring& file_name)
+{
+    //载入dll
+    plugin_info.plugin_module = LoadLibrary(plugin_info.file_path.c_str());
+    if (plugin_info.plugin_module == NULL)
+    {
+        plugin_info.state = PluginState::PS_MUDULE_LOAD_FAILED;
+        plugin_info.error_code = GetLastError();
+        return;
+    }
+    // hook插件导入的User32.dll下的DrawText系列函数
+    ReplacePluginDrawTextFunction(plugin_info.plugin_module);
+    //获取函数的入口地址
+    pfTMPluginGetInstance TMPluginGetInstance = (pfTMPluginGetInstance)::GetProcAddress(plugin_info.plugin_module, "TMPluginGetInstance");
+    if (TMPluginGetInstance == NULL)
+    {
+        plugin_info.state = PluginState::PS_FUNCTION_GET_FAILED;
+        plugin_info.error_code = GetLastError();
+        return;
+    }
+    //创建插件对象
+    plugin_info.plugin = TMPluginGetInstance();
+    if (plugin_info.plugin == nullptr)
+    {
+        plugin_info.state = PluginState::PS_FUNCTION_GET_FAILED;
+        return;
+    }
+    //检查插件版本
+    int version = plugin_info.plugin->GetAPIVersion();
+    if (version <= PLUGIN_UNSUPPORT_VERSION)
+    {
+        plugin_info.state = PluginState::PS_VERSION_NOT_SUPPORT;
+        return;
+    }
+
+    //调用初始化函数
+    if (version >= 7)
+    {
+        plugin_info.plugin->OnInitialize(&theApp);
+    }
+
+    //向插件传递配置文件的路径
+    std::wstring config_dir = theApp.m_config_dir;
+    config_dir += L"plugins\\";
+    if (version >= 2)
+    {
+        CreateDirectory(config_dir.c_str(), NULL);       //如果plugins不存在，则创建它
+        plugin_info.plugin->OnExtenedInfo(ITMPlugin::EI_CONFIG_DIR, config_dir.c_str());
+    }
+
+    //获取插件信息
+    for (int i{}; i < ITMPlugin::TMI_MAX; i++)
+    {
+        ITMPlugin::PluginInfoIndex index{ static_cast<ITMPlugin::PluginInfoIndex>(i) };
+        plugin_info.properties[index] = WcharArrayToWString(plugin_info.plugin->GetInfo(index));
+    }
+
+    //获取插件显示项目
+    int index = 0;
+    while (true)
+    {
+        IPluginItem* item = plugin_info.plugin->GetItem(index);
+        if (item == nullptr)
+            break;
+        plugin_info.plugin_items.push_back(item);
+        m_plugins.push_back(item);
+        m_plguin_item_map[item] = plugin_info.plugin;
+        index++;
+    }
+    plugin_info.state = PluginState::PS_SUCCEED;
+}
+
+void CPluginManager::UnloadPluginModule(PluginInfo& plugin_info)
+{
+    for (IPluginItem* item : plugin_info.plugin_items)
+    {
+        m_plguin_item_map.erase(item);
+        m_plugins.erase(std::remove(m_plugins.begin(), m_plugins.end(), item), m_plugins.end());
+    }
+    plugin_info.plugin_items.clear();
+    plugin_info.plugin = nullptr;
+    if (plugin_info.plugin_module != nullptr)
+    {
+        FreeLibrary(plugin_info.plugin_module);
+        plugin_info.plugin_module = nullptr;
+    }
+    plugin_info.error_code = 0;
+    plugin_info.state = PluginState::PS_DISABLE;
+}
+
+void CPluginManager::RebuildDisplayItemSet()
+{
+    m_all_display_items_with_plugins.clear();
     for (const auto& display_item : AllDisplayItems)
-    {
         m_all_display_items_with_plugins.insert(display_item);
-    }
     for (const auto& display_item : m_plugins)
-    {
         m_all_display_items_with_plugins.insert(display_item);
+}
+
+bool CPluginManager::IsItemLoaded(IPluginItem* item) const
+{
+    return std::find(m_plugins.begin(), m_plugins.end(), item) != m_plugins.end();
+}
+
+bool CPluginManager::SetPluginEnabled(const std::wstring& file_path, bool enabled)
+{
+    auto iter = std::find_if(m_modules.begin(), m_modules.end(),
+        [&file_path](const PluginInfo& info) { return info.file_path == file_path; });
+    if (iter == m_modules.end())
+        return false;
+
+    if (enabled == (iter->state == PluginState::PS_SUCCEED))
+        return true;    //不需要改变
+
+    //记录变动前的项目顺序，用于尽量保持任务栏项目顺序
+    std::vector<IPluginItem*> old_items{ m_plugins };
+    std::vector<CommonDisplayItem> old_order{ theApp.m_taskbar_data.item_order.GetAllDisplayItemsWithOrder() };
+
+    if (enabled)
+    {
+        iter->state = PluginState::PS_SUCCEED;
+        iter->error_code = 0;
+        LoadPluginModule(*iter, CFilePathHelper(iter->file_path).GetFileName());
     }
+    else
+    {
+        UnloadPluginModule(*iter);
+    }
+
+    RebuildDisplayItemSet();
+    theApp.OnPluginItemsChanged(old_items, old_order);
+    return !enabled || iter->state == PluginState::PS_SUCCEED;
 }
 
 const std::vector<IPluginItem*>& CPluginManager::GetPluginItems() const

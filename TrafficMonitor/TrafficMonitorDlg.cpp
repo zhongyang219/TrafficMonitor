@@ -514,6 +514,15 @@ NetWorkConection CTrafficMonitorDlg::GetConnection(int connection_index)
         return NetWorkConection();
 }
 
+void CTrafficMonitorDlg::OnPluginListChanged()
+{
+    if (m_tBarDlg != nullptr)
+    {
+        m_tBarDlg->WidthChanged();
+        m_tBarDlg->Invalidate();
+    }
+}
+
 void CTrafficMonitorDlg::IniConnectionMenu(CMenu* pMenu)
 {
     ASSERT(pMenu != nullptr);

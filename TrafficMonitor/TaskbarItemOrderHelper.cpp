@@ -68,6 +68,20 @@ void CTaskbarItemOrderHelper::SetOrder(const vector<int>& item_order)
     NormalizeItemOrder();
 }
 
+void CTaskbarItemOrderHelper::RebuildAfterItemSetChange(const std::vector<CommonDisplayItem>& old_order)
+{
+    m_all_item_in_default_order.clear();
+    Init();
+    m_item_order.clear();
+    for (const auto& item : old_order)
+    {
+        auto iter = std::find(m_all_item_in_default_order.begin(), m_all_item_in_default_order.end(), item);
+        if (iter != m_all_item_in_default_order.end())
+            m_item_order.push_back(static_cast<int>(iter - m_all_item_in_default_order.begin()));
+    }
+    NormalizeItemOrder();
+}
+
 const vector<int>& CTaskbarItemOrderHelper::GetItemOrderConst() const
 {
     return m_item_order;

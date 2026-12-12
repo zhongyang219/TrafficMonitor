@@ -31,6 +31,9 @@ class CTrafficMonitorDlg : public CDialog
 {
     // 构造
 public:
+
+    //插件列表动态变化后刷新任务栏窗口
+    void OnPluginListChanged();
     CTrafficMonitorDlg(CWnd* pParent = NULL);   // 标准构造函数
     ~CTrafficMonitorDlg();
     CTaskBarDlg* GetTaskbarWindow() const;

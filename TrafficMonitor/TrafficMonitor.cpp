@@ -1204,6 +1204,51 @@ void CTrafficMonitorApp::UpdateOpenHardwareMonitorEnableState()
 //    }
 //}
 
+void CTrafficMonitorApp::OnPluginItemsChanged(const std::vector<IPluginItem*>& old_items, const std::vector<CommonDisplayItem>& old_order)
+{
+    //找出已被卸载的项目
+    std::set<IPluginItem*> removed_items;
+    for (IPluginItem* item : old_items)
+    {
+        if (!m_plugins.IsItemLoaded(item))
+            removed_items.insert(item);
+    }
+
+    if (!removed_items.empty())
+    {
+        //删除任务栏窗口中引用已卸载项目的显示文本和颜色
+        m_taskbar_data.disp_str.RemovePluginItems(removed_items);
+        for (auto iter = m_taskbar_data.text_colors.begin(); iter != m_taskbar_data.text_colors.end();)
+        {
+            if (iter->first.IsPlugin() && removed_items.count(iter->first.PluginItem()) > 0)
+                iter = m_taskbar_data.text_colors.erase(iter);
+            else
+                ++iter;
+        }
+        //删除主窗口中引用已卸载项目的显示文本和颜色
+        m_main_wnd_data.disp_str.RemovePluginItems(removed_items);
+        for (auto iter = m_main_wnd_data.text_colors.begin(); iter != m_main_wnd_data.text_colors.end();)
+        {
+            if (iter->first.IsPlugin() && removed_items.count(iter->first.PluginItem()) > 0)
+                iter = m_main_wnd_data.text_colors.erase(iter);
+            else
+                ++iter;
+        }
+        //删除皮肤设置中的引用
+        CSkinManager::Instance().RemovePluginItems(removed_items);
+    }
+
+    //重建任务栏项目顺序表，尽量保持原有顺序
+    m_taskbar_data.item_order.RebuildAfterItemSetChange(old_order);
+
+    //通知主窗口刷新任务栏窗口
+    if (CWnd* pMainWnd = AfxGetMainWnd())
+    {
+        if (auto* pDlg = dynamic_cast<CTrafficMonitorDlg*>(pMainWnd))
+            pDlg->OnPluginListChanged();
+    }
+}
+
 bool CTrafficMonitorApp::IsForceShowNotifyIcon()
 {
     return ((!m_cfg_data.m_show_task_bar_wnd /*|| m_win_version.IsWindows11OrLater()*/)

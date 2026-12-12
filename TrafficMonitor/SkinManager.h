@@ -14,6 +14,9 @@ public:
     int Size() const;
     void AddSkinSettingData(const std::wstring& skin_name, const SkinSettingData& data);
 
+    //移除已卸载插件项目在皮肤设置中的显示文本和颜色
+    void RemovePluginItems(const std::set<IPluginItem*>& items);
+
     void Save();
 
     //从一个皮肤文件获取SkinSettingData对象

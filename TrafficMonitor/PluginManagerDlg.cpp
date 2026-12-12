@@ -321,16 +321,105 @@ void CPluginManagerDlg::OnPluginOptions()
 
 void CPluginManagerDlg::OnPluginDisable()
 {
-    if (m_item_selected >= 0 && m_item_selected < static_cast<int>(theApp.m_plugins.GetPlugins().size()))
+    if (m_item_selected < 0 || m_item_selected >= static_cast<int>(theApp.m_plugins.GetPlugins().size()))
+        return;
+
+    CPluginManager::PluginInfo plugin_info = theApp.m_plugins.GetPlugins()[m_item_selected];
+    std::wstring file_name = CFilePathHelper(plugin_info.file_path).GetFileName();
+    const bool was_disabled = theApp.m_cfg_data.plugin_disabled.Contains(file_name);
+    const bool enable = was_disabled;
+
+    const bool ok = theApp.m_plugins.SetPluginEnabled(plugin_info.file_path, enable);
+    if (enable && !ok)
     {
-        CPluginManager::PluginInfo plugin_info = theApp.m_plugins.GetPlugins()[m_item_selected];
-        std::wstring file_name = CFilePathHelper(plugin_info.file_path).GetFileName();
-        bool disabled = theApp.m_cfg_data.plugin_disabled.Contains(file_name);
-        theApp.m_cfg_data.plugin_disabled.SetStrContained(file_name, !disabled);
-        MessageBox(CCommon::LoadText(IDS_RESTART_TO_APPLY_CHANGE_INFO), nullptr, MB_OK | MB_ICONINFORMATION);
+        MessageBox(L"插件启用失败，请查看列表中的状态信息。", nullptr, MB_OK | MB_ICONWARNING);
+        return;
     }
+
+    theApp.m_cfg_data.plugin_disabled.SetStrContained(file_name, !enable);
+    RefreshPluginList();
 }
 
+void CPluginManagerDlg::RefreshPluginList()
+{
+    m_list_ctrl.DeleteAllItems();
+    m_list_ctrl.SetImageList(nullptr, LVSIL_SMALL);
+    m_plugin_icon_list.DeleteImageList();
+
+    const int item_num = static_cast<int>(theApp.m_plugins.GetPlugins().size());
+    m_plugin_icon_list.Create(theApp.DPI(16), theApp.DPI(16), ILC_COLOR32, item_num, item_num);
+    for (const auto& plugin : theApp.m_plugins.GetPlugins())
+    {
+        HICON hIcon{};
+        if (plugin.plugin != nullptr && plugin.plugin->GetAPIVersion() >= 5)
+            hIcon = (HICON)plugin.plugin->GetPluginIcon();
+        if (hIcon == nullptr)
+        {
+            if (plugin.state == CPluginManager::PluginState::PS_DISABLE)
+                hIcon = theApp.GetMenuIcon(IDI_PLUGIN_DISABLED);
+            else
+                hIcon = theApp.GetMenuIcon(IDI_PLUGINS);
+        }
+        m_plugin_icon_list.Add(hIcon);
+    }
+    m_list_ctrl.SetImageList(&m_plugin_icon_list, LVSIL_SMALL);
+
+    for (const auto& plugin : theApp.m_plugins.GetPlugins())
+    {
+        std::wstring file_name = CFilePathHelper(plugin.file_path).GetFileName();
+        CString error_info;
+        error_info.Format(_T("%u %s"), plugin.error_code, CCommon::GetErrorMessage(plugin.error_code).GetString());
+        CString status;
+        switch (plugin.state)
+        {
+        case CPluginManager::PluginState::PS_SUCCEED:
+            status = CCommon::LoadText(IDS_PLUGIN_LOAD_SUCCEED);
+            break;
+        case CPluginManager::PluginState::PS_MUDULE_LOAD_FAILED:
+            status = CCommon::LoadTextFormat(IDS_PLUGIN_MODULE_LOAD_FAILED, { error_info });
+            break;
+        case CPluginManager::PluginState::PS_FUNCTION_GET_FAILED:
+            status = CCommon::LoadTextFormat(IDS_PLUGIN_FUNCTION_GET_FAILED, { error_info });
+            break;
+        case CPluginManager::PluginState::PS_DISABLE:
+            status = CCommon::LoadText(IDS_DISABLED);
+            break;
+        case CPluginManager::PluginState::PS_VERSION_NOT_SUPPORT:
+            status = CCommon::LoadText(IDS_PLUGIN_VERSION_NOT_SUPPORT);
+            break;
+        default:
+            break;
+        }
+        int index = m_list_ctrl.GetItemCount();
+        m_list_ctrl.InsertItem(index, file_name.c_str(), index);
+        m_list_ctrl.SetItemText(index, COL_NAME, plugin.Property(ITMPlugin::TMI_NAME).c_str());
+        if (plugin.state == CPluginManager::PluginState::PS_SUCCEED)
+        {
+            PluginVersion cur_version(plugin.Property(ITMPlugin::TMI_VERSION));
+            PluginVersion latest_version(theApp.m_plugin_update.GetPluginLatestVersions(file_name));
+            if (cur_version < latest_version)
+            {
+                std::wstring update_info = theApp.m_str_table.LoadTextFormat(IDS_PLUGIN_NEW_VERSION_INFO, { latest_version.GetVersionWString() });
+                std::wstring version_text = plugin.Property(ITMPlugin::TMI_VERSION);
+                version_text += L" (";
+                version_text += update_info;
+                version_text += L')';
+                m_list_ctrl.SetItemText(index, COL_VERSION, version_text.c_str());
+            }
+            else
+            {
+                m_list_ctrl.SetItemText(index, COL_VERSION, plugin.Property(ITMPlugin::TMI_VERSION).c_str());
+            }
+        }
+        m_list_ctrl.SetItemText(index, COL_STATUS, status);
+    }
+
+    if (m_item_selected >= 0 && m_item_selected < m_list_ctrl.GetItemCount())
+    {
+        m_list_ctrl.SetItemState(m_item_selected, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
+    }
+    EnableControl();
+}
 
 afx_msg LRESULT CPluginManagerDlg::OnLinkClicked(WPARAM wParam, LPARAM lParam)
 {

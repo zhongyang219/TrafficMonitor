@@ -14,6 +14,9 @@ public:
     void FromString(const std::wstring& str);
     std::wstring ToString() const;
     void SetOrder(const vector<int>& item_order);
+
+    //插件列表变动（动态启用/禁用）后重建默认项目列表，并尽量保持已有顺序
+    void RebuildAfterItemSetChange(const std::vector<CommonDisplayItem>& old_order);
     const vector<int>& GetItemOrderConst() const;
     vector<int>& GetItemOrder();
 
