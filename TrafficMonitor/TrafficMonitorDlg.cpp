@@ -143,55 +143,59 @@ END_MESSAGE_MAP()
 
 CString CTrafficMonitorDlg::GetMouseTipsInfo()
 {
-    CString tip_info;
+    CString tip_traffic;
+    CString tip_speed;
+    CString tip_system;
+    CString tip_temperature;
+    CString tip_plugin;
     CString temp;
     temp.Format(_T("%s: %s\r\n (%s: %s/%s: %s)"), CCommon::LoadText(IDS_TRAFFIC_USED_TODAY),
         CCommon::KBytesToString((theApp.m_today_up_traffic + theApp.m_today_down_traffic) / 1024u),
         CCommon::LoadText(IDS_UPLOAD), CCommon::KBytesToString(theApp.m_today_up_traffic / 1024u),
         CCommon::LoadText(IDS_DOWNLOAD), CCommon::KBytesToString(theApp.m_today_down_traffic / 1024u)
     );
-    tip_info += temp;
+    tip_traffic += temp;
     const CSkinFile::Layout& skin_layout{ theApp.m_cfg_data.m_show_more_info ? m_skin.GetLayoutInfo().layout_l : m_skin.GetLayoutInfo().layout_s }; //当前的皮肤布局
     if (!skin_layout.GetItem(TDI_UP).show)      //如果主窗口中没有显示上传速度，则在提示信息中显示上传速度
     {
         temp.Format(_T("\r\n%s: %s/s"), CCommon::LoadText(IDS_UPLOAD),
             CCommon::DataSizeToString(theApp.m_out_speed, theApp.m_main_wnd_data));
-        tip_info += temp;
+        tip_speed += temp;
     }
     if (!skin_layout.GetItem(TDI_DOWN).show)
     {
         temp.Format(_T("\r\n%s: %s/s"), CCommon::LoadText(IDS_DOWNLOAD),
             CCommon::DataSizeToString(theApp.m_in_speed, theApp.m_main_wnd_data));
-        tip_info += temp;
+        tip_speed += temp;
     }
     if (!skin_layout.GetItem(TDI_CPU).show)
     {
         temp.Format(_T("\r\n%s: %d %%"), CCommon::LoadText(IDS_CPU_USAGE), theApp.m_cpu_usage);
-        tip_info += temp;
+        tip_system += temp;
     }
     if (!skin_layout.GetItem(TDI_MEMORY).show)
     {
         temp.Format(_T("\r\n%s: %s/%s (%d %%)"), CCommon::LoadText(IDS_MEMORY_USAGE),
             CCommon::KBytesToString(theApp.m_used_memory),
             CCommon::KBytesToString(theApp.m_total_memory), theApp.m_memory_usage);
-        tip_info += temp;
+        tip_system += temp;
     }
     else
     {
         temp.Format(_T("\r\n%s: %s/%s"), CCommon::LoadText(IDS_MEMORY_USAGE),
             CCommon::KBytesToString(theApp.m_used_memory),
             CCommon::KBytesToString(theApp.m_total_memory));
-        tip_info += temp;
+        tip_system += temp;
     }
     if (!skin_layout.GetItem(TDI_CPU_FREQ).show && theApp.m_cpu_freq >= 0)
     {
         temp.Format(_T("\r\n%s: %s"), CCommon::LoadText(IDS_CPU_FREQ), CCommon::FreqToString(theApp.m_cpu_freq, theApp.m_main_wnd_data));
-        tip_info += temp;
+        tip_system += temp;
     }
     if (!skin_layout.GetItem(TDI_GPU_USAGE).show && theApp.m_gpu_usage >= 0)
     {
         temp.Format(_T("\r\n%s: %d %%"), CCommon::LoadText(IDS_GPU_USAGE), theApp.m_gpu_usage);
-        tip_info += temp;
+        tip_system += temp;
     }
 #ifndef WITHOUT_TEMPERATURE
     if (IsTemperatureNeeded())
@@ -199,39 +203,49 @@ CString CTrafficMonitorDlg::GetMouseTipsInfo()
         if (theApp.m_general_data.IsHardwareEnable(HI_CPU) && !skin_layout.GetItem(TDI_CPU_TEMP).show && theApp.m_cpu_temperature > 0)
         {
             temp.Format(_T("\r\n%s: %s"), CCommon::LoadText(IDS_CPU_TEMPERATURE), CCommon::TemperatureToString(theApp.m_cpu_temperature, theApp.m_main_wnd_data));
-            tip_info += temp;
+            tip_temperature += temp;
         }
         if (theApp.m_general_data.IsHardwareEnable(HI_GPU) && !skin_layout.GetItem(TDI_GPU_TEMP).show && theApp.m_gpu_temperature > 0)
         {
             temp.Format(_T("\r\n%s: %s"), CCommon::LoadText(IDS_GPU_TEMPERATURE), CCommon::TemperatureToString(theApp.m_gpu_temperature, theApp.m_main_wnd_data));
-            tip_info += temp;
+            tip_temperature += temp;
         }
         if (theApp.m_general_data.IsHardwareEnable(HI_HDD) && !skin_layout.GetItem(TDI_HDD_TEMP).show && theApp.m_hdd_temperature > 0)
         {
             temp.Format(_T("\r\n%s: %s"), CCommon::LoadText(IDS_HDD_TEMPERATURE), CCommon::TemperatureToString(theApp.m_hdd_temperature, theApp.m_main_wnd_data));
-            tip_info += temp;
+            tip_temperature += temp;
         }
         if (theApp.m_general_data.IsHardwareEnable(HI_MBD) && !skin_layout.GetItem(TDI_MAIN_BOARD_TEMP).show && theApp.m_main_board_temperature > 0)
         {
             temp.Format(_T("\r\n%s: %s"), CCommon::LoadText(IDS_MAINBOARD_TEMPERATURE), CCommon::TemperatureToString(theApp.m_main_board_temperature, theApp.m_main_wnd_data));
-            tip_info += temp;
+            tip_temperature += temp;
         }
     }
 #endif
     if (!skin_layout.GetItem(TDI_HDD_USAGE).show && theApp.m_hdd_usage >= 0)
     {
         temp.Format(_T("\r\n%s: %d %%"), CCommon::LoadText(IDS_HDD_USAGE), theApp.m_hdd_usage);
-        tip_info += temp;
-}
+        tip_system += temp;
+    }
 
     //添加插件项目的鼠标提示
-    tip_info += theApp.GetPlauginTooltipInfo().c_str();
+    tip_plugin = theApp.GetPlauginTooltipInfo().c_str();
 
-    //if (IsTaskbarWndValid())
-    //{
-    //    tip_info += L"\r\n";
-    //    tip_info += m_tBarDlg->GetTaskbarDebugString().c_str();
-    //}
+    //分类之间用横线隔开
+    CString tip_info;
+    auto append_section = [&tip_info](const CString& section)
+    {
+        if (section.IsEmpty())
+            return;
+        if (!tip_info.IsEmpty())
+            tip_info += _T("\r\n----------");
+        tip_info += section;
+    };
+    append_section(tip_traffic);
+    append_section(tip_speed);
+    append_section(tip_system);
+    append_section(tip_temperature);
+    append_section(tip_plugin);
 
     return tip_info;
 }
