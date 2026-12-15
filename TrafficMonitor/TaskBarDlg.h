@@ -40,6 +40,10 @@ public:
 
     //获取用于检查DPI的矩形区域
     const CRect& GetRectForDpiCheck() const;
+    //实时获取任务栏当前的矩形区域（用于DPI检查）
+    CRect GetCurrentTaskbarRect() const;
+    //检查任务栏所在显示器的DPI是否变化，并在变化时刷新字体、尺寸和位置
+    void CheckWindowMonitorDPI();
 
     UINT GetDPI() const;
     void SetDPI(UINT dpi);
@@ -58,9 +62,9 @@ public:
         template <class HandlerFunc>
         void operator()(CTaskBarDlg& ref_taskbar_window, HandlerFunc handler)
         {
-            bool rtn = theApp.DPIFromRect(ref_taskbar_window.GetRectForDpiCheck(), &dpi_x, &dpi_y);
+            bool rtn = theApp.DPIFromRect(ref_taskbar_window.GetCurrentTaskbarRect(), &dpi_x, &dpi_y);
             //只取dpi_x作为程序dpi
-            if (rtn && (dpi_x != buffered_dpi_x || dpi_y != buffered_dpi_y))
+            if (rtn && (dpi_x != buffered_dpi_x || dpi_y != buffered_dpi_y || dpi_x != ref_taskbar_window.GetDPI()))
             {
                 //更新缓存的数据
                 buffered_dpi_x = dpi_x;
@@ -145,6 +149,9 @@ protected:
 
     bool m_connot_insert_to_task_bar{ false };	//如果窗口无法嵌入任务栏，则为true
     bool m_taskbar_on_top_or_bottom{ true };		//如果任务栏在屏幕顶部或底部，则为ture
+    bool m_last_taskbar_on_top_or_bottom{ true };
+    CSize m_last_taskbar_size{ 0, 0 };          //上次调整时任务栏的尺寸，用于感知分辨率/显示比例/缩放变化
+    CRect m_last_wnd_rect{ 0, 0, 0, 0 };        //上次移动后窗口相对父窗口的实际区域
     int m_error_code{};
     bool m_menu_popuped{ false };               //指示当前是否有菜单处于弹出状态
     bool m_is_secondary_display{ false };       //是否显示在副显示器中
@@ -185,6 +192,12 @@ protected:
     void DrawPluginItem(IDrawCommon& drawer, IPluginItem* item, CRect rect, int label_width, bool vertical = false);
 
     void MoveWindow(CRect rect);
+    //获取窗口在父窗口坐标系下的当前矩形区域
+    bool GetWndRectInParent(CRect& rect);
+    //判断窗口在父窗口中的实际位置或尺寸是否被系统外部改变
+    bool IsWndRectChangedInParent();
+    //记录当前窗口在父窗口中的实际位置和尺寸
+    void UpdateLastWndRectInParent();
 
 public:
     static void DisableRenderFeatureIfNecessary(CSupportedRenderEnums& ref_supported_render_enums);
