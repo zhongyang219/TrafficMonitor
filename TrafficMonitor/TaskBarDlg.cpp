@@ -427,6 +427,30 @@ void CTaskBarDlg::MoveWindow(CRect rect)
     }
 }
 
+bool CTaskBarDlg::GetWndRectInParent(CRect& rect)
+{
+    if (m_connot_insert_to_task_bar)
+        return false;
+    HWND parent_hwnd = GetParentHwnd();
+    if (parent_hwnd == NULL || !::IsWindow(parent_hwnd) || GetSafeHwnd() == NULL)
+        return false;
+    if (!::GetWindowRect(GetSafeHwnd(), rect))
+        return false;
+    ::MapWindowPoints(HWND_DESKTOP, parent_hwnd, reinterpret_cast<LPPOINT>(static_cast<LPRECT>(rect)), 2);
+    return true;
+}
+
+bool CTaskBarDlg::IsWndRectChangedInParent()
+{
+    CRect rc_cur_wnd;
+    return !m_last_wnd_rect.IsRectEmpty() && GetWndRectInParent(rc_cur_wnd) && rc_cur_wnd != m_last_wnd_rect;
+}
+
+void CTaskBarDlg::UpdateLastWndRectInParent()
+{
+    GetWndRectInParent(m_last_wnd_rect);
+}
+
 void CTaskBarDlg::DisableRenderFeatureIfNecessary(CSupportedRenderEnums& ref_supported_render_enums)
 {
     bool is_transparent = theApp.m_taskbar_data.IsTaskbarTransparent();
@@ -465,17 +489,23 @@ bool CTaskBarDlg::AdjustWindowPos(bool force_adjust)
     if (m_is_width_changed)
         force_adjust = true;
 
+    if (!::GetWindowRect(m_hTaskbar, m_rcTaskbar))   //获得任务栏的矩形区域
+        m_rcTaskbar.SetRectEmpty();
+    if (!m_rcTaskbar.IsRectEmpty() && m_rcTaskbar.Size() != m_last_taskbar_size)
+    {
+        m_last_taskbar_size = m_rcTaskbar.Size();
+        force_adjust = true;
+        CheckWindowMonitorDPI();
+    }
+
     if (force_adjust)
         ResetTaskbarPos();
 
-    ::GetWindowRect(m_hTaskbar, m_rcTaskbar);   //获得任务栏的矩形区域
-
-    static bool last_taskbar_on_top_or_bottom;
     CheckTaskbarOnTopOrBottom();
-    if (force_adjust || m_taskbar_on_top_or_bottom != last_taskbar_on_top_or_bottom)
+    if (force_adjust || m_taskbar_on_top_or_bottom != m_last_taskbar_on_top_or_bottom)
     {
         CalculateWindowSize();
-        last_taskbar_on_top_or_bottom = m_taskbar_on_top_or_bottom;
+        m_last_taskbar_on_top_or_bottom = m_taskbar_on_top_or_bottom;
         force_adjust = true;
     }
 
@@ -560,6 +590,34 @@ void CTaskBarDlg::WidthChanged()
 const CRect& CTaskBarDlg::GetRectForDpiCheck() const
 {
     return m_rcTaskbar;
+}
+
+CRect CTaskBarDlg::GetCurrentTaskbarRect() const
+{
+    CRect rc_taskbar{ m_rcTaskbar };
+    if (m_hTaskbar != NULL && ::IsWindow(m_hTaskbar))
+    {
+        CRect rect;
+        if (::GetWindowRect(m_hTaskbar, rect) && !rect.IsRectEmpty())
+            rc_taskbar = rect;
+    }
+    return rc_taskbar;
+}
+
+void CTaskBarDlg::CheckWindowMonitorDPI()
+{
+    if (theApp.m_win_version.IsWindows8Point1OrLater())
+    {
+        CheckWindowMonitorDPIAndHandle(*this, [this](UINT new_dpi_x, UINT new_dpi_y)
+        {
+            //考虑到任务栏窗口可能和主窗口不在同一个屏幕上，dpi可能不同
+            //设置DPI并刷新窗口
+            SetDPI(new_dpi_x);
+            SetTextFont();
+            CalculateWindowSize();
+            WidthChanged();
+        });
+    }
 }
 
 UINT CTaskBarDlg::GetDPI() const
@@ -1008,7 +1066,8 @@ BOOL CTaskBarDlg::OnInitDialog()
     m_pDC = GetDC();
 
     m_hTaskbar = FindTaskbarHandle(m_is_secondary_display); //查找任务栏的句柄
-    ::GetWindowRect(m_hTaskbar, m_rcTaskbar);   //获得任务栏的矩形区域
+    if (!::GetWindowRect(m_hTaskbar, m_rcTaskbar))   //获得任务栏的矩形区域
+        m_rcTaskbar.SetRectEmpty();
 
     //设置窗口透明色
     ApplyWindowTransparentColor();

@@ -2004,19 +2004,10 @@ void CTrafficMonitorDlg::OnTimer(UINT_PTR nIDEvent)
         if (IsTaskbarWndValid())
         {
             //启动时就隐藏主窗体的情况下，无法收到dpichange消息，故需要手动检查
-            //每次100ms*10执行一次屏幕DPI检查，并且尽可能少的检查操作系统版本
-            if (m_taskbar_timer_cnt % 10 == 0 && theApp.m_win_version.IsWindows8Point1OrLater())
+            //每次100ms*10执行一次屏幕DPI检查
+            if (m_taskbar_timer_cnt % 10 == 0)
             {
-                CTaskBarDlg::CheckWindowMonitorDPIAndHandle(*m_tBarDlg, [p_TaskBarDlg = m_tBarDlg](UINT new_dpi_x, UINT new_dpi_y)
-                                                            {
-                                                                // auto s_dpi = std::to_string(new_dpi_x);
-                                                                // s_dpi += '\n';
-                                                                // TRACE(s_dpi.c_str());
-                                                                //考虑到任务栏窗口可能和主窗口不在同一个屏幕上，dpi可能不同
-                                                                //设置DPI并刷新窗口
-                                                                p_TaskBarDlg->SetDPI(new_dpi_x);
-                                                                p_TaskBarDlg->SetTextFont();
-                                                                p_TaskBarDlg->CalculateWindowSize(); });
+                m_tBarDlg->CheckWindowMonitorDPI();
             }
 
             m_tBarDlg->AdjustWindowPos();
@@ -2849,13 +2840,22 @@ afx_msg LRESULT CTrafficMonitorDlg::OnDpichanged(WPARAM wParam, LPARAM lParam)
         TRACE("Dpi changed: %d\n", dpi);
 
         theApp.SetDPI(dpi);
-        //当系统版本小于Windows 8.1时使用原来的行为
-        if (pThis->IsTaskbarWndValid() && !theApp.m_win_version.IsWindows8Point1OrLater())
+        if (pThis->IsTaskbarWndValid())
         {
-            //为任务栏窗口重新指定DPI
-            pThis->m_tBarDlg->SetDPI(dpi);
-            //根据新的DPI重新设置任务栏窗口字体
-            pThis->m_tBarDlg->SetTextFont();
+            //当系统版本小于Windows 8.1时使用原来的行为
+            if (!theApp.m_win_version.IsWindows8Point1OrLater())
+            {
+                //为任务栏窗口重新指定DPI
+                pThis->m_tBarDlg->SetDPI(dpi);
+                //根据新的DPI重新设置任务栏窗口字体
+                pThis->m_tBarDlg->SetTextFont();
+                pThis->m_tBarDlg->CalculateWindowSize();
+            }
+            else
+            {
+                pThis->m_tBarDlg->CheckWindowMonitorDPI();
+            }
+            pThis->m_tBarDlg->WidthChanged();
         }
 
         pThis->LoadSkinLayout();   //根据当前选择的皮肤获取布局数据
@@ -2907,6 +2907,11 @@ LRESULT CTrafficMonitorDlg::OnDisplaychange(WPARAM wParam, LPARAM lParam)
 {
     GetScreenSize();
     CheckWindowPos(true);
+    if (IsTaskbarWndValid())
+    {
+        m_tBarDlg->CheckWindowMonitorDPI();
+        m_tBarDlg->WidthChanged();
+    }
     return 0;
 }
 
