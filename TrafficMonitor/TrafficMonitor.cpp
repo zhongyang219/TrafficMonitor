@@ -59,7 +59,7 @@ CTrafficMonitorApp::CTrafficMonitorApp()
 void CTrafficMonitorApp::LoadLanguageConfig()
 {
     CIniHelper ini{ m_config_path };
-    m_general_data.language.fromConfigString(ini.GetString(_T("general"), _T("language"), L""));
+    m_general_data.language.fromConfigString(ini.GetString(_T("general"), _T("language"), L"en-US|English|"));
 }
 
 void CTrafficMonitorApp::LoadConfig()
