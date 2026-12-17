@@ -1,24 +1,24 @@
 <root>
-	<version>1.87</version>
+	<version>1.87.1</version>
 	<GitHub>
-		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link>
-		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_x64>
-		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x86_Lite.zip</link>
+		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x64_Lite.zip</link_x64>
+		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_arm64ec_Lite.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x86_Lite.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x64_Lite.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_arm64ec_Lite.zip</link_without_temperature_arm64ec>
 	</GitHub>
 	<Gitee>
-		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link>
-		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_x64>
-		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x86_Lite.zip</link>
+		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x64_Lite.zip</link_x64>
+		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_arm64ec_Lite.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x86_Lite.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_x64_Lite.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor_V1.87.1_arm64ec_Lite.zip</link_without_temperature_arm64ec>
 	</Gitee>
 	<update_contents>
-		<contents_zh_cn>首次运行时默认使用英语，仍可在设置中选择简体中文。新增适用于 Windows x64 的安装程序。版本号更新至 1.87。</contents_zh_cn>
-		<contents_en>English is now the default on first launch; Simplified Chinese remains selectable in settings. Added a Windows x64 installer. Updated the application version to 1.87.</contents_en>
-		<contents_zh_tw>首次執行時預設使用英文，仍可在設定中選擇簡體中文。新增適用於 Windows x64 的安裝程式。版本號更新至 1.87。</contents_zh_tw>
+		<contents_zh_cn>首次运行时默认使用英语，仍可在设置中选择简体中文。新增适用于 Windows x64 的安装程序。版本号更新至 1.87.1。</contents_zh_cn>
+		<contents_en>English is now the default on first launch; Simplified Chinese remains selectable in settings. Added a Windows x64 installer. Fixed the release build and published the 1.87.1 Windows installer.</contents_en>
+		<contents_zh_tw>首次執行時預設使用英文，仍可在設定中選擇簡體中文。新增適用於 Windows x64 的安裝程式。版本號更新至 1.87.1。</contents_zh_tw>
 	</update_contents>
 </root>
