@@ -15,7 +15,7 @@ English is selected by default on a fresh installation. To change languages, ope
 
 # Related Links
 
-Download the [TrafficMonitor 1.87 x64 Windows installer](https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.1/TrafficMonitor-Setup-1.87.1-x64.exe) from GitHub Releases.
+Download the [TrafficMonitor 1.87 x64 Windows installer](https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.2/TrafficMonitor-Setup-1.87.2-x64.exe) from GitHub Releases.
 
 Please [click here](https://github.com/ryuXmetsu/TrafficMonitor/releases/latest) to download the latest version of TrafficMonitor.
 
