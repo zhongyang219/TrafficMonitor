@@ -1,0 +1,60 @@
+name: Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build packages and installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          $dist = Join-Path $PWD 'dist'
+          New-Item -ItemType Directory -Force -Path $dist | Out-Null
+          $architectures = @(
+            @{ Platform = 'x86'; Directory = 'Bin\Release (lite)'; Asset = 'x86' },
+            @{ Platform = 'x64'; Directory = 'Bin\x64\Release (lite)'; Asset = 'x64' },
+            @{ Platform = 'ARM64EC'; Directory = 'Bin\ARM64EC\Release (lite)'; Asset = 'arm64ec' }
+          )
+          foreach ($architecture in $architectures) {
+            & msbuild TrafficMonitor_Lite.sln /m "/p:Configuration=Release (lite)" "/p:Platform=$($architecture.Platform)" /p:PlatformToolset=v143
+            if ($LASTEXITCODE -ne 0) { throw "MSBuild failed for $($architecture.Platform)" }
+            $buildDir = Join-Path $PWD $architecture.Directory
+            if (-not (Test-Path (Join-Path $buildDir 'TrafficMonitor.exe'))) { throw "Build output missing for $($architecture.Platform)" }
+            $stage = Join-Path $dist ("stage-" + $architecture.Asset)
+            New-Item -ItemType Directory -Force -Path $stage | Out-Null
+            Copy-Item -Path (Join-Path $buildDir '*') -Destination $stage -Recurse -Force
+            Copy-Item -Path 'TrafficMonitor\language' -Destination (Join-Path $stage 'language') -Recurse -Force
+            Copy-Item -Path 'TrafficMonitor\skins' -Destination (Join-Path $stage 'skins') -Recurse -Force
+            Copy-Item -Path 'LICENSE' -Destination $stage -Force
+            Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $dist ("TrafficMonitor_V" + $version + "_" + $architecture.Asset + "_Lite.zip")) -Force
+          }
+          choco install innosetup --yes --no-progress
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { throw 'Inno Setup compiler was not found after installation.' }
+          & $iscc "/DAppVersion=$version" 'TrafficMonitor.iss'
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed.' }
+          Get-ChildItem $dist -File | Select-Object Name,Length
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: TrafficMonitor ${{ github.ref_name }}
+          body_path: .github/RELEASE_NOTES_1.87.md
+          files: |
+            dist/TrafficMonitor-Setup-*-x64.exe
+            dist/TrafficMonitor_V*_Lite.zip

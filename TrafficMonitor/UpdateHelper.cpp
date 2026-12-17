@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "UpdateHelper.h"
 #include "SimpleXML.h"
 #include "Common.h"
@@ -24,11 +24,11 @@ bool CUpdateHelper::CheckForUpdate()
     //使用GitHub更新源
     if (m_update_source == UpdateSource::GitHubSource)
     {
-        if (CCommon::GetURL(L"https://raw.githubusercontent.com/zhongyang219/TrafficMonitor/master/version_utf8.info", version_info, true))     //获取版本信息
+        if (CCommon::GetURL(L"https://raw.githubusercontent.com/ryuXmetsu/TrafficMonitor/master/version_utf8.info", version_info, true))     //获取版本信息
         {
             m_row_data = true;
         }
-        else if (CCommon::GetURL(L"https://github.com/zhongyang219/TrafficMonitor/blob/master/version_utf8.info", version_info, true))      //获取版本信息
+        else if (CCommon::GetURL(L"https://github.com/ryuXmetsu/TrafficMonitor/blob/master/version_utf8.info", version_info, true))      //获取版本信息
         {
             m_row_data = false;
         }
@@ -53,7 +53,7 @@ bool CUpdateHelper::CheckForUpdate()
     //使用Gitee更新源
     else
     {
-        if (!CCommon::GetURL(L"https://gitee.com/zhongyang219/TrafficMonitor/raw/master/version_utf8.info", version_info, true))     //获取版本信息
+        if (!CCommon::GetURL(L"https://raw.githubusercontent.com/ryuXmetsu/TrafficMonitor/master/version_utf8.info", version_info, true))     //获取版本信息
             return false;
     }
 
@@ -172,3 +172,4 @@ bool CUpdateHelper::IsRowData()
 {
     return m_row_data;
 }
+

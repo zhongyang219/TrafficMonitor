@@ -1,24 +1,24 @@
-﻿<root>
-	<version>1.86</version>
+<root>
+	<version>1.87</version>
 	<GitHub>
-		<link>https://github.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x86.zip</link>
-		<link_x64>https://github.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x64.zip</link_x64>
-		<link_arm64ec>https://github.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_arm64ec.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x86_Lite.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x64_Lite.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_arm64ec_Lite.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link>
+		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_x64>
+		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_without_temperature_arm64ec>
 	</GitHub>
 	<Gitee>
-		<link>https://gitee.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x86.zip</link>
-		<link_x64>https://gitee.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x64.zip</link_x64>
-		<link_arm64ec>https://gitee.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_arm64ec.zip</link_arm64ec>
-		<link_without_temperature>https://gitee.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x86_Lite.zip</link_without_temperature>
-		<link_without_temperature_x64>https://gitee.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_x64_Lite.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://gitee.com/zhongyang219/TrafficMonitor/releases/download/V1.86/TrafficMonitor_V1.86_arm64ec_Lite.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link>
+		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_x64>
+		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x86_Lite.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_x64_Lite.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor_V1.87_arm64ec_Lite.zip</link_without_temperature_arm64ec>
 	</Gitee>
 	<update_contents>
-		<contents_zh_cn>新增任务栏窗口显示在副显示器的功能。\n多语言代码重构，多语言字符串在外部ini文件中配置，方便程序本地化。新增德语、意大利语、俄语、波兰语、巴西葡萄牙语、土耳其语、希伯来语等语言的支持。\n更换皮肤界面皮肤列表控件改为ListBox。\n选项设置对话框中的控件支持动态调整大小。\n选项设置对话框调整大小时，垂直滚动条不再复位。\n任务栏窗口显示项目宽度支持动态调整。\n新增任务栏资源占用图背景颜色跟随Windows主题颜色的功能。\n新增每个皮肤的字体、文本颜色、显示文本单独保存的功能。\n显示文本设置对话框中增加右键菜单，允许为单独的项目恢复默认。\n崩溃信息窗口新增调用堆栈的显示，新增将崩溃信息写入日志的功能。\nLite版新增了显卡和硬盘利用率显示。\n修正“常规设置”中更新源没有保存的问题 \n修正多显示器DPI不一致时更换皮肤对话框预览图中字体大小不正确的问题。\n修正当悬浮窗在不同DPI的显示器间移动时DPI可能不正确的问题\n修正显示了插件项目时任务栏内置项目不能全部去掉，会保留一个上传速度的问题\n优化了选项设置中“颜色显示”控件中颜色显示的样式，修正颜色数量大于8个时控件右侧有明显的空白的问题\n修正主窗口和任务栏窗口设置中，更改“字体大小”文本框中的值后点击“应用”没有生效的问题\n修正任务栏窗口鼠标提示中的网速单位和设置的不一致的问题\n修正CPU频率不遵循“数值和单位用空格分隔”选项的问题\n添加从睡眠状态恢复时重新初始化连接的处理，解决有时从睡眠状态恢复时无法获取到网速的问题。\n修正皮肤文件中字体名称有Unicode字符时无法获取正确的字体的问题，并修正了皮肤文件解析的一些逻辑问题。\n其他细节方面的改进。</contents_zh_cn>
-		<contents_en>Added the feature to display the taskbar window on secondary monitors.\nRefactored multilingual code; multilingual strings are now configured in external INI files for easier localization. Added support for new languages such as German, Italian, Russian, Polish, Brazilian Portuguese, Turkish, Hebrew.\nReplaced the skin list control in the skin selection interface with a ListBox.\nControls in the Options Settings dialog now support dynamic resizing.\nThe vertical scrollbar in the Options Settings dialog no longer resets when resizing.\nThe width of items in the taskbar window now supports dynamic adjustment.\nAdded the feature for the taskbar resource usage graph background color to follow the Windows theme color.\nAdded the ability to save fonts, text colors, and display text separately for each skin.\nAdded a right-click menu in the Display Text Settings dialog to restore defaults for individual items.\nAdded the display of call stack in crash information dialog. Add the function of writing the crash information to the log file.\nAdded the display of GPU and hard disk utilization for the Lite version.\nFixed the issue where the update source in "General Settings" was not saved. #2020 #1561 #1119  \nFixed incorrect font size in the preview image of the skin selection dialog when DPI settings differ across multiple monitors.\nFixed incorrect DPI when the floating window moves between monitors with different DPI settings.\nFixed the issue where built-in items in the taskbar could not be fully removed when plugin items were displayed, leaving an upload speed item. #1965  \nOptimized the style of color display in the "Color Display" control in the Options Settings dialog. Fixed the issue where noticeable blank space appeared on the right side of the control when more than 8 colors were displayed.\nFixed the issue where changing the value in the "Font Size" text box in the main window and taskbar window settings did not take effect after clicking "Apply."  \nFixed the inconsistency between the network speed unit in the taskbar window tooltip and the settings.\nFixed the issue where CPU frequency did not follow the "Separate value and unit with a space" option.\nAdded handling to reinitialize connections after resuming from sleep mode, resolving the issue where network speed could not be retrieved after waking from sleep.\nFixed the issue that the correct font could not be obtained when font name in the skin file contains Unicode characters. Fixed some logical problems when parsing the skin file.\nImproved in other details.</contents_en>
-		<contents_zh_tw>新增工作列視窗顯示在副顯示器的功能。\n多語言代碼重構，多語言字串在外部ini檔中配置，方便程式當地語系化。新增德語、義大利語、俄語、波蘭語、巴西葡萄牙語、土耳其語、希伯來語等語言的支援。\n更換皮膚介面皮膚清單控制項改為ListBox。\n選項設置對話方塊中的控制項支援動態調整大小。\n選項設置對話方塊調整大小時，垂直捲動條不再復位。\n工作列視窗顯示專案寬度支援動態調整。\n新增工作列資源佔用圖背景顏色跟隨Windows主題顏色的功能。\n新增每個皮膚的字體、文本顏色、顯示文本單獨保存的功能。\n顯示文本設置對話方塊中增加右鍵功能表，允許為單獨的項目恢復默認。\n崩潰資訊視窗新增調用堆疊的顯示，新增將崩潰資訊寫入日誌的功能。\nLite版新增了顯卡和硬碟利用率顯示。\n修正“常規設置”中更新源沒有保存的問題 \n修正多顯示器DPI不一致時更換皮膚對話方塊預覽圖中字體大小不正確的問題。\n修正當懸浮窗在不同DPI的顯示器間移動時DPI可能不正確的問題\n修正顯示了外掛程式專案時工作列內置專案不能全部去掉，會保留一個上傳速度的問題\n優化了選項設置中“顏色顯示”控制項中顏色顯示的樣式，修正顏色數量大於8個時控制項右側有明顯的空白的問題\n修正主視窗和工作列視窗設置中，更改“字體大小”文字方塊中的值後點擊“應用”沒有生效的問題\n修正工作列視窗滑鼠提示中的網速單位和設置的不一致的問題\n修正CPU頻率不遵循“數值和單位用空格分隔”選項的問題\n添加從睡眠狀態恢復時重新初始化連接的處理，解決有時從睡眠狀態恢復時無法獲取到網速的問題。\n修正皮膚檔中字體名稱有Unicode字元時無法獲取正確的字體的問題，並修正了皮膚檔解析的一些邏輯問題。\n其他細節方面的改進。</contents_zh_tw>
+		<contents_zh_cn>首次运行时默认使用英语，仍可在设置中选择简体中文。新增适用于 Windows x64 的安装程序。版本号更新至 1.87。</contents_zh_cn>
+		<contents_en>English is now the default on first launch; Simplified Chinese remains selectable in settings. Added a Windows x64 installer. Updated the application version to 1.87.</contents_en>
+		<contents_zh_tw>首次執行時預設使用英文，仍可在設定中選擇簡體中文。新增適用於 Windows x64 的安裝程式。版本號更新至 1.87。</contents_zh_tw>
 	</update_contents>
 </root>

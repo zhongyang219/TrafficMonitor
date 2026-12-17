@@ -1,6 +1,14 @@
 **[简体中文](./update_log.md) | [繁體中文](./update_log_zh-tw.md) | English**
 
 # TrafficMonitor Update log
+
+## V1.87 (2026/12/17)
+
+- English is now the default language on first launch. Simplified Chinese remains available in Settings.
+- Added an x64 Windows installer.
+- Updated the fork-specific update manifest and release links.
+
+
 ## V1.86(2026/03/29)
 
 **New Features**
@@ -219,3 +227,4 @@ This update solves the problem that the text is not clear in the taskbar when th
 * Fix the problem that the vertical position of the taskbar window was incorrect when the resolution changed.
 * Add the display of today’s upload and download traffic. Add the upload and download traffic statics in the history traffic static dialog.
 * Improvements in other details.
+

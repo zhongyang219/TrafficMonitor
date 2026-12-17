@@ -2,8 +2,8 @@
 
 [![Badge](https://img.shields.io/badge/link-996.icu-%23FF4D5B.svg?style=flat-square)](https://996.icu/#/en_US)
 [![LICENSE](https://img.shields.io/badge/license-Anti%20996-blue.svg?style=flat-square)](https://github.com/996icu/996.ICU/blob/master/LICENSE)
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/zhongyang219/TrafficMonitor/main.yml?branch=master&label=Release%20CI&logo=github&style=flat-square)](https://github.com/zhongyang219/TrafficMonitor/actions?query=workflow:"Release+CI")
-[![GitHub release](https://img.shields.io/github/release/zhongyang219/TrafficMonitor.svg?style=flat-square)](https://github.com/zhongyang219/TrafficMonitor/releases/latest)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/ryuXmetsu/TrafficMonitor/main.yml?branch=master&label=Release%20CI&logo=github&style=flat-square)](https://github.com/ryuXmetsu/TrafficMonitor/actions?query=workflow:"Release+CI")
+[![GitHub release](https://img.shields.io/github/release/ryuXmetsu/TrafficMonitor.svg?style=flat-square)](https://github.com/ryuXmetsu/TrafficMonitor/releases/latest)
 
 <a href="https://hellogithub.com/repository/5ef48af2b2794d4798b17d6539ec7305" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=5ef48af2b2794d4798b17d6539ec7305&claim_uid=CeVqou2T1dIvfQP" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 
@@ -15,7 +15,9 @@ English is selected by default on a fresh installation. To change languages, ope
 
 # Related Links
 
-Please [click here](https://github.com/zhongyang219/TrafficMonitor/releases/latest) to download the latest version of TrafficMonitor.
+Download the [TrafficMonitor 1.87 x64 Windows installer](https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87/TrafficMonitor-Setup-1.87-x64.exe) from GitHub Releases.
+
+Please [click here](https://github.com/ryuXmetsu/TrafficMonitor/releases/latest) to download the latest version of TrafficMonitor.
 
 Alternate link: Download from [Baidu Netdisk](https://pan.baidu.com/s/15PMt7s-ASpyDwtS__4cUhg). Access code: `ou0m`
 
@@ -23,7 +25,7 @@ You can find the project page on Gitee by [clicking here](https://gitee.com/zhon
 
 If you encounter any problems, please [click here](./Help_en-us.md) for frequently asked questions.
 
-You can also [click here](https://github.com/zhongyang219/TrafficMonitor/actions?query=workflow:"Release+CI") to download the pre-release build version of TrafficMonitor.
+You can also [click here](https://github.com/ryuXmetsu/TrafficMonitor/actions?query=workflow:"Release+CI") to download the pre-release build version of TrafficMonitor.
 
 For version 1.80 and later, the temperature monitoring function has been added. If the user does not need the temperature monitoring function and encounters problems with version 1.80 or later, it is recommended to download the earlier version without the temperature monitor (Lite version). (You can find the `Lite` version on the Release page.)
 
@@ -145,3 +147,4 @@ The domain `www.trafficmonitor.cn` has **no relation** to the author. TrafficMon
 * [GitHub page (github.com/zhongyang219/TrafficMonitor)](https://github.com/zhongyang219/TrafficMonitor)
 * [Gitee page (gitee.com/zhongyang219/TrafficMonitor)](https://gitee.com/zhongyang219/TrafficMonitor)
 * [Author's Baidu Netdisk shared link](https://pan.baidu.com/s/15PMt7s-ASpyDwtS__4cUhg) Extraction code: `ou0m`
+
