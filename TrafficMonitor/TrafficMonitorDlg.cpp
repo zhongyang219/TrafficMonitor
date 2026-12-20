@@ -118,6 +118,7 @@ BEGIN_MESSAGE_MAP(CTrafficMonitorDlg, CDialog)
     ON_MESSAGE(WM_TASKBAR_MENU_POPED_UP, &CTrafficMonitorDlg::OnTaskbarMenuPopedUp)
     ON_COMMAND(ID_SHOW_NET_SPEED, &CTrafficMonitorDlg::OnShowNetSpeed)
     ON_WM_QUERYENDSESSION()
+    ON_WM_ENDSESSION()
     ON_WM_PAINT()
     ON_MESSAGE(WM_DPICHANGED, &CTrafficMonitorDlg::OnDpichanged)
     ON_MESSAGE(WM_TASKBAR_WND_CLOSED, &CTrafficMonitorDlg::OnTaskbarWndClosed)
@@ -2803,21 +2804,31 @@ void CTrafficMonitorDlg::OnShowNetSpeed()
 
 BOOL CTrafficMonitorDlg::OnQueryEndSession()
 {
-    if (!CDialog::OnQueryEndSession())
-        return FALSE;
+    // 未启用重启管理器支持时，CDialog 可能否决带 ENDSESSION_CLOSEAPP 的请求。
+    // 本程序无需用户确认，等系统确认结束会话后再保存数据。
+    return TRUE;
+}
 
-    // TODO:  在此添加专用的查询结束会话代码
-    theApp.SaveConfig();
-    theApp.SaveGlobalConfig();
-    SaveHistoryTrafficFull();  // 系统关机时使用完整保存，确保所有数据都保存
-    BackupHistoryTrafficFile();
 
-    if (theApp.m_debug_log)
+void CTrafficMonitorDlg::OnEndSession(BOOL bEnding)
+{
+    if (bEnding)
     {
-        CCommon::WriteLog(_T("TrafficMonitor进程已被终止，设置已保存。"), (theApp.m_config_dir + L".\\debug.log").c_str());
+        // 结束会话时避免因保存失败弹出提示框。
+        theApp.m_cannot_save_config_warning = false;
+        theApp.m_cannot_save_global_config_warning = false;
+        theApp.SaveConfig();
+        theApp.SaveGlobalConfig();
+        SaveHistoryTrafficFull();
+        BackupHistoryTrafficFile();
+
+        if (theApp.m_debug_log)
+        {
+            CCommon::WriteLog(_T("系统正在结束会话，已尝试保存设置和流量记录。"), (theApp.m_config_dir + L".\\debug.log").c_str());
+        }
     }
 
-    return TRUE;
+    CDialog::OnEndSession(bEnding);
 }
 
 
