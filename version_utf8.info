@@ -1,24 +1,24 @@
 <root>
-	<version>1.87.3</version>
+	<version>1.87.4</version>
 	<GitHub>
-		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x86_Lite.zip</link>
-		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x64_Lite.zip</link_x64>
-		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_arm64ec_Lite.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x86_Lite.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x64_Lite.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_arm64ec_Lite.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x86_Lite.zip</link>
+		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x64_Lite.zip</link_x64>
+		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_arm64ec_Lite.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x86_Lite.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x64_Lite.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_arm64ec_Lite.zip</link_without_temperature_arm64ec>
 	</GitHub>
 	<Gitee>
-		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x86_Lite.zip</link>
-		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x64_Lite.zip</link_x64>
-		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_arm64ec_Lite.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x86_Lite.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_x64_Lite.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.3/TrafficMonitor_V1.87.3_arm64ec_Lite.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x86_Lite.zip</link>
+		<link_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x64_Lite.zip</link_x64>
+		<link_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_arm64ec_Lite.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x86_Lite.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_x64_Lite.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/ryuXmetsu/TrafficMonitor/releases/download/v1.87.4/TrafficMonitor_V1.87.4_arm64ec_Lite.zip</link_without_temperature_arm64ec>
 	</Gitee>
 	<update_contents>
-		<contents_zh_cn>修正更新检查中报告的应用版本。</contents_zh_cn>
-		<contents_en>Fix the application version reported to the update checker.</contents_en>
-		<contents_zh_tw>修正更新檢查中回報的應用版本。</contents_zh_tw>
+		<contents_zh_cn>应用链接和更新信息指向此分支仓库。</contents_zh_cn>
+		<contents_en>Point application links and update information to the fork.</contents_en>
+		<contents_zh_tw>應用程式連結和更新資訊指向此分支儲存庫。</contents_zh_tw>
 	</update_contents>
 </root>

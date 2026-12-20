@@ -72,7 +72,7 @@ void CTrafficMonitorApp::LoadConfig()
     //m_general_data.allow_skin_cover_text = ini.GetBool(_T("general"), _T("allow_skin_cover_text"), true);
     m_general_data.show_all_interface = ini.GetBool(L"general", L"show_all_interface", false);
     bool is_chinese_language{ m_str_table.IsSimplifiedChinese() };     //当前语言是否为简体中文
-    m_general_data.update_source = ini.GetInt(L"general", L"update_source", 0);
+    m_general_data.update_source = 0; // This fork uses GitHub for updates.
     m_general_data.cpu_usage_acquire_method = static_cast<GeneralSettingData::CpuUsageAcquireMethod>(ini.GetInt(L"general", L"cpu_usage_acquire_method", GeneralSettingData::CA_PDH));
     m_general_data.monitor_time_span = ini.GetInt(L"general", L"monitor_time_span", 1000);
     if (m_general_data.monitor_time_span < MONITOR_TIME_SPAN_MIN || m_general_data.monitor_time_span > MONITOR_TIME_SPAN_MAX)
@@ -1333,43 +1333,19 @@ void CTrafficMonitorApp::SetThemeColor(COLORREF color)
 
 void CTrafficMonitorApp::OnHelp()
 {
-    // TODO: 在此添加命令处理程序代码
-    CString help_url;
-    if (m_str_table.IsSimplifiedChinese())
-        help_url = _T("https://github.com/zhongyang219/TrafficMonitor/wiki");
-    else
-        help_url = _T("https://github.com/zhongyang219/TrafficMonitor/wiki/Home_en");
-    ShellExecute(NULL, _T("open"), help_url, NULL, NULL, SW_SHOW);
+    OnFrequentyAskedQuestions();
 }
-
 
 void CTrafficMonitorApp::OnFrequentyAskedQuestions()
 {
-    // TODO: 在此添加命令处理程序代码
-    CString url_domain;
-    if (static_cast<CUpdateHelper::UpdateSource>(m_general_data.update_source) == CUpdateHelper::UpdateSource::GiteeSource)
-        url_domain = _T("gitee.com");
-    else
-        url_domain = _T("github.com");
-    CString file_name;
-    if (m_str_table.IsSimplifiedChinese())
-        file_name = _T("Help.md");
-    else
-        file_name = _T("Help_en-us.md");
-    CString url;
-    url.Format(_T("https://%s/zhongyang219/TrafficMonitor/blob/master/%s"), url_domain.GetString(), file_name.GetString());
+    CString url = m_str_table.IsSimplifiedChinese()
+        ? _T("https://github.com/ryuXmetsu/TrafficMonitor/blob/master/Help.md")
+        : _T("https://github.com/ryuXmetsu/TrafficMonitor/blob/master/Help_en-us.md");
     ShellExecute(NULL, _T("open"), url, NULL, NULL, SW_SHOW);
 }
 
-
 void CTrafficMonitorApp::OnUpdateLog()
 {
-    // TODO: 在此添加命令处理程序代码
-    CString url_domain;
-    if (static_cast<CUpdateHelper::UpdateSource>(m_general_data.update_source) == CUpdateHelper::UpdateSource::GiteeSource)
-        url_domain = _T("gitee.com");
-    else
-        url_domain = _T("github.com");
     wstring language_tag = m_str_table.GetLanguageInfo().bcp_47;
     CString file_name;
     if (language_tag == L"zh-CN")
@@ -1379,11 +1355,9 @@ void CTrafficMonitorApp::OnUpdateLog()
     else
         file_name = _T("update_log_en-us.md");
     CString url;
-    url.Format(_T("https://%s/zhongyang219/TrafficMonitor/blob/master/UpdateLog/%s"), url_domain.GetString(), file_name.GetString());
+    url.Format(_T("https://github.com/ryuXmetsu/TrafficMonitor/blob/master/UpdateLog/%s"), file_name.GetString());
     ShellExecute(NULL, _T("open"), url, NULL, NULL, SW_SHOW);
 }
-
-
 int CTrafficMonitorApp::ExitInstance()
 {
     // 释放GDI+

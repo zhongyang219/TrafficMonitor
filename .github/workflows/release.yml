@@ -54,7 +54,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: TrafficMonitor ${{ github.ref_name }}
-          body_path: .github/RELEASE_NOTES_1.87.3.md
+          body_path: .github/RELEASE_NOTES_1.87.4.md
           files: |
             dist/TrafficMonitor-Setup-*-x64.exe
             dist/TrafficMonitor_V*_Lite.zip

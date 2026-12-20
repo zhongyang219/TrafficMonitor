@@ -43,6 +43,8 @@ CString CAboutDlg::GetDialogName() const
 
 bool CAboutDlg::InitializeControls()
 {
+    SetDlgItemText(IDC_STATIC_MAIL, _T("Issues"));
+    SetDlgItemText(IDC_STATIC_GITEE, _T("Releases"));
     RepositionTextBasedControls({
         { CtrlTextInfo::L4, IDC_STATIC_MAIL },
         { CtrlTextInfo::L3, IDC_STATIC_GITHUB },
@@ -74,10 +76,10 @@ BOOL CAboutDlg::OnInitDialog()
     // TODO:  在此添加额外的初始化
     SetRememberDlgSize(false);
 
-    m_mail.SetURL(_T("mailto:zhongyang219@hotmail.com"));   //设置超链接
+    m_mail.SetURL(_T("https://github.com/ryuXmetsu/TrafficMonitor/issues"));   //设置超链接
     //m_check_update.SetURL(_T("http://pan.baidu.com/s/1c1LkPQ4"));
-    m_github.SetURL(_T("https://github.com/zhongyang219/TrafficMonitor"));
-    m_gitee.SetURL(_T("https://gitee.com/zhongyang219/TrafficMonitor"));
+    m_github.SetURL(_T("https://github.com/ryuXmetsu/TrafficMonitor"));
+    m_gitee.SetURL(_T("https://github.com/ryuXmetsu/TrafficMonitor/releases"));
     m_acknowledgement.SetLinkIsURL(false);
     m_license.SetLinkIsURL(false);
 
@@ -128,10 +130,10 @@ BOOL CAboutDlg::OnInitDialog()
     SetDlgItemText(IDC_STATIC_COPYRIGHT, temp_str);
 
     m_tool_tip.Create(this, TTS_ALWAYSTIP | TTS_NOPREFIX);
-    m_tool_tip.AddTool(&m_mail, CCommon::LoadText(IDS_SEND_EMAIL_TO_ATHOUR, _T("\r\nmailto:zhongyang219@hotmail.com")));
+    m_tool_tip.AddTool(&m_mail, _T("Report an issue\r\nhttps://github.com/ryuXmetsu/TrafficMonitor/issues"));
     //m_tool_tip.AddTool(&m_check_update, _T("到百度网盘链接查看是否有更新\r\nhttp://pan.baidu.com/s/1c1LkPQ4"));
-    m_tool_tip.AddTool(&m_github, CCommon::LoadText(IDS_GOTO_GITHUB, _T("\r\nhttps://github.com/zhongyang219/TrafficMonitor")));
-    m_tool_tip.AddTool(&m_gitee, CCommon::LoadText(IDS_GOTO_GITEE, _T("\r\nhttps://gitee.com/zhongyang219/TrafficMonitor")));
+    m_tool_tip.AddTool(&m_github, CCommon::LoadText(IDS_GOTO_GITHUB, _T("\r\nhttps://github.com/ryuXmetsu/TrafficMonitor")));
+    m_tool_tip.AddTool(&m_gitee, _T("Releases\r\nhttps://github.com/ryuXmetsu/TrafficMonitor/releases"));
     m_tool_tip.AddTool(&m_openhardwaremonitor_link, m_openhardwaremonitor_link.GetURL());
     m_tool_tip.AddTool(&m_tinyxml2_link, m_tinyxml2_link.GetURL());
     m_tool_tip.AddTool(&m_musicplayer2_link, CCommon::LoadText(IDS_MUSICPLAYER2_DESCRIPTION) + _T("\r\n") + m_musicplayer2_link.GetURL());

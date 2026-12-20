@@ -68,6 +68,7 @@ void CGeneralSettingsDlg::OnSettingsApplied()
 
 bool CGeneralSettingsDlg::InitializeControls()
 {
+    GetDlgItem(IDC_GITEE_RADIO)->ShowWindow(SW_HIDE);
     RepositionTextBasedControls({
         { CtrlTextInfo::L4, IDC_CHECK_NOW_BUTTON, CtrlTextInfo::W16 }
         });
