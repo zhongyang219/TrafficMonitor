@@ -155,6 +155,7 @@ protected:
     void IniConnection();   //初始化连接
 
     MIB_IFROW GetConnectIfTable(int connection_index);    //获取当前选择的网络连接的MIB_IFROW对象。connection_index为m_connections中的索引
+    bool GetConnectIfEntry(int connection_index, MIB_IF_ROW2& if_row);    //使用GetIfEntry2只获取一个网络连接的数据（GetIfTable会读取所有接口的统计数据）。connection_index为m_connections中的索引
     NetWorkConection GetConnection(int connection_index); //获取当前选择的网络连接的NetWorkConection对象。connection_index为m_connections中的索引
 
     void IniConnectionMenu(CMenu* pMenu);   //初始化“选择网络连接”菜单
