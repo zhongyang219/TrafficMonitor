@@ -183,12 +183,17 @@ void CTaskBarDlg::ShowInfo(CDC* pDC)
 #endif
               }}});
     IDrawCommon& draw = *draw_common_interface;
+    const bool show_dashed_box = theApp.m_taskbar_data.show_graph_dashed_box;
+    const COLORREF dashed_box_color = show_dashed_box ? theApp.m_taskbar_data.GetUsageGraphColor() : 0;
     // 绘制任务栏项目
     for (auto iter = m_item_widths.begin(); iter != m_item_widths.end(); ++iter)
     {
         CRect item_rect = m_item_rects[*iter];
         if (!item_rect.IsRectEmpty())
         {
+            if (show_dashed_box)
+                draw.DrawRectOutLine(item_rect, dashed_box_color, 1, true);
+
             if (iter->IsPlugin())
                 DrawPluginItem(draw, iter->PluginItem(), item_rect, iter->item_width.label_width, iter->is_double_line);
             else
@@ -452,8 +457,6 @@ void CTaskBarDlg::TryDrawStatusBar(IDrawCommon& drawer, const CRect& rect_bar, i
     COLORREF graph_color = theApp.m_taskbar_data.GetUsageGraphColor();
     CSize fill_size = CSize(rect_bar.Width() * usage_percent / 100, rect_bar.Height());
     CRect rect_fill(rect_bar.TopLeft(), fill_size);
-    if (theApp.m_taskbar_data.show_graph_dashed_box)
-        drawer.DrawRectOutLine(rect_bar, graph_color, 1, true);
     drawer.FillRect(rect_fill, graph_color);
 }
 
@@ -1414,8 +1417,6 @@ void CTaskBarDlg::TryDrawGraph(IDrawCommon& drawer, const CRect& value_rect, Com
 {
     std::list<int>& list = m_map_history_data[item_type];
     COLORREF graph_color = theApp.m_taskbar_data.GetUsageGraphColor();
-    if (theApp.m_taskbar_data.show_graph_dashed_box)
-        drawer.DrawRectOutLine(value_rect, graph_color, 1, true);
     int i{ -1 };
     for (int value : list)
     {
