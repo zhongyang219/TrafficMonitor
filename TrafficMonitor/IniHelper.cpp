@@ -267,21 +267,28 @@ bool CIniHelper::Save()
 {
     if (m_file_path.empty())
         return false;
-    ofstream file_stream{ m_file_path };
-    if(file_stream.fail())
-        return false;
-    string ini_str{ CCommon::UnicodeToStr(m_ini_str.c_str(), m_save_as_utf8) };
-    if (m_save_as_utf8)     //如果以UTF8编码保存，先插入BOM
-    {
-        string utf8_bom;
-        utf8_bom.push_back(-17);
-        utf8_bom.push_back(-69);
-        utf8_bom.push_back(-65);
-        file_stream << utf8_bom;
-    }
 
-    file_stream << ini_str;
-    return true;
+    const string ini_str{ CCommon::UnicodeToStr(m_ini_str.c_str(), m_save_as_utf8) };
+    // 先写入同目录下的临时文件，避免写入中断时损坏原配置文件
+    wstring temp_path = m_file_path + L".tmp.XXXXXX";
+    if (_wmktemp_s(temp_path.data(), temp_path.size() + 1) != 0)
+        return false;
+
+    FILE* file{};
+    // x：仅新建文件；t：保持文本模式；c：调用 fflush 时将数据写入磁盘
+    if (_wfopen_s(&file, temp_path.c_str(), L"wxtc") != 0)
+        return false;
+
+    bool success = !m_save_as_utf8 || fputs("\xEF\xBB\xBF", file) != EOF;
+    success = success && fwrite(ini_str.data(), 1, ini_str.size(), file) == ini_str.size() && fflush(file) == 0;
+    if (fclose(file) != 0)
+        success = false;
+
+    if (success && MoveFileExW(temp_path.c_str(), m_file_path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+        return true;
+
+    DeleteFileW(temp_path.c_str());
+    return false;
 }
 
 void CIniHelper::UnEscapeString(wstring& str)
