@@ -1,4 +1,6 @@
 ﻿#include "stdafx.h"
+#include <cfloat>
+#include <cmath>
 #include <unordered_map>
 #include "TaskBarDlgDrawCommon.h"
 #include "D2D1Support.h"
@@ -1829,10 +1831,31 @@ CDC* CTaskBarDlgDrawCommon::GetDC()
 
 void CTaskBarDlgDrawCommon::GetTextExtent(const wchar_t* lpszString, int& w, int& h)
 {
-    CDC* pDC = GetDC();
-    CSize size = pDC->GetTextExtent(lpszString);
-    w = size.cx;
-    h = size.cy;
+    auto p_text_format = m_p_window_support->GetTextFormat();
+    if (!p_text_format)
+    {
+        CSize size = GetDC()->GetTextExtent(lpszString);
+        w = size.cx;
+        h = size.cy;
+        return;
+    }
+
+    // 使用与 DrawWindowText 相同的字体，不限制布局大小，测量时保留末尾空格。
+    ComPtr<IDWriteTextLayout> p_text_layout{};
+    ThrowIfFailed<CDWriteException>(
+        CDWriteSupport::GetFactory()->CreateTextLayout(
+            lpszString,
+            static_cast<UINT32>(::wcslen(lpszString)),
+            p_text_format.Get(),
+            FLT_MAX, FLT_MAX,
+            &p_text_layout),
+        TRAFFICMONITOR_ERROR_STR("Function CreateTextLayout failed."));
+    DWRITE_TEXT_METRICS metrics{};
+    ThrowIfFailed<CDWriteException>(
+        p_text_layout->GetMetrics(&metrics),
+        TRAFFICMONITOR_ERROR_STR("Function GetMetrics failed."));
+    w = static_cast<int>(std::ceil(metrics.widthIncludingTrailingWhitespace));
+    h = static_cast<int>(std::ceil(metrics.height));
 }
 
 CTaskBarDlgDrawBuffer::CTaskBarDlgDrawBuffer(
