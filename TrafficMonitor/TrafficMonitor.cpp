@@ -258,6 +258,11 @@ void CTrafficMonitorApp::LoadConfig()
     m_taskbar_data.item_order.Init();
     m_taskbar_data.item_order.FromString(ini.GetString(L"task_bar", L"item_order", L""));
     m_taskbar_data.plugin_display_item.FromString(ini.GetString(L"task_bar", L"plugin_display_item", L""));
+    // 移除已失效的插件项目，避免任务栏因没有可显示的项目而变空
+    std::erase_if(m_taskbar_data.plugin_display_item.data(), [this](const std::wstring& id)
+    {
+        return m_plugins.GetItemById(id) == nullptr;
+    });
     m_taskbar_data.auto_save_taskbar_color_settings_to_preset = ini.GetBool(L"task_bar", L"auto_save_taskbar_color_settings_to_preset", true);
 
     m_taskbar_data.show_netspeed_figure = ini.GetBool(L"task_bar", L"show_netspeed_figure", true);
