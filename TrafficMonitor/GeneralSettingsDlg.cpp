@@ -160,6 +160,7 @@ void CGeneralSettingsDlg::AddOrUpdateAutoRunTooltip(bool add)
             str_tool_tip += CCommon::LoadText(IDS_PATH, _T(": "));
             str_tool_tip += m_auto_run_path.c_str();
         }
+        CCommon::TruncateToolTipText(str_tool_tip);
         if (add)
             m_toolTip.AddTool(GetDlgItem(IDC_AUTO_RUN_CHECK), str_tool_tip);
         else

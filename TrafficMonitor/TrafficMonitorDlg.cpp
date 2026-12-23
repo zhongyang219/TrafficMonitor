@@ -233,6 +233,7 @@ CString CTrafficMonitorDlg::GetMouseTipsInfo()
     //    tip_info += m_tBarDlg->GetTaskbarDebugString().c_str();
     //}
 
+    CCommon::TruncateToolTipText(tip_info);
     return tip_info;
 }
 
