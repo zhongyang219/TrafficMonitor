@@ -356,22 +356,28 @@ CString CommonDisplayItem::GetItemValueSampleText(bool is_main_window) const
         case TDI_GPU_USAGE:
         case TDI_HDD_USAGE:
         {
-            sample_str = _T("100");
-            if (!theApp.m_taskbar_data.hide_percent)
+            const auto& cfg = theApp.m_taskbar_data;
+            if (item_type == TDI_MEMORY && (cfg.memory_display == MemoryDisplay::MEMORY_USED || cfg.memory_display == MemoryDisplay::MEMORY_AVAILABLE))
             {
-                if (theApp.m_taskbar_data.separate_value_unit_with_space)
+                //切换单位前，数值保留两位小数后可能显示为1024.00
+                const bool with_space = cfg.separate_value_unit_with_space;
+                sample_str = CCommon::DataSizeToString(static_cast<unsigned long long>(theApp.m_total_memory) * 1024, with_space);
+                LPCTSTR unit_sample;
+                if (theApp.m_total_memory >= 1024 * 1024 * 1024)  //总内存达到1TB（单位为KB）
+                    unit_sample = with_space ? _T("1024.00 GB") : _T("1024.00GB");
+                else
+                    unit_sample = with_space ? _T("1024.00 MB") : _T("1024.00MB");
+                if (sample_str.GetLength() < lstrlen(unit_sample))
+                    sample_str = unit_sample;
+                break;
+            }
+            sample_str = _T("100");
+            if (!cfg.hide_percent)
+            {
+                if (cfg.separate_value_unit_with_space)
                     sample_str += _T(" %");
                 else
                     sample_str += _T("%");
-            }
-            //内存显示不为已使用百分比时
-            if (item_type == TDI_MEMORY)
-            {
-                if (theApp.m_taskbar_data.memory_display == MemoryDisplay::MEMORY_USED || theApp.m_taskbar_data.memory_display == MemoryDisplay::MEMORY_AVAILABLE)
-                {
-                    //宽度为总内存的宽度
-                    sample_str = CCommon::DataSizeToString(static_cast<unsigned long long>(theApp.m_total_memory) * 1024, theApp.m_taskbar_data.separate_value_unit_with_space);
-                }
             }
         }
             break;
@@ -391,9 +397,9 @@ CString CommonDisplayItem::GetItemValueSampleText(bool is_main_window) const
         case TDI_CPU_FREQ:
         {
             if (theApp.m_taskbar_data.separate_value_unit_with_space)
-                sample_str = _T("1.00 GHz");
+                sample_str = _T("8.88 GHz");
             else
-                sample_str = _T("1.00GHz");
+                sample_str = _T("8.88GHz");
         }
             break;
         //流量
