@@ -2,19 +2,43 @@
 #include "Win11TaskbarDlg.h"
 #include "WindowsSettingHelper.h"
 
+static CRect GetTaskbarChildRect(HWND taskbar, LPCWSTR class_name, HWND& child)
+{
+    CRect rect;
+    if (::IsWindow(child) && ::GetWindowRect(child, rect) && !rect.IsRectEmpty())
+        return rect;
+
+    //任务栏子窗口可能被重建，也可能存在多个同名窗口，跳过矩形为空的窗口
+    HWND wnd{};
+    while ((wnd = ::FindWindowEx(taskbar, wnd, class_name, nullptr)) != nullptr)
+    {
+        if (wnd != child && ::GetWindowRect(wnd, rect) && !rect.IsRectEmpty())
+        {
+            child = wnd;
+            return rect;
+        }
+    }
+    child = nullptr;
+    rect.SetRectEmpty();
+    return rect;
+}
+
 void CWin11TaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
 {
-    ::GetWindowRect(m_hNotify, m_rcNotify);
-    ::GetWindowRect(m_hStart, m_rcStart);
-    m_rcStart.MoveToXY(m_rcStart.left - m_rcTaskbar.left, m_rcStart.top - m_rcTaskbar.top);
+    const CRect rc_notify = GetTaskbarChildRect(m_hTaskbar, L"TrayNotifyWnd", m_hNotify);
+    CRect rc_start = GetTaskbarChildRect(m_hTaskbar, L"Start", m_hStart);
+    if (!rc_start.IsRectEmpty())
+        rc_start.OffsetRect(-m_rcTaskbar.left, -m_rcTaskbar.top);
 
     //设置窗口大小
     m_rect.right = m_rect.left + m_window_width;
     m_rect.bottom = m_rect.top + m_window_height;
-    if (force_adjust || m_rcNotify.Width() != m_last_notify_width || m_rcStart.left != m_last_start_pos)   //如果最小化窗口的宽度改变了，重新设置任务栏窗口的位置
+    //未找到窗口时保存空矩形，恢复后重新定位
+    if (force_adjust || rc_notify.left != m_rcNotify.left || rc_notify.Width() != m_rcNotify.Width()
+        || rc_start.left != m_rcStart.left || rc_start.Height() != m_rcStart.Height())
     {
-        m_last_notify_width = m_rcNotify.Width();
-        m_last_start_pos = m_rcStart.left;
+        m_rcNotify = rc_notify;
+        m_rcStart = rc_start;
         //任务窗口显示在右侧时，或者Windows11下任务栏左对齐时
         //（Windows11下，如果任务栏设置为左对齐，即使在“任务栏窗口设置”中设置了任务窗口显示在左边，窗口仍然显示在右边）
         if (!theApp.m_taskbar_data.tbar_wnd_on_left || !CWindowsSettingHelper::IsTaskbarCenterAlign())
@@ -30,7 +54,7 @@ void CWin11TaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
             //通知区窗口的水平位置
             int notify_x_pos = m_rcNotify.left;
             //没有获取到通知区位置的情况
-            if (notify_x_pos == 0)
+            if (m_rcNotify.IsRectEmpty())
             {
                 //Win11副屏没有通知区窗口，这里使用固定的值（88像素的系统时间区域）
                 if (m_is_secondary_display)
@@ -50,7 +74,7 @@ void CWin11TaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
         else
         {
             //靠近“开始”按钮
-            if (theApp.m_taskbar_data.tbar_wnd_snap)
+            if (theApp.m_taskbar_data.tbar_wnd_snap && !m_rcStart.IsRectEmpty())
             {
                 m_rect.MoveToX(m_rcStart.left - m_rect.Width() - 2);
             }
@@ -75,7 +99,8 @@ void CWin11TaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
         //注：这里加上(m_rcTaskbar.Height() - rcStart.Height())用于修正Windows11 build 22621版本后触屏设备任务栏窗口位置不正确的问题。
         //在这种情况下m_rcTaskbar的高度要大于m_rcBar的高度，正常情况下，它们的高度相同
         //但是当任务栏上没有任何图标时，m_rcBar的高度会变为0，因此使用rcStart代替
-        m_rect.MoveToY((m_rcStart.Height() - m_rect.Height()) / 2 + (m_rcTaskbar.Height() - m_rcStart.Height()) + DPI(theApp.m_taskbar_data.window_offset_top));
+        const int start_height = m_rcStart.IsRectEmpty() ? m_rcTaskbar.Height() : m_rcStart.Height();
+        m_rect.MoveToY((start_height - m_rect.Height()) / 2 + (m_rcTaskbar.Height() - start_height) + DPI(theApp.m_taskbar_data.window_offset_top));
         ////确保垂直方向不超出屏幕边界
         //if (m_rect.top < 0)
         //    m_rect.MoveToY(0);
@@ -88,9 +113,10 @@ void CWin11TaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
 
 void CWin11TaskbarDlg::InitTaskbarWnd()
 {
-    m_hNotify = ::FindWindowEx(m_hTaskbar, 0, L"TrayNotifyWnd", NULL);
-    m_hStart = ::FindWindowEx(m_hTaskbar, nullptr, L"Start", NULL);
-    ::GetWindowRect(m_hNotify, m_rcNotify);
+    m_hNotify = nullptr;
+    m_hStart = nullptr;
+    m_rcNotify.SetRectEmpty();
+    m_rcStart.SetRectEmpty();
 }
 
 void CWin11TaskbarDlg::ResetTaskbarPos()
