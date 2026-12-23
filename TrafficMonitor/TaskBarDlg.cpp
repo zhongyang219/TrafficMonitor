@@ -746,7 +746,6 @@ void CTaskBarDlg::ApplySettings()
 
 void CTaskBarDlg::CalculateWindowSize()
 {
-    bool horizontal_arrange = theApp.m_taskbar_data.horizontal_arrange && m_taskbar_on_top_or_bottom;
     if (theApp.m_taskbar_data.display_item.IsEmpty() && theApp.m_taskbar_data.plugin_display_item.data().empty())
         theApp.m_taskbar_data.display_item.Add(TDI_UP);        //至少显示一项
 
@@ -755,6 +754,13 @@ void CTaskBarDlg::CalculateWindowSize()
     std::map<CommonDisplayItem, ItemWidth> item_widths;
 
     m_pDC->SelectObject(&m_font);
+    //保留原来的最小高度，字体较大时按实际行高扩展
+    TEXTMETRIC metrics{};
+    m_pDC->GetTextMetrics(&metrics);
+    const int min_height = DPI(32);
+    const int line_height = max(min_height / 2, static_cast<int>(metrics.tmHeight));
+    const int double_line_height = max(min_height, 2 * line_height);
+
     //计算标签和数值的宽度
     //const auto& item_map = theApp.m_taskbar_data.disp_str.GetAllItems();
     for (auto iter = theApp.m_plugins.AllDisplayItemsWithPlugins().begin(); iter != theApp.m_plugins.AllDisplayItemsWithPlugins().end(); ++iter)
@@ -810,14 +816,12 @@ void CTaskBarDlg::CalculateWindowSize()
     //计算窗口总宽度/高度和矩形区域
     if (IsTasksbarOnTopOrBottom())  //任务栏在桌面的顶部或底部时
     {
-        if (!horizontal_arrange)
-            m_window_height = TASKBAR_WND_HEIGHT;
-        else
-            m_window_height = TASKBAR_WND_HEIGHT * 2 / 3;
-
         m_window_width = 0;
         if (theApp.m_taskbar_data.horizontal_arrange)   //水平排列时
         {
+            //保留水平排列时原有的上下留白和DPI取整方式
+            const int padding = min_height * 2 / 3 - min_height / 2;
+            m_window_height = line_height + padding;
             CRect item_rect{};
             int index = 0;
             for (auto iter = m_item_widths.begin(); iter != m_item_widths.end(); ++iter)
@@ -834,13 +838,13 @@ void CTaskBarDlg::CalculateWindowSize()
         }
         else        //非水平排列时，每两个一组排列
         {
+            m_window_height = double_line_height;
             int current_x = DPI(theApp.m_taskbar_data.item_space); // 初始 X 坐标为左侧空隙
             int item_space = DPI(theApp.m_taskbar_data.item_space);
 
             //计算两个一组时上下区域的垂直位置
-            int item_height = m_window_height / 2;
             int y_pos_up = -DPI(theApp.m_taskbar_data.vertical_margin) / 2;
-            int y_pos_down = y_pos_up + item_height + DPI(theApp.m_taskbar_data.vertical_margin);
+            int y_pos_down = y_pos_up + line_height + DPI(theApp.m_taskbar_data.vertical_margin);
 
             int width0 = 0;
             int max_width0 = 0;
@@ -880,7 +884,7 @@ void CTaskBarDlg::CalculateWindowSize()
 
                         first_iter = iter;
                         // 暂时设置 rect，right 边界会在配对成功或循环结束时根据列最大宽度进行修正
-                        m_item_rects[*iter].SetRect(current_x, y_pos_up, current_x + width0, y_pos_up + item_height);
+                        m_item_rects[*iter].SetRect(current_x, y_pos_up, current_x + width0, y_pos_up + line_height);
 
                         has_first_item = true;
                     }
@@ -893,7 +897,7 @@ void CTaskBarDlg::CalculateWindowSize()
                         m_item_rects[*first_iter].right = current_x + col_width;
 
                         // 设置第二个项目的矩形区域
-                        m_item_rects[*iter].SetRect(current_x, y_pos_down, current_x + col_width, y_pos_down + item_height);
+                        m_item_rects[*iter].SetRect(current_x, y_pos_down, current_x + col_width, y_pos_down + line_height);
 
                         current_x += col_width + item_space;
                         has_first_item = false;
@@ -926,9 +930,7 @@ void CTaskBarDlg::CalculateWindowSize()
             if (m_window_width < iter->item_width.TotalWidth())
                 m_window_width = iter->item_width.TotalWidth();
 
-            int item_height = TASKBAR_WND_HEIGHT / 2;
-            if (iter->IsDoubleLineExclusive())
-                item_height = TASKBAR_WND_HEIGHT;
+            const int item_height = iter->IsDoubleLineExclusive() ? double_line_height : line_height;
 
             //计算矩形区域
             item_rect.top = m_window_height;
