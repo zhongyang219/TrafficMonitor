@@ -355,9 +355,8 @@ public:
         bool m_need_recreate_d3d10_device1{false};
 
         void InitializeSwapChain(const D2D1_SIZE_U size);
-        void RebindSwapChain(Microsoft::WRL::ComPtr<IDXGISwapChain1> p_swap_chain1);
+        void RebindSwapChain();
         void ReinitializeDCompositionPart();
-        void ReinitializeD3D10Device1Part();
 
     public:
         CDCompositionHelper(CDCompositionDevice& ref_dcomposition_device, CD3D10Device1& ref_d3d10_device1, HWND hwnd);
