@@ -105,7 +105,6 @@ void CTaskBarSettingsDlg::EnableControl()
     ShowDlgCtrl(IDC_EXE_PATH_EDIT, exe_path_enable);
     ShowDlgCtrl(IDC_BROWSE_BUTTON, exe_path_enable);
     EnableDlgCtrl(IDC_AUTO_ADAPT_SETTINGS_BUTTON, m_data.auto_adapt_light_theme);
-    EnableDlgCtrl(IDC_SHOW_DASHED_BOX, m_data.show_status_bar || m_data.show_netspeed_figure);
     m_status_bar_color_static.EnableWindow(m_data.show_status_bar || m_data.show_netspeed_figure);
     EnableDlgCtrl(IDC_CM_GRAPH_BAR_RADIO, m_data.show_status_bar || m_data.show_netspeed_figure);
     EnableDlgCtrl(IDC_CM_GRAPH_PLOT_RADIO, m_data.show_status_bar || m_data.show_netspeed_figure);
