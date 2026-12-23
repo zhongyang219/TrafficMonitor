@@ -929,6 +929,20 @@ void CCommon::SetRect(CRect& rect, int x, int y, int width, int height)
     rect.bottom = y + height;
 }
 
+void CCommon::TruncateToolTipText(CString& text)
+{
+    //MFC的CToolTipCtrl::UpdateTipText限制文本长度不能超过1024个UTF-16代码单元
+    constexpr int max_length = 1024;
+    if (text.GetLength() <= max_length)
+        return;
+
+    int length = max_length - 3;
+    if (IS_HIGH_SURROGATE(text[length - 1]))  //避免截断UTF-16代理对
+        --length;
+    text.Truncate(length);
+    text += _T("...");
+}
+
 CString CCommon::LoadText(const wchar_t* id, LPCTSTR back_str)
 {
     CString str = theApp.m_str_table.LoadText(id).c_str();

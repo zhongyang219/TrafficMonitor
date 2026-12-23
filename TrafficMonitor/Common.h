@@ -150,6 +150,9 @@ public:
 
     static void SetRect(CRect& rect, int x, int y, int width, int height);
 
+    //截断超过MFC长度限制的鼠标提示文本
+    static void TruncateToolTipText(CString& text);
+
     //从资源文件载入字符串。其中，front_str、back_str为载入字符串时需要在前面或后面添加的字符串
     static CString LoadText(const wchar_t* id, LPCTSTR back_str = nullptr);
     static CString LoadText(LPCTSTR front_str, const wchar_t* id, LPCTSTR back_str);

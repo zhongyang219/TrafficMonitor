@@ -724,6 +724,7 @@ CString CTaskBarDlg::GetMouseTipsInfo()
     //添加插件项目的鼠标提示
     tip_info += theApp.GetPlauginTooltipInfo().c_str();
 
+    CCommon::TruncateToolTipText(tip_info);
     return tip_info;
 }
 
