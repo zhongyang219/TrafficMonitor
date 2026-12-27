@@ -113,6 +113,7 @@ public:
     afx_msg void OnEnChangeVerticalMarginEdit();
     virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
     afx_msg void OnBnClickedShowNetSpeedFigureCheck();
+    afx_msg void OnBnClickedNetSpeedPlotCheck();
     afx_msg void OnCbnSelchangeNetSpeedFigureMaxValueUnitCombo();
     afx_msg void OnEnChangeNetSpeedFigureMaxValueEdit();
     afx_msg void OnBnClickedGdiRadio();

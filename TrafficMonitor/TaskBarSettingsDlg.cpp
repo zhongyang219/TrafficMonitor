@@ -111,6 +111,7 @@ void CTaskBarSettingsDlg::EnableControl()
     EnableDlgCtrl(IDC_CM_GRAPH_PLOT_RADIO, m_data.show_status_bar || m_data.show_netspeed_figure);
     EnableDlgCtrl(IDC_NET_SPEED_FIGURE_MAX_VALUE_EDIT, m_data.show_netspeed_figure);
     EnableDlgCtrl(IDC_NET_SPEED_FIGURE_MAX_VALUE_UNIT_COMBO, m_data.show_netspeed_figure);
+    EnableDlgCtrl(IDC_NET_SPEED_PLOT_CHECK, m_data.show_netspeed_figure);
     //Win11下，任务栏左对齐时禁用“任务栏窗口显示在任务栏左侧”的选项
     EnableDlgCtrl(IDC_TASKBAR_WND_ON_LEFT_CHECK, !theApp.IsWindows11Taskbar() || CWindowsSettingHelper::IsTaskbarCenterAlign());
     EnableDlgCtrl(IDC_ENABLE_COLOR_EMOJI_CHECK, !m_data.disable_d2d);
@@ -261,6 +262,7 @@ BEGIN_MESSAGE_MAP(CTaskBarSettingsDlg, CTabDlg)
     ON_EN_CHANGE(IDC_ITEM_SPACE_EDIT, &CTaskBarSettingsDlg::OnEnChangeItemSpaceEdit)
     ON_EN_CHANGE(IDC_VERTICAL_MARGIN_EDIT, &CTaskBarSettingsDlg::OnEnChangeVerticalMarginEdit)
     ON_BN_CLICKED(IDC_SHOW_NET_SPEED_FIGURE_CHECK, &CTaskBarSettingsDlg::OnBnClickedShowNetSpeedFigureCheck)
+    ON_BN_CLICKED(IDC_NET_SPEED_PLOT_CHECK, &CTaskBarSettingsDlg::OnBnClickedNetSpeedPlotCheck)
     ON_CBN_SELCHANGE(IDC_NET_SPEED_FIGURE_MAX_VALUE_UNIT_COMBO, &CTaskBarSettingsDlg::OnCbnSelchangeNetSpeedFigureMaxValueUnitCombo)
     ON_EN_CHANGE(IDC_NET_SPEED_FIGURE_MAX_VALUE_EDIT, &CTaskBarSettingsDlg::OnEnChangeNetSpeedFigureMaxValueEdit)
     ON_BN_CLICKED(IDC_GDI_RADIO, &CTaskBarSettingsDlg::OnBnClickedGdiRadio)
@@ -400,6 +402,7 @@ BOOL CTaskBarSettingsDlg::OnInitDialog()
     m_memory_display_combo.SetCurSel(static_cast<int>(m_data.memory_display));
 
     CheckDlgButton(IDC_SHOW_NET_SPEED_FIGURE_CHECK, m_data.show_netspeed_figure);
+    CheckDlgButton(IDC_NET_SPEED_PLOT_CHECK, m_data.netspeed_plot_mode);
     m_net_speed_figure_max_val_edit.SetRange(1, 1024);
     m_net_speed_figure_max_val_edit.SetValue(m_data.netspeed_figure_max_value);
     m_net_speed_figure_max_val_unit_combo.AddString(_T("KB"));
@@ -908,6 +911,12 @@ void CTaskBarSettingsDlg::OnBnClickedShowNetSpeedFigureCheck()
 {
     m_data.show_netspeed_figure = (IsDlgButtonChecked(IDC_SHOW_NET_SPEED_FIGURE_CHECK) != 0);
     EnableControl();
+}
+
+
+void CTaskBarSettingsDlg::OnBnClickedNetSpeedPlotCheck()
+{
+    m_data.netspeed_plot_mode = (IsDlgButtonChecked(IDC_NET_SPEED_PLOT_CHECK) != 0);
 }
 
 

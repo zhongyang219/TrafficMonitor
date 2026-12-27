@@ -318,6 +318,7 @@ struct TaskBarSettingData : public PublicSettingData
     bool tbar_wnd_on_left{ false };     //如果为true，则任务栏窗口显示在任务栏的左侧（或上方）
     bool tbar_wnd_snap{ false };     	//如果为true，则在Win11中任务栏窗口贴靠中间任务栏，否则靠近边缘
     bool cm_graph_type{ false };        //如果为false，默认原样式，柱状图显示占用率，如为true，滚动显示占用率
+    bool netspeed_plot_mode{ false };   //如果为true，网速占用图固定显示为横向滚动图，不受 cm_graph_type 影响
     bool show_graph_dashed_box{ true }; //显示占用图虚线框
 
     int item_space{};                   //项目间距

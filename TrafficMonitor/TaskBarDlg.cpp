@@ -282,10 +282,14 @@ void CTaskBarDlg::DrawDisplayItem(IDrawCommon& drawer, DisplayItem type, CRect r
             break;
         }
 
-        if ((type != TDI_UP && type != TDI_DOWN && type != TDI_TOTAL_SPEED) && theApp.m_taskbar_data.show_status_bar
-            || (type == TDI_UP || type == TDI_DOWN || type == TDI_TOTAL_SPEED) && theApp.m_taskbar_data.show_netspeed_figure)
+        const bool is_netspeed = (type == TDI_UP || type == TDI_DOWN || type == TDI_TOTAL_SPEED);
+        if ((!is_netspeed && theApp.m_taskbar_data.show_status_bar)
+            || (is_netspeed && theApp.m_taskbar_data.show_netspeed_figure))
         {
-            if (theApp.m_taskbar_data.cm_graph_type)
+            //网速占用图可以通过“显示网速横向滚动图”单独固定为横向滚动图，其他资源占用图仍然由“占用图类型”决定
+            const bool use_plot_mode = theApp.m_taskbar_data.cm_graph_type
+                || (is_netspeed && theApp.m_taskbar_data.netspeed_plot_mode);
+            if (use_plot_mode)
             {
                 AddHisToList(type, figure_value);
                 TryDrawGraph(drawer, rect, type);
