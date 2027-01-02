@@ -74,6 +74,9 @@ public:
     //载入一个插件项目的显示文本
     void Load(const std::wstring& plugin_id, const std::wstring& disp_str);
 
+    //移除指定插件项目对应的显示文本（插件被动态卸载时调用）
+    void RemovePluginItems(const std::set<IPluginItem*>& items);
+
     //是否无效
     bool IsInvalid() const;
 };

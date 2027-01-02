@@ -112,6 +112,22 @@ void CSkinManager::AddSkinSettingData(const std::wstring& skin_name, const SkinS
     m_skin_setting_data_map[skin_name] = data;
 }
 
+void CSkinManager::RemovePluginItems(const std::set<IPluginItem*>& items)
+{
+    for (auto& skin_data : m_skin_setting_data_map)
+    {
+        skin_data.second.disp_str.RemovePluginItems(items);
+        auto& colors = skin_data.second.text_colors;
+        for (auto iter = colors.begin(); iter != colors.end();)
+        {
+            if (iter->first.IsPlugin() && items.count(iter->first.PluginItem()) > 0)
+                iter = colors.erase(iter);
+            else
+                ++iter;
+        }
+    }
+}
+
 void CSkinManager::Save()
 {
     //保存所有皮肤的独立配置

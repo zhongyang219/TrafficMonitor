@@ -84,6 +84,17 @@ bool DispStrings::IsInvalid() const
     return map_str.empty();
 }
 
+void DispStrings::RemovePluginItems(const std::set<IPluginItem*>& items)
+{
+    for (auto iter = map_str.begin(); iter != map_str.end();)
+    {
+        if (iter->first.IsPlugin() && items.count(iter->first.PluginItem()) > 0)
+            iter = map_str.erase(iter);
+        else
+            ++iter;
+    }
+}
+
 void DispStrings::Load(const std::wstring& plugin_id, const std::wstring& disp_str)
 {
     auto plugin = theApp.m_plugins.GetItemById(plugin_id);

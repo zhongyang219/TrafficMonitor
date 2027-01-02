@@ -31,7 +31,8 @@ protected:
     virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
     void EnableControl();
     bool IsSelectedValid();
-    bool IsSelectedPluginEnable();     //选中插件是否可用
+    bool IsSelectedPluginEnable();
+    void RefreshPluginList();     //选中插件是否可用
 
     enum Column
     {

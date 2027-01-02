@@ -156,6 +156,9 @@ public:
     bool IsForceShowNotifyIcon();       //是否需要强制显示通知区图标
 
     std::wstring GetPlauginTooltipInfo() const;
+
+    //插件被动态启用/禁用后，清理缓存的项目指针并刷新界面
+    void OnPluginItemsChanged(const std::vector<IPluginItem*>& old_items, const std::vector<CommonDisplayItem>& old_order);
     bool IsTaksbarItemDisplayed(CommonDisplayItem item) const;
 
     void SendSettingsToPlugin();    //向所有插件发送当前的选项设置
